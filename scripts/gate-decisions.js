@@ -36,6 +36,8 @@ function registryPath() {
   return process.env.AIW_GATE_REGISTRY || DEFAULT_REGISTRY_PATH;
 }
 
+const VERIFIED_INPUTS = new WeakSet();
+
 const DECISIONS = new Set(['approve', 'reject', 'acknowledge']);
 const PRINCIPAL_TYPES = new Set(['human', 'agent', 'system']);
 const SUBJECT_KINDS = new Set(['repo_head', 'plan', 'artifact', 'finding_set', 'policy', 'none']);
@@ -57,6 +59,7 @@ function canonical(record) {
     gate_class: record.gate_class || null,
     decision: record.decision,
     subject_kind: record.subject_kind || 'none',
+    ...(Object.hasOwn(record, 'subject_hash_algorithm') ? { subject_hash_algorithm: record.subject_hash_algorithm } : {}),
     subject_hash: record.subject_hash || null,
     principal: {
       type: record.principal.type,
@@ -69,6 +72,7 @@ function canonical(record) {
     decided_at: record.decided_at,
     expires_at: record.expires_at || null,
     policy_version: record.policy_version || null,
+    verified_approval: record.verified_approval || null,
     prev_hash: record.prev_hash,
   };
   return JSON.stringify(ordered);
@@ -80,6 +84,9 @@ function validateEnvelope(input) {
   if (!DECISIONS.has(input.decision)) errors.push(`decision must be one of ${[...DECISIONS].join('|')}`);
   if (input.subject_kind !== undefined && !SUBJECT_KINDS.has(input.subject_kind)) {
     errors.push(`subject_kind must be one of ${[...SUBJECT_KINDS].join('|')}`);
+  }
+  if (input.subject_hash_algorithm !== undefined && !['sha1', 'sha256'].includes(input.subject_hash_algorithm)) {
+    errors.push('subject_hash_algorithm must be sha1 or sha256');
   }
   if (input.subject_hash !== undefined && input.subject_hash !== null
       && !/^[a-f0-9]{16,128}$/i.test(input.subject_hash) && input.subject_hash !== 'GENESIS') {
@@ -131,6 +138,11 @@ function appendRecord(record) {
 // record(): validate envelope, chain, and append. Returns the stored record
 // (including decision_id and record_hash). Throws on invalid input.
 function record(input) {
+  if (HIGH_STAKES_CLASSES.has(input?.gate_class) && !VERIFIED_INPUTS.has(input)) {
+    const err = new Error('high-stakes decisions require verified identity evidence; caller-provided authenticated claims are not authority');
+    err.code = 'UNVERIFIED_HIGH_STAKES_APPROVAL';
+    throw err;
+  }
   const errors = validateEnvelope(input);
   if (errors.length > 0) {
     const err = new Error(`invalid decision envelope: ${errors.join('; ')}`);
@@ -150,6 +162,7 @@ function record(input) {
       gate_class: input.gate_class || null,
       decision: input.decision,
       subject_kind: input.subject_kind || 'none',
+      ...(Object.hasOwn(input, 'subject_hash_algorithm') ? { subject_hash_algorithm: input.subject_hash_algorithm } : {}),
       subject_hash: input.subject_hash || null,
       principal: {
         type: input.principal.type,
@@ -162,6 +175,7 @@ function record(input) {
       decided_at: input.decided_at || utcNow(),
       expires_at: input.expires_at || null,
       policy_version: input.policy_version || null,
+      verified_approval: input.verified_approval || null,
       prev_hash: prev,
     };
     rec.record_hash = sha256Hex(canonical(rec));
@@ -175,6 +189,40 @@ function record(input) {
     throw blocked;
   }
   return out;
+}
+
+// R3 entrypoint. The verifier and nonce store are externally supplied
+// provider adapters; this module contains no IdP credential or test fallback.
+async function recordVerified(input = {}) {
+  const { approvalEvidence, approvalVerifier, nonceStore, principal, ...recordInput } = input;
+  if (!principal || principal.type !== 'human' || typeof principal.id !== 'string') {
+    const err = new Error('verified high-stakes approval requires a human principal'); err.code = 'INVALID_DECISION_ENVELOPE'; throw err;
+  }
+  const trusted = require('./control-plane/trusted-execution');
+  const subjectHash = recordInput.subject_hash;
+  const algorithm = recordInput.subject_hash_algorithm;
+  const subjectIsValid = algorithm === 'sha1'
+    ? recordInput.subject_kind === 'repo_head' && /^[0-9a-f]{40}$/i.test(subjectHash || '')
+    : algorithm === 'sha256'
+      ? /^[0-9a-f]{64}$/i.test(subjectHash || '')
+      : false;
+  if (!subjectIsValid) {
+    const err = new Error('verified approval requires an explicit subject hash algorithm and exact digest; SHA-1 is permitted only for a 40-character repo_head');
+    err.code = 'APPROVAL_SUBJECT_DIGEST_INVALID';
+    throw err;
+  }
+  const verified = await trusted.verifyApproval({ verifier: approvalVerifier, nonceStore, evidence: approvalEvidence, expected: {
+    gate_id: recordInput.gate_id, gate_class: recordInput.gate_class, execution_id: recordInput.execution_id,
+    subject_kind: recordInput.subject_kind, subject_hash_algorithm: algorithm, subject_hash: recordInput.subject_hash,
+    scope_hash: trusted.hashScope(recordInput.scope || {}), decision: recordInput.decision,
+  } });
+  if (verified.result.evidence.subject !== principal.id) {
+    const err = new Error('verified identity subject does not match approval principal'); err.code = 'APPROVAL_PRINCIPAL_MISMATCH'; throw err;
+  }
+  const candidate = { ...recordInput, principal: { type: 'human', id: principal.id, authenticated: true, source: `verified:${verified.result.evidence.provider_id}` },
+    verified_approval: { provider_id: verified.result.evidence.provider_id, verification_id: verified.result.verification.verification_id, assertion_digest: verified.evidence_digest } };
+  VERIFIED_INPUTS.add(candidate);
+  return record(candidate);
 }
 
 function verifyChain(records = null) {
@@ -270,6 +318,9 @@ function authorizeForGate(rec, gateClass) {
         reason: `gate class '${cls}' requires an authenticated human principal (got ${p.type || '?'}/authenticated=${p.authenticated === true})`,
       };
     }
+    if (!rec.verified_approval || typeof rec.verified_approval.assertion_digest !== 'string') {
+      return { allowed: false, reason: `gate class '${cls}' requires verifier-backed approval evidence` };
+    }
   }
   return { allowed: true, reason: 'principal sufficient for gate class' };
 }
@@ -299,6 +350,7 @@ function resolveOverride({ decision_id, gate_id, gate_class, execution_id, scope
 
 module.exports = {
   record,
+  recordVerified,
   resolve,
   resolveOverride,
   authorizeForGate,

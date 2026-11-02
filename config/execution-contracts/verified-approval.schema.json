@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/execution/verified-approval.schema.json",
+  "title": "AI-Workflow Verified Approval",
+  "description": "Provider-verified high-stakes approval evidence. A caller authentication flag is not a substitute for this contract. subject_hash_algorithm explicitly identifies the exact governed digest algorithm; SHA-1 is permitted only for a repo_head subject.",
+  "type": "object", "additionalProperties": false,
+  "required": ["contract_type", "contract_version", "approval_id", "provider_id", "issuer", "subject", "groups", "authentication_context", "assertion_id", "gate_id", "gate_class", "execution_id", "subject_kind", "subject_hash_algorithm", "subject_hash", "scope_hash", "decision", "issued_at", "expires_at", "signature"],
+  "properties": {
+    "contract_type": { "const": "verified-approval", "type": "string" },
+    "contract_version": { "const": "1.0.0", "type": "string" },
+    "approval_id": { "type": "string", "pattern": "^APR-[0-9a-f]{16}$" },
+    "provider_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "issuer": { "type": "string", "format": "uri", "maxLength": 2048 },
+    "subject": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "groups": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 200 } },
+    "authentication_context": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 100 } },
+    "assertion_id": { "type": "string", "minLength": 16, "maxLength": 512 },
+    "gate_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "gate_class": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "execution_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "subject_kind": { "type": "string", "enum": ["repo_head", "plan", "artifact", "finding_set", "policy"] },
+    "subject_hash_algorithm": { "type": "string", "enum": ["sha1", "sha256"] },
+    "subject_hash": { "type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$", "description": "Exact governed digest; length must match subject_hash_algorithm and subject kind." },
+    "scope_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "decision": { "type": "string", "const": "approve" },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "signature": { "type": "string", "pattern": "^[A-Za-z0-9+/]+={0,2}$", "maxLength": 4096 }
+  }
+}

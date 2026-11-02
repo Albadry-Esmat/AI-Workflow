@@ -2,12 +2,13 @@
 # scripts/sync-runtimes.sh — P0 runtime adapter sync (skill-path adapters ONLY).
 #
 # Scope (P0 approved):
-#   - Canonical source: .agents/skills/<name>/SKILL.md (121 skills, portable).
+#   - Canonical source: validated portable skills and declared integrations
+#     under .agents/skills/<name>/SKILL.md (scripts/skill-inventory.js).
 #   - Generates: .claude/skills/<name> -> ../../.agents/skills/<name> (symlink-primary).
 #   - Fallback (symlink unavailable): directory junction if reliable, else
 #     generated lightweight proxy SKILL.md (pointer only, never a body copy).
 #   - Validates: Case-B invariant (no .opencode/skills bodies), parity
-#     (index.yaml == .agents/skills count), no cross-root duplicate bodies.
+#     (portable + integration inventory == discovery), no duplicate bodies.
 #
 # S1: skills phase (P0, unchanged) + MCP phase (scripts/sync-mcp.js engine).
 # S2: MCP phase is default-on covering all 4 projections (opencode.json,
@@ -51,20 +52,32 @@ if [[ ! -d "$CANON" ]]; then
   exit 1
 fi
 
-SKILLS_LIST_FILE=$(mktemp /tmp/aiw_skills_XXXX.txt)
-trap 'rm -f "$SKILLS_LIST_FILE" /tmp/aiw_expected_XXXX.txt 2>/dev/null || true' EXIT
-find "$CANON" -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sort > "$SKILLS_LIST_FILE"
+SKILLS_LIST_FILE=""
+ADAPTER_LIST_FILE=""
+PROXY_LIST_FILE=""
+trap 'rm -f "$SKILLS_LIST_FILE" "$ADAPTER_LIST_FILE" "$PROXY_LIST_FILE" 2>/dev/null || true' EXIT
+SKILLS_LIST_FILE=$(mktemp "${TMPDIR:-/tmp}/aiw-skills.XXXXXX")
+ADAPTER_LIST_FILE=$(mktemp "${TMPDIR:-/tmp}/aiw-adapters.XXXXXX")
+PROXY_LIST_FILE=$(mktemp "${TMPDIR:-/tmp}/aiw-proxies.XXXXXX")
+
+# Validate identities, paths, formats and hashes before generating any adapter.
+# An imported-looking directory cannot authorize its own discovery exemption.
+if ! node "$ROOT/scripts/skill-inventory.js" --names > "$SKILLS_LIST_FILE"; then
+  echo "FAIL: skill inventory is invalid; no adapters were generated" >&2
+  exit 1
+fi
 SKILL_COUNT=$(grep -c . "$SKILLS_LIST_FILE" || echo 0)
 if [[ "$SKILL_COUNT" -eq 0 ]]; then
   echo "FAIL: no skills found in $CANON" >&2
   exit 1
 fi
 
-# Parity with index.yaml (warn-only here; validate-skills.sh check 4 is authoritative)
+# Both registered namespaces contribute adapters; neither can hide unknowns.
 if [[ -f "skills/index.yaml" ]]; then
   INDEX_COUNT=$(grep -c "^- id:" skills/index.yaml || echo 0)
-  if [[ "$INDEX_COUNT" -ne "$SKILL_COUNT" ]]; then
-    echo "  WARN: index.yaml ($INDEX_COUNT) vs $CANON ($SKILL_COUNT) count differs (authoritative check: validate-skills.sh 4/10)"
+  INTEGRATION_COUNT=$(node "$ROOT/scripts/skill-inventory.js" --integration-count)
+  if [[ "$((INDEX_COUNT + INTEGRATION_COUNT))" -ne "$SKILL_COUNT" ]]; then
+    fail "validated inventory ($INDEX_COUNT portable + $INTEGRATION_COUNT integrations) vs discovery ($SKILL_COUNT) differs"
   fi
 fi
 
@@ -76,6 +89,10 @@ if [[ -e ".opencode/skills" ]] && [[ ! -L ".opencode/skills" ]]; then
   fi
 fi
 
+if [[ "$ERRORS" -gt 0 ]]; then
+  echo "FAIL: adapter preconditions failed; no adapters were generated" >&2
+  exit 1
+fi
 mkdir -p "$CLAUDE"
 
 # Generate/update Claude links
@@ -137,7 +154,7 @@ while IFS= read -r name; do
 done < "$SKILLS_LIST_FILE"
 
 # Stale cleanup: entries in .claude/skills with no canonical counterpart
-find "$CLAUDE" -mindepth 1 -maxdepth 1 \( -type l -o -type d \) -exec basename {} \; 2>/dev/null | sort > /tmp/aiw_expected_$$.txt || true
+find "$CLAUDE" -mindepth 1 -maxdepth 1 \( -type l -o -type d \) -exec basename {} \; 2>/dev/null | sort > "$ADAPTER_LIST_FILE" || true
 while IFS= read -r entry; do
   [[ -z "$entry" ]] && continue
   if ! grep -qx "$entry" "$SKILLS_LIST_FILE"; then
@@ -149,11 +166,10 @@ while IFS= read -r entry; do
       SYNCED=$((SYNCED+1))
     fi
   fi
-done < /tmp/aiw_expected_$$.txt
-rm -f /tmp/aiw_expected_$$.txt
+done < "$ADAPTER_LIST_FILE"
 
 # Proxy integrity: proxies must be pointers (<2KB, marker present, no full body)
-find "$CLAUDE" -name "SKILL.md" -type f 2>/dev/null | sort > /tmp/aiw_proxies_$$.txt || true
+find "$CLAUDE" -name "SKILL.md" -type f 2>/dev/null | sort > "$PROXY_LIST_FILE" || true
 while IFS= read -r proxy; do
   [[ -z "$proxy" ]] && continue
   size=$(wc -c < "$proxy" | tr -d ' ')
@@ -162,11 +178,7 @@ while IFS= read -r proxy; do
   elif [[ "$size" -gt 2048 ]]; then
     fail "proxy too large (possible body copy): $proxy (${size}B > 2048B)"
   fi
-done < /tmp/aiw_proxies_$$.txt
-rm -f /tmp/aiw_proxies_$$.txt
-
-rm -f "$SKILLS_LIST_FILE"
-trap - EXIT
+done < "$PROXY_LIST_FILE"
 
 # ── MCP phase (S1; skipped with --skills-only) ───────────────────────────────
 if [[ "$SKILLS_ONLY" != "true" ]]; then

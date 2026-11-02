@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e5f34aa1-78a6-494e-a5c1-15641aab9ca1",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/candidate.archify.md",
+  "output": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/project-health.html",
+  "specification": {
+    "sha256": "e6584d9d99ff9b0ee27a37d6b5d329d4663569277593b79ce464bf2916d11079",
+    "bytes": 4333
+  },
+  "artifact": {
+    "sha256": "c1a5fed30ea9dfa46a3e7b916aaeca2eebdfc6779fdbdd2ad2027986087b8037",
+    "bytes": 556464
+  },
+  "explainer": {
+    "preparedSha256": "697c7e4ecde0e7bfb13e0ea443aac9e08f6669ff26c37fdc8eac1b294dee7fb0",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "recovery-path",
+        "inline": true,
+        "sha256": "6f557adab71c6f3aa0c88f2b6b2a77149dd60f405ea1fdd7ae8fbf9fa1df4287",
+        "bytes": 1336
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/execution/evidence-reference.schema.json",
+  "title": "AI-Workflow Evidence Reference",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_type", "contract_version", "evidence_id", "kind", "subject", "sha256", "created_at", "fresh_until", "source", "immutable"],
+  "properties": {
+    "contract_type": { "const": "evidence-reference" },
+    "contract_version": { "const": "1.0.0" },
+    "evidence_id": { "type": "string", "pattern": "^EVID-[0-9a-f]{16}$" },
+    "kind": { "type": "string", "enum": ["source", "approval", "runtime-receipt", "checkpoint", "journal", "test-result", "policy-decision"] },
+    "subject": { "type": "object", "additionalProperties": false, "required": ["run_id", "task_id", "source_sha"], "properties": { "run_id": { "type": "string", "pattern": "^RUN-[0-9a-f]{12}$" }, "task_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]{1,99}$" }, "source_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" }, "route_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,120}$" } } },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "fresh_until": { "type": "string", "format": "date-time" },
+    "source": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "immutable": { "type": "boolean", "const": true }
+  }
+}

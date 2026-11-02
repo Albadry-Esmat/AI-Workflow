@@ -1,6 +1,6 @@
 # Security — Security Policies & Rules
 
-**Version:** 1.2.0 | **Last updated:** 2026-07-05
+**Version:** 1.2.1 | **Last updated:** 2026-10-17
 
 ## Security Principles
 
@@ -32,6 +32,8 @@ The security review skill (`.agents/skills/security-review/SKILL.md`) performs S
 | All fields | Reject null/unexpected types per schema |
 
 ## Data Protection
+
+Feature 001 checkpoint proofs are signature-verified against the configured control-plane trust store, bound to the exact replayed journal head and attempt budget, and checked using system time. The reducer does not yet track token consumption, so token-limit preservation is not independently checked. The local test key is ephemeral; no production trust registry is configured. See the [Feature 001 audit](audits/FEATURE_001_CONSOLIDATION_PLAN.md) and [migration map](control-plane-migration.md).
 
 | Data Type | Handling Rule |
 |-----------|---------------|

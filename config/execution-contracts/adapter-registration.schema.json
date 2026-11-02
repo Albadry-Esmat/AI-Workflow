@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/execution/adapter-registration.schema.json",
+  "title": "AI-Workflow Trusted Adapter Registration",
+  "description": "Signed registration for a production adapter. A callback object is never a registration.",
+  "type": "object", "additionalProperties": false,
+  "required": ["contract_type", "contract_version", "registration_id", "adapter_id", "adapter_version", "publisher_id", "image_digest", "tools", "sandbox_profile", "workspace_policy", "issued_at", "expires_at", "issuer_key_id", "signature"],
+  "properties": {
+    "contract_type": { "const": "adapter-registration", "type": "string" },
+    "contract_version": { "const": "1.0.0", "type": "string" },
+    "registration_id": { "type": "string", "pattern": "^ADR-[0-9a-f]{16}$" },
+    "adapter_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,80}$" },
+    "adapter_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$" },
+    "publisher_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "image_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "tools": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "enum": ["read", "grep", "glob", "plan", "write", "shell", "git", "deploy", "network", "secrets"] } },
+    "sandbox_profile": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "workspace_policy": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "issuer_key_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "signature": { "type": "string", "pattern": "^[A-Za-z0-9+/]+={0,2}$", "maxLength": 4096 }
+  }
+}

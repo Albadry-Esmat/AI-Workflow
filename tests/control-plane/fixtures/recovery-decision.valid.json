@@ -1,0 +1,16 @@
+{
+  "contract_type": "recovery-decision",
+  "contract_version": "1.0.0",
+  "decision_id": "REC-0123456789abcdef",
+  "run_id": "RUN-0123456789ab",
+  "task_id": "T002",
+  "failure_code": "ADAPTER_TIMEOUT",
+  "failure_category": "timeout",
+  "action": "retry",
+  "attempt": 1,
+  "max_attempts": 3,
+  "budget_preserved": true,
+  "checkpoint_ref": "checkpoint:run/T002",
+  "reason": "Timeout is retryable and attempts remain.",
+  "decided_at": "2026-10-09T00:00:02.000Z"
+}

@@ -49,10 +49,13 @@ function readConsumptions() {
 // markConsumed(): atomic single-use claim. Returns the marker, or throws
 // ALREADY_CONSUMED when this decision authorized an action before. Replay
 // beyond the original scope is therefore impossible by construction.
-function markConsumed(decisionId, { executionId, action, gateId }) {
+function markConsumed(decisionId, { executionId, action, gateId }, { allowExactReplay = false } = {}) {
   return withLock(consumptionsPath(), () => {
     const existing = readConsumptions().find((c) => c.decision_id === decisionId);
     if (existing) {
+      if (allowExactReplay && existing.consumed_by_execution === executionId && existing.action === action && existing.gate_id === gateId) {
+        return existing;
+      }
       const err = new Error(
         `gate decision ${decisionId} already consumed by execution '${existing.consumed_by_execution}' for action '${existing.action}' at ${existing.consumed_at}; replay refused`
       );
@@ -95,7 +98,7 @@ function block(reason, detail) {
 //                SoD check never burns the single-use decision. Omitted →
 //                Phase B behavior (no SoD check; caller documents why).
 // Returns { record, consumption, sod } for evidence binding.
-function requireGateDecision({ decisionId, gateId, gateClass, action, subjectHash, subjectKind, executionId, requester = null, sod = null }) {
+function authorizeGateDecision({ decisionId, gateId, gateClass, action, subjectHash, subjectKind, subjectHashAlgorithm, executionId, sod = null }) {
   if (!decisionId || typeof decisionId !== 'string') {
     throw block('decision-missing', `action '${action}' requires a gate decision id (boolean flags and approval tokens do not authorize high-stakes actions)`);
   }
@@ -116,6 +119,9 @@ function requireGateDecision({ decisionId, gateId, gateClass, action, subjectHas
   }
   if (subjectKind && rec.subject_kind !== subjectKind) {
     throw block('subject-kind', `decision subject_kind '${rec.subject_kind}' does not govern '${subjectKind}'`);
+  }
+  if (subjectHashAlgorithm && rec.subject_hash_algorithm !== subjectHashAlgorithm) {
+    throw block('subject-hash-algorithm', `decision subject hash algorithm '${rec.subject_hash_algorithm || '(unspecified)'}' does not match '${subjectHashAlgorithm}'`);
   }
   // Authority: whatever the registry requires (authenticated humans for
   // high-stakes classes). role:null gains nothing — authority is principal-
@@ -140,8 +146,27 @@ function requireGateDecision({ decisionId, gateId, gateClass, action, subjectHas
       throw err;
     }
   }
-  const consumption = markConsumed(decisionId, { executionId, action, gateId });
-  return { record: rec, consumption, sod: sodResult };
+  return { record: rec, sod: sodResult };
 }
 
-module.exports = { requireGateDecision, markConsumed, consumptionsPath };
+function requireGateDecision(input) {
+  const authorized = authorizeGateDecision(input);
+  const consumption = markConsumed(input.decisionId, { executionId: input.executionId, action: input.action, gateId: input.gateId }, { allowExactReplay: input.allowExactReplay || false });
+  return { ...authorized, consumption };
+}
+
+async function requireGateDecisionProtected(input = {}) {
+  const authorized = authorizeGateDecision(input);
+  if (typeof input.runId !== 'string' || !input.runId) throw block('run-missing', 'protected approval consumption requires the canonical run id');
+  const consumption = await require('./control-plane/protected-state').consumeProtectedDecision({
+    provider: input.protectedStateProvider,
+    verifier: input.protectedStateVerifier,
+    decision: authorized.record,
+    run_id: input.runId,
+    action: input.action,
+    gate_id: input.gateId,
+  });
+  return { ...authorized, consumption };
+}
+
+module.exports = { requireGateDecision, requireGateDecisionProtected, markConsumed, consumptionsPath };

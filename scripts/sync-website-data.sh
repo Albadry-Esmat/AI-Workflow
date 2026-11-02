@@ -238,6 +238,7 @@ fi
 # ── Sync: skills/ root files ──────────────────────────────────────────────────
 header "Skills registry files"
 sync_file "$ROOT/skills/index.yaml"             "$DATA_DIR/skills/index.yaml"
+sync_file "$ROOT/skills/integrations.json"      "$DATA_DIR/skills/integrations.json"
 sync_file "$ROOT/skills/registry.json"          "$DATA_DIR/skills/registry.json"
 sync_file "$ROOT/skills/graph/skill-graph.yaml" "$DATA_DIR/skills/graph/skill-graph.yaml"
 

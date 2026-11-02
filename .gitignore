@@ -2,7 +2,9 @@
 .DS_Store
 
 # Node (website subdirectory dependencies are covered by website/.gitignore)
-node_modules/
+node_modules
+__pycache__/
+*.py[cod]
 
 # Environment / secrets
 .env
@@ -84,6 +86,9 @@ artifacts/npm-audit-*.json
 # S1: O2 runtime-selection state is project-local operator state (may hold a
 # chosen default runtime); never committed. Recover via `aiw recover`.
 .aiw/
+# All generated execution state stays private, including sanitized/fuzz IDs.
+# Existing tracked session templates remain tracked.
+.opencode/state/
 .opencode/state/test-*/
 .opencode/state/test-*
 .opencode/state/test-rel*/
@@ -98,4 +103,4 @@ graphify-out/.rebuild.lock
 
 # ─── O1 project-local toolchain environment ────────────────────────────────────
 # Disposable Python environment; recreate from requirements-dev.txt.
-.venv/
+.venv

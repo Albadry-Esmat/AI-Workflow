@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -17,6 +18,24 @@ SCHEMA = ROOT / "config" / "slo-policy-schema.json"
 def load(path: Path):
     with path.open() as handle:
         return json.load(handle)
+
+
+def latency_measurement(steps: list[dict], threshold: float) -> tuple[float, int]:
+    def finite_number(value):
+        try:
+            return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
+        except OverflowError:
+            return False
+
+    if not finite_number(threshold) or threshold <= 0:
+        raise ValueError("latency threshold must be a finite positive number")
+    if not steps or any(not isinstance(step, dict) for step in steps):
+        raise ValueError("latency evidence requires step records")
+    durations = [step.get("duration_ms") for step in steps]
+    if any(not finite_number(value) or value < 0 for value in durations):
+        raise ValueError("every latency sample must have a finite non-negative duration_ms")
+    within = sum(value <= threshold for value in durations)
+    return round(100 * within / len(durations), 4), len(durations)
 
 
 def main() -> int:
@@ -46,10 +65,12 @@ def main() -> int:
     quick_success = round(100 * passed / total, 4) if total else 0.0
     bundles = sorted(args.bundle_root.glob("*/evidence-bundle.json"))
     bundle_measurements = []
+    latency_steps = []
     for path in bundles:
         bundle = load(path)
         manifest = bundle["run_manifest"]
         steps = bundle["steps"]
+        latency_steps.extend(steps)
         complete = bool(steps) and all(step["status"] in {"succeeded", "skipped"} for step in steps)
         bundle_measurements.append({
             "pipeline_template": bundle["pipeline_template"],
@@ -71,8 +92,11 @@ def main() -> int:
             measured = quick_success
             samples = total
         elif slo["slo_name"] == "pipeline.run-latency":
-            measured = 100.0
-            samples = len(bundle_measurements) + 1
+            try:
+                measured, samples = latency_measurement(latency_steps, slo.get("threshold"))
+            except ValueError as error:
+                print(f"FAIL: latency evidence: {error}", file=sys.stderr)
+                return 1
         else:
             target_pipeline = "full-pipeline" if slo["service_name"] == "full-pipeline-evidence" else "insights-adaptation-pipeline"
             measured = next(item["evidence_completeness_pct"] for item in bundle_measurements if item["pipeline_template"] == target_pipeline)

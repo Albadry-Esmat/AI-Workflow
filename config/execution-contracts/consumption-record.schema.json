@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/execution/consumption-record.schema.json",
+  "title": "AI-Workflow Protected Consumption Record",
+  "description": "Atomically recorded single-use state for one grant or approval.",
+  "type": "object", "additionalProperties": false,
+  "required": ["contract_type", "contract_version", "consumption_id", "resource_type", "resource_id", "run_id", "execution_id", "scope_hash", "revision", "authority_id", "consumed_at"],
+  "properties": {
+    "contract_type": { "const": "consumption-record", "type": "string" },
+    "contract_version": { "const": "1.0.0", "type": "string" },
+    "consumption_id": { "type": "string", "pattern": "^CON-[0-9a-f]{16}$" },
+    "resource_type": { "type": "string", "enum": ["execution-grant", "verified-approval"] },
+    "resource_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "run_id": { "type": "string", "pattern": "^RUN-[0-9a-f]{12}$" },
+    "execution_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "scope_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "authority_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "consumed_at": { "type": "string", "format": "date-time" }
+  }
+}

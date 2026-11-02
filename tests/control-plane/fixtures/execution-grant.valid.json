@@ -1,0 +1,21 @@
+{
+  "contract_type": "execution-grant",
+  "contract_version": "1.0.0",
+  "grant_id": "GRANT-0123456789abcdef",
+  "run_id": "RUN-0123456789ab",
+  "task_id": "T002",
+  "agent_identity": { "agent": "builder", "principal": { "type": "agent", "id": "builder-fixture" } },
+  "source_sha": "0123456789abcdef0123456789abcdef01234567",
+  "model_id": "provider/model",
+  "runtime_id": "codex",
+  "tools": ["write"],
+  "paths": ["src/"],
+  "approval_ref": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "issued_at": "2026-10-09T00:00:00.000Z",
+  "expires_at": "2026-10-09T00:05:00.000Z",
+  "lease": { "expires_at": "2026-10-09T00:05:00.000Z", "delegation_depth": 0, "max_delegation_depth": 3 },
+  "single_use": true,
+  "issuer_id": "control-plane-dispatcher",
+  "issuer_key_id": "fixture-ed25519",
+  "issuer_signature": "ZmFrZS1zaWduYXR1cmU="
+}

@@ -1,0 +1,13 @@
+{
+  "contract_type": "journal-head-anchor",
+  "contract_version": "1.0.0",
+  "anchor_id": "JHA-0123456789abcdef",
+  "run_id": "RUN-0123456789ab",
+  "sequence": 2,
+  "event_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "revision": 3,
+  "authority_id": "fixture-control-state",
+  "issuer_key_id": "fixture-kms-journal",
+  "recorded_at": "2030-01-01T00:00:00.000Z",
+  "signature": "c2lnbmF0dXJl"
+}

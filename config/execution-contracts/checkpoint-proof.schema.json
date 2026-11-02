@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/execution/checkpoint-proof.schema.json",
+  "title": "AI-Workflow Trusted Checkpoint Proof",
+  "description": "Signed protected recovery evidence. A local checkpoint reference alone cannot authorize resume.",
+  "type": "object", "additionalProperties": false,
+  "required": ["contract_type", "contract_version", "checkpoint_id", "issuer_id", "issuer_key_id", "run_id", "task_id", "source_sha", "journal_sequence", "journal_head_hash", "remaining_budget", "evidence_sha256", "issued_at", "expires_at", "nonce", "signature"],
+  "properties": {
+    "contract_type": { "const": "checkpoint-proof", "type": "string" },
+    "contract_version": { "const": "1.0.0", "type": "string" },
+    "checkpoint_id": { "type": "string", "pattern": "^CKP-[0-9a-f]{16}$" },
+    "issuer_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "issuer_key_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "run_id": { "type": "string", "pattern": "^RUN-[0-9a-f]{12}$" },
+    "task_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]{1,99}$" },
+    "source_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "journal_sequence": { "type": "integer", "minimum": 0 },
+    "journal_head_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "remaining_budget": { "type": "object", "additionalProperties": false, "required": ["attempts_remaining", "token_limit_remaining"], "properties": { "attempts_remaining": { "type": "integer", "minimum": 0 }, "token_limit_remaining": { "type": "integer", "minimum": 0 } } },
+    "evidence_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "nonce": { "type": "string", "pattern": "^[A-Za-z0-9_-]{16,256}$" },
+    "signature": { "type": "string", "pattern": "^[A-Za-z0-9+/]+={0,2}$", "maxLength": 4096 }
+  }
+}

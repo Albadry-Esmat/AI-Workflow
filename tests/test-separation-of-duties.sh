@@ -153,7 +153,7 @@ if(noprod.allowed||!noprod.codes.includes('SOD_PRODUCER_EVIDENCE_MISSING'))proce
 " && ok "subject/multi-producer/legacy fail closed" || bad "evidence binding"
 
 # ── Consumption ordering: SoD failure must NOT burn the decision ────────
-SOD_D=$(node -e "const gd=require('$ROOT/scripts/gate-decisions');console.log(gd.record({gate_id:'release',gate_class:'release',decision:'approve',subject_kind:'repo_head',subject_hash:'$SUB',principal:{type:'human',id:'alice',authenticated:true,source:'test-fixture'},scope:{},reason:'sod ordering fixture',execution_id:'ex-sod',policy_version:'1.0.0'}).decision_id);")
+SOD_D=$(node -e "const gd=require('$ROOT/scripts/gate-decisions');const fixture=require('$ROOT/tests/control-plane/verified-approval-fixture');(async()=>{const rec=await fixture.recordVerified(gd,{gate_id:'release',gate_class:'release',decision:'approve',subject_kind:'repo_head',subject_hash_algorithm:'sha1',subject_hash:'$SUB',principal:{type:'human',id:'alice',authenticated:true,source:'test-fixture'},scope:{},reason:'sod ordering fixture',execution_id:'ex-sod',policy_version:'1.0.0'});console.log(rec.decision_id);})().catch((error)=>{console.error(error.stack || error.message);process.exit(1);});")
 node -e "
 const g=require('$ROOT/scripts/require-gate-decision');
 const id=require('$ROOT/scripts/execution-identity');

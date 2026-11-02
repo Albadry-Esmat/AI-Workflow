@@ -20,6 +20,8 @@ function parseArgs(argv) {
 function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!args.tasks.length) { console.error('Usage: orchestrate-workers.js --parent <id> [--template quick-fix] "task1" "task2" ...'); process.exit(2); }
+  try { require('./control-plane/route-policy').assertRouteInvocable('worker-orchestration-opencode', { tool: 'read' }); }
+  catch (error) { console.error(`${error.code || 'ROUTE_BLOCKED'}: ${error.message}`); process.exitCode = 1; return; }
   // Enforcement: verify → resolve BEFORE any adapter contact (fail closed,
   // no partial fan-out when the template requirement is unavailable).
   const gate = require('./require-model-availability');

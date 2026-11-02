@@ -620,7 +620,7 @@
         },
         {
           "name": "testing-strategy",
-          "version": "^1.1.0",
+          "version": "^2.0.0",
           "max_retries": 2
         },
         {
@@ -801,7 +801,7 @@
       "skills": [
         {
           "name": "work-item-exporter",
-          "version": "^2.0.0",
+          "version": "^3.0.0",
           "max_retries": 1
         },
         {

@@ -1,0 +1,39 @@
+{
+  "contract_type": "task-graph",
+  "contract_version": "2.0.0",
+  "graph_id": "GRAPH-001",
+  "nodes": [
+    {
+      "task_id": "T001",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "depends_on": [
+        "T002"
+      ],
+      "acceptance_criteria": [
+        "A"
+      ]
+    },
+    {
+      "task_id": "T002",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "depends_on": [
+        "T001"
+      ],
+      "acceptance_criteria": [
+        "B"
+      ]
+    }
+  ],
+  "topological_order": [
+    "T001",
+    "T002"
+  ],
+  "graph_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "source_plan_id": "PLAN-001",
+  "source_plan_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

@@ -1,0 +1,13 @@
+{
+  "contract_type": "consumption-record",
+  "contract_version": "1.0.0",
+  "consumption_id": "CON-0123456789abcdef",
+  "resource_type": "execution-grant",
+  "resource_id": "GRANT-0123456789abcdef",
+  "run_id": "RUN-0123456789ab",
+  "execution_id": "exec-001",
+  "scope_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "revision": 1,
+  "authority_id": "fixture-control-state",
+  "consumed_at": "2030-01-01T00:00:00.000Z"
+}

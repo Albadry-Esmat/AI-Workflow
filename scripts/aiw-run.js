@@ -18,6 +18,7 @@ const ADAPTERS = {
   'gemini-cli': () => require('./gemini-adapter'),
   'aider': () => require('./aider-adapter'),
 };
+const ADAPTER_IDS = Object.freeze(Object.keys(ADAPTERS));
 function loadAdapter(id) {
   const name = id || 'opencode';
   const loader = ADAPTERS[name];
@@ -53,6 +54,8 @@ function writeProducerEvidence(producers, agentIdentity, result, sourceRef) {
 function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!args.request) usage();
+  try { require('./control-plane/route-policy').assertRouteInvocable(`aiw-run-${args.adapter}`, { tool: args.tool }); }
+  catch (error) { console.error(`${error.code || 'ROUTE_BLOCKED'}: ${error.message}`); process.exitCode = 1; return; }
   // Enforcement: Declare → Discover → Verify → Resolve BEFORE any adapter
   // contact. Fail-closed with one concise actionable failure; no partial work
   // (no checkpoint/trace exists yet at this point).
@@ -104,4 +107,4 @@ function main() {
   if (evidenceError || res.failed) process.exitCode = 1;
 }
 if (require.main === module) main();
-module.exports = { retrieve, writeProducerEvidence };
+module.exports = { ADAPTER_IDS, retrieve, writeProducerEvidence };

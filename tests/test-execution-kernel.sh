@@ -36,20 +36,27 @@ node -e "const g=require('$ROOT/scripts/policy-gateway'); const r=g.check({tool:
 node -e "const r=require('$ROOT/scripts/task-router'); const q=r.route('quick-fix'); if(q.model_id!==null||q.model_requirement!=='tasks.quick-fix'||q.tier_hint!=='cheap')process.exit(1)" && ok "router quick-fix->inherit" || bad "router"
 node -e "const r=require('$ROOT/scripts/task-router'); const q=r.route('release-review'); if(q.model_id!==null||q.model_requirement!=='tasks.release-review')process.exit(1)" && ok "router release-review->inherit" || bad "router2"
 node -e "const r=require('$ROOT/scripts/task-router'); const q=r.route('release-producer'); if(q.pipeline!=='pre-deploy'||q.agent!=='builder'||q.model_id!==null||q.model_requirement!=='tasks.release-producer')process.exit(1)" && ok "router release-producer->builder/pre-deploy" || bad "router release-producer"
-# 4b. The subordinate builder route records only successful dispatches; policy
-# denied turns do not create producer evidence.
-TPROD="test-fixture-phased-release-producer-$RANDOM"
-AIW_AVAILABLE_MODELS="openai/gpt-5.6,openai/gpt-5.4" AIW_RUNTIME_MODEL="openai/gpt-5.6" \
-node "$ROOT/scripts/aiw-run.js" --template release-producer --thread "$TPROD" --path docs/a.md "prepare release" > /tmp/release-producer-out.json \
-&& node -e "const fs=require('fs'); const h=require('child_process').execFileSync('git',['-C','$ROOT','rev-parse','HEAD'],{encoding:'utf8'}).trim(); const p='$ROOT/.opencode/state/producers/'+h+'.jsonl'; const rows=fs.readFileSync(p,'utf8').split('\\n').filter(Boolean).map(JSON.parse).filter((x)=>x.source_ref==='$TPROD'); if(rows.length!==1||rows[0].producer.id!=='builder'||rows[0].producer_role!=='developer'||rows[0].outcome!=='completed')process.exit(1)" \
-&& ok "successful builder dispatch records completed producer evidence" || bad "successful producer dispatch"
-TDENY="test-fixture-phased-release-denied-$RANDOM"
-AIW_AVAILABLE_MODELS="openai/gpt-5.6,openai/gpt-5.4" AIW_RUNTIME_MODEL="openai/gpt-5.6" \
-node "$ROOT/scripts/aiw-run.js" --template release-producer --thread "$TDENY" --tool write --path docs/a.md "denied release write" > /tmp/release-producer-denied.json \
-&& node -e "const fs=require('fs'); const h=require('child_process').execFileSync('git',['-C','$ROOT','rev-parse','HEAD'],{encoding:'utf8'}).trim(); const p='$ROOT/.opencode/state/producers/'+h+'.jsonl'; const rows=fs.existsSync(p)?fs.readFileSync(p,'utf8').split('\\n').filter(Boolean).map(JSON.parse).filter((x)=>x.source_ref==='$TDENY'):[]; const out=require('/tmp/release-producer-denied.json'); if(!out.result.denied||rows.length!==0)process.exit(1)" \
-&& ok "denied builder dispatch creates no producer evidence" || bad "denied producer dispatch"
-node -e "const rr=require('$ROOT/scripts/release-review'); const pe=require('$ROOT/scripts/producer-evidence'); const fx=require('$ROOT/scripts/test-launcher-fixture'); const h='ab'.repeat(32); pe.record({agentIdentity:fx.launcher({agent:'builder',executionId:'test-fixture-phased-release-failed',source:'launcher:aiw-run'}),subjectHash:h,outcome:'failed',sourceRef:'test-fixture-phased-release-failed'}); const s=rr.filterProducerEvidence(pe.loadForSubject(h).entries); if(s.completed.length!==0||s.incomplete.length!==1||s.incomplete[0].outcome!=='failed')process.exit(1); require('fs').rmSync(pe.producersPath(h),{force:true})" \
-&& ok "failed builder dispatch is retained and cannot satisfy producer prerequisite" || bad "failed producer dispatch"
+# 4b. Exercise producer evidence as a component, not a claimed live dispatch.
+node -e "
+const fs = require('fs');
+const pe = require('$ROOT/scripts/producer-evidence');
+const {writeProducerEvidence} = require('$ROOT/scripts/aiw-run');
+const fx = require('$ROOT/scripts/test-launcher-fixture');
+const execution = 'test-fixture-phased-component-' + Date.now();
+const agentIdentity = fx.launcher({agent:'builder',executionId:execution,source:'launcher:aiw-run'});
+const result = pe.record({agentIdentity,subjectHash:'de'.repeat(32),outcome:'failed',sourceRef:execution});
+if (!result.recorded || result.entry.outcome !== 'failed') process.exit(1);
+const before = fs.readFileSync(pe.producersPath(result.entry.subject_hash), 'utf8');
+const denied = writeProducerEvidence(pe, agentIdentity, {denied:true}, execution);
+if (denied.recorded || fs.readFileSync(pe.producersPath(result.entry.subject_hash),'utf8') !== before) process.exit(1);
+const selected = require('$ROOT/scripts/release-review').filterProducerEvidence(pe.loadForSubject(result.entry.subject_hash).entries.filter(e=>e.execution_id===execution));
+if (selected.completed.length || selected.incomplete.length!==1) process.exit(1);
+fs.rmSync(pe.producersPath(result.entry.subject_hash));
+for (const unverified of [null, {planned:true}, {ok:true}, {failed:true}, {denied:false}]) {
+  try { writeProducerEvidence(pe, agentIdentity, unverified, execution); process.exit(1); }
+  catch (error) { if (error.code !== 'PRODUCER_COMPLETION_UNVERIFIED') throw error; }
+}
+" && ok "failed/denied producer component cannot satisfy completion" || bad "producer evidence component"
 # 5. checkpointer resume + idempotent task
 node -e "
 const c=require('$ROOT/scripts/checkpointer'); const t='test-thread-'+Date.now();
@@ -68,10 +75,8 @@ const ajv=new Ajv({strict:true}); addFormats(ajv);
 const schema=require('$ROOT/config/trace-envelope-schema.json');
 if(!ajv.compile(schema)(rec))process.exit(1);
 " && ok "trace envelope validates" || bad "trace"
-# 7. aiw run vertical slice (deterministic: fixture catalog + fixture session
-# model satisfy the precedence gate; no provider auth required)
-AIW_AVAILABLE_MODELS="openai/gpt-5.6,openai/gpt-5.4" AIW_RUNTIME_MODEL="openai/gpt-5.6" \
-node "$ROOT/scripts/aiw-run.js" --template quick-fix --thread "test-run-$RANDOM" --path docs/a.md "fix typo" > /tmp/aiw-run-out.json && ok "aiw run quick-fix slice" || bad "aiw run"
+# 7. Governed entrypoint containment, including zero subprocess contacts.
+node "$ROOT/tests/fixtures/legacy-entrypoint-denials.js" "$ROOT" run && ok "aiw run blocked before effects" || bad "aiw run containment"
 # 8. aiw plan still works (no regression)
 node "$ROOT/scripts/plan-workflow.js" "smoke" --json > /dev/null && ok "aiw plan --json" || bad "aiw plan"
 # 9. benchmark 8/8 (Phase 2)
@@ -91,9 +96,8 @@ node -e "const c=require('$ROOT/scripts/codex-adapter'); const r=c.send('test-co
 node -e "const {retrieve}=require('$ROOT/scripts/retrieve'); const r=retrieve('kernel','vector-trial'); if(r.trial!=='vector-trial')process.exit(1)" && ok "retrieval vector-trial flag" || bad "retrieval"
 # 13. cross-thread store (Phase 3)
 node -e "const s=require('$ROOT/scripts/store'); s.put('test-ns','k1',{v:1}); const g=s.get('test-ns','k1'); if(!g||g.value.v!==1)process.exit(1)" && ok "store put/get" || bad "store"
-# 14. orchestrator-workers fan-out (Phase 3; same fixture-gate convention as #7)
-AIW_AVAILABLE_MODELS="openai/gpt-5.6,openai/gpt-5.4" AIW_RUNTIME_MODEL="openai/gpt-5.6" \
-node "$ROOT/scripts/orchestrate-workers.js" --parent "test-parent-$RANDOM" --template quick-fix "a" "b" > /dev/null && ok "workers fan-out" || bad "workers"
+# 14. Legacy fan-out cannot compete with the sole Flow scheduler.
+node "$ROOT/tests/fixtures/legacy-entrypoint-denials.js" "$ROOT" workers && ok "workers blocked before fan-out" || bad "worker containment"
 # 15. release-review fails closed without --yes (Phase 4)
 node "$ROOT/scripts/release-review.js" --thread "test-rel-$RANDOM" 2>/dev/null && bad "release-review should fail closed" || ok "release-review fail-closed without --yes"
 # 16. release-review approves with --yes + gate decision + green benchmark
@@ -114,9 +118,9 @@ re.record({reviewerIdentity:id.createLauncherIdentity({agent:'reviewer',executio
 " > /dev/null || { bad "release fixture evidence"; }
 REL_DID=$(node -e "
 const gd = require('$ROOT/scripts/gate-decisions');
+const fixture = require('$ROOT/tests/control-plane/verified-approval-fixture');
 const head = require('node:child_process').execFileSync('git', ['-C', '$ROOT', 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-const rec = gd.record({ gate_id: 'release', gate_class: 'release', decision: 'approve', subject_kind: 'repo_head', subject_hash: head, principal: { type: 'human', id: 'test-releaser', authenticated: true, source: 'test-fixture' }, scope: {}, reason: 'kernel fixture release decision', execution_id: '$TREL', policy_version: '1.1.0' });
-console.log(rec.decision_id);
+(async()=>{const rec = await fixture.recordVerified(gd, { gate_id: 'release', gate_class: 'release', decision: 'approve', subject_kind: 'repo_head', subject_hash_algorithm: 'sha1', subject_hash: head, principal: { type: 'human', id: 'test-releaser', authenticated: true, source: 'test-fixture' }, scope: {}, reason: 'kernel fixture release decision', execution_id: '$TREL', policy_version: '1.1.0' }); console.log(rec.decision_id);})().catch((error)=>{console.error(error.stack || error.message);process.exit(1);});
 ")
 node "$ROOT/scripts/release-review.js" --yes --decision-id "$REL_DID" --thread "$TREL" > /dev/null && ok "release-review decision authorized" || bad "release-review decision"
 node -e "
@@ -162,14 +166,14 @@ if (c.authenticated && !/cursor/i.test(c.version || '')) process.exit(1); // non
 const d = require('$ROOT/scripts/live-dispatch');
 if (!a.authenticated) {
   const r = d.dispatch('test-noauth', { adapter: 'codex', prompt: 'x', targetPath: '' });
-  if (!r.failed || !/no-authenticated-runtime/.test(r.reason)) process.exit(1);
+  if (!r.denied || r.code !== 'ROUTE_BLOCKED') process.exit(1);
 }
 " && ok "runtime-auth attestation" || bad "runtime-auth"
-# 18b. live-dispatch refuses unauthenticated runtimes (fail-closed)
+# 18b. Live dispatch is blocked before authentication or runtime contact.
 node -e "
 const d = require('$ROOT/scripts/live-dispatch');
 const r = d.dispatch('test-live-refuse', { adapter: 'claude-code', prompt: 'x', targetPath: '' });
-if (!r.failed || !/no-authenticated-runtime/.test(r.reason)) process.exit(1);
+if (!r.denied || r.code !== 'ROUTE_BLOCKED') process.exit(1);
 const r2 = d.dispatch('test-live-refuse', { adapter: 'codex', prompt: 'x', tool: 'shell', targetPath: '' });
 if (!r2.denied) process.exit(1);
 " && ok "live-dispatch fail-closed" || bad "live-dispatch"
@@ -184,30 +188,8 @@ if (typeof d.installed !== 'boolean') process.exit(1);
 const deny = a.send('test-fx-' + Date.now(), { prompt: 'x', model_id: 'github-copilot/claude-haiku-4.5', tool: fx.deny_case.tool, targetPath: fx.deny_case.path });
 if (!deny.denied || !deny.reason.includes(fx.deny_case.reason_contains)) process.exit(1);
 " && ok "claude-code fixture (detect + deny)" || bad "claude fixture"
-# 18c. live-dispatch binds execution context without ReferenceError.
-# A fast-failing codex shim (/tmp only, test-owned) lets auth pass so dispatch
-# reaches the trace line, then fails closed on exec. Asserts OUR evidence
-# binding (agent/gate/subject/execution carried into the trace) — never a
-# model success claim.
-mkdir -p /tmp/mrc-shimbin
-printf '#!/usr/bin/env bash\nif [ "$1" = "--version" ]; then echo "codex-shim 0.0-test"; exit 0; fi\nif [ "$1" = "login" ]; then echo "Logged in (shim)"; exit 0; fi\necho "shim: no live model" >&2; exit 1\n' > /tmp/mrc-shimbin/codex
-chmod +x /tmp/mrc-shimbin/codex
-PATH="/tmp/mrc-shimbin:$PATH" node -e "
-const d = require('$ROOT/scripts/live-dispatch');
-const tid = 'test-livedisc-' + Date.now();
-const r = d.dispatch(tid, { adapter: 'codex', prompt: 'x', targetPath: '',
-  agent_identity: { agent: 'analyzer' }, gate_id: 'g-test', subject_hash: 'ab'.repeat(16), execution_id: 'ex-test' });
-if (!r || !r.failed || !/codex exec failed/.test(r.reason)) { console.error('expected failed exec, got ' + JSON.stringify(r)); process.exit(1); }
-const fs = require('fs');
-const lines = fs.readFileSync('$ROOT/.opencode/state/' + tid + '/trace.jsonl', 'utf8').trim().split('\n').map((l) => JSON.parse(l));
-const bound = lines.filter((x) => x.trace_id === r.trace_id);
-if (bound.length !== 1) process.exit(1);
-const t = bound[0];
-if (!t.agent_identity || t.agent_identity.agent !== 'analyzer') process.exit(1);
-if (t.gate_id !== 'g-test' || t.subject_hash !== 'ab'.repeat(16) || t.execution_id !== 'ex-test') process.exit(1);
-const rm = require('node:child_process');
-rm.execFileSync('rm', ['-rf', '$ROOT/.opencode/state/' + tid]);
-" && ok "live-dispatch binds execution context (fail-closed exec)" || bad "live-dispatch context binding"
+# 18c. Caller correlation or an authenticated-looking runtime cannot bypass routes.
+node "$ROOT/tests/fixtures/legacy-entrypoint-denials.js" "$ROOT" live && ok "live dispatch rejects context claims before runtime contact" || bad "live containment"
 # 18. full CLI matrix: detect never crashes, allow/deny enforced per adapter
 node -e "
 const map = {'claude-code':'claude-adapter','copilot-cli':'copilot-adapter','antigravity':'antigravity-adapter','cursor':'cursor-adapter','gemini-cli':'gemini-adapter','aider':'aider-adapter'};

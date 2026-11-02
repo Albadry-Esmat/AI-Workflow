@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/execution/capability-decision.schema.json",
+  "title": "AI-Workflow Capability Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_type", "contract_version", "decision_id", "grant_id", "allowed", "reason_code", "evaluated_at", "policy_version", "route_id", "tool", "path"],
+  "properties": {
+    "contract_type": { "const": "capability-decision" },
+    "contract_version": { "const": "1.0.0" },
+    "decision_id": { "type": "string", "pattern": "^DECISION-[0-9a-f]{16}$" },
+    "grant_id": { "type": ["string", "null"], "pattern": "^GRANT-[0-9a-f]{16}$" },
+    "allowed": { "type": "boolean" },
+    "reason_code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_.-]{1,79}$" },
+    "evaluated_at": { "type": "string", "format": "date-time" },
+    "policy_version": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "route_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,120}$" },
+    "tool": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "path": { "type": "string", "maxLength": 2048 }
+  }
+}

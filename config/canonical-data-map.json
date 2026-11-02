@@ -8,7 +8,9 @@
       "id": "skill-content",
       "canonical_path": ".agents/skills/*/SKILL.md",
       "field_scope": "skill instructions and frontmatter",
-      "derived_paths": ["website/data/.agents/skills/*/SKILL.md"],
+      "derived_paths": [
+        "website/data/.agents/skills/*/SKILL.md"
+      ],
       "owner": "AI-Workflow",
       "edit_policy": "canonical-only",
       "sync_mode": "exact-mirror"
@@ -17,7 +19,9 @@
       "id": "skill-index",
       "canonical_path": "skills/index.yaml",
       "field_scope": "skill discovery metadata",
-      "derived_paths": ["website/data/skills/index.yaml"],
+      "derived_paths": [
+        "website/data/skills/index.yaml"
+      ],
       "owner": "AI-Workflow",
       "edit_policy": "canonical-only",
       "sync_mode": "exact-mirror"
@@ -26,7 +30,9 @@
       "id": "runtime-registry",
       "canonical_path": "skills/registry.json",
       "field_scope": "runtime skill registry",
-      "derived_paths": ["website/data/skills/registry.json"],
+      "derived_paths": [
+        "website/data/skills/registry.json"
+      ],
       "owner": "AI-Workflow",
       "edit_policy": "canonical-only",
       "sync_mode": "exact-mirror"
@@ -35,7 +41,9 @@
       "id": "skill-graph",
       "canonical_path": "skills/graph/skill-graph.yaml",
       "field_scope": "skill dependency graph",
-      "derived_paths": ["website/data/skills/graph/skill-graph.yaml"],
+      "derived_paths": [
+        "website/data/skills/graph/skill-graph.yaml"
+      ],
       "owner": "AI-Workflow",
       "edit_policy": "canonical-only",
       "sync_mode": "exact-mirror"
@@ -44,7 +52,9 @@
       "id": "pipeline-definitions",
       "canonical_path": "skills/pipelines/*.json",
       "field_scope": "pipeline definitions",
-      "derived_paths": ["website/data/skills/pipelines/*.json"],
+      "derived_paths": [
+        "website/data/skills/pipelines/*.json"
+      ],
       "owner": "AI-Workflow",
       "edit_policy": "canonical-only",
       "sync_mode": "exact-mirror"
@@ -53,7 +63,9 @@
       "id": "runtime-agent-config",
       "canonical_path": "opencode.json",
       "field_scope": "agent and MCP configuration",
-      "derived_paths": ["website/data/opencode.json"],
+      "derived_paths": [
+        "website/data/opencode.json"
+      ],
       "owner": "AI-Workflow",
       "edit_policy": "canonical-only",
       "sync_mode": "exact-mirror"
@@ -62,7 +74,9 @@
       "id": "changelog",
       "canonical_path": "docs/changelog.md",
       "field_scope": "AI-Workflow change history",
-      "derived_paths": ["website/data/docs/changelog.md"],
+      "derived_paths": [
+        "website/data/docs/changelog.md"
+      ],
       "owner": "AI-Workflow",
       "edit_policy": "canonical-only",
       "sync_mode": "exact-mirror"
@@ -71,7 +85,9 @@
       "id": "website-generated-content",
       "canonical_path": "website/data/site-content.json",
       "field_scope": "generated website facts and explicitly marked editorial content",
-      "derived_paths": ["ASE-OS-Website/data/site-content.json"],
+      "derived_paths": [
+        "ASE-OS-Website/data/site-content.json"
+      ],
       "owner": "AI-Workflow for generated fields; ASE-OS-Website for marked editorial fields",
       "edit_policy": "generated-fields-canonical-only",
       "sync_mode": "validated-sync"
@@ -84,6 +100,17 @@
       "owner": "ASE-OS-Website",
       "edit_policy": "website-owned",
       "sync_mode": "independent-review"
+    },
+    {
+      "id": "skill-integrations",
+      "canonical_path": "skills/integrations.json",
+      "field_scope": "content-bound manual integration workflow metadata",
+      "derived_paths": [
+        "website/data/skills/integrations.json"
+      ],
+      "owner": "AI-Workflow",
+      "edit_policy": "canonical-only",
+      "sync_mode": "exact-mirror"
     }
   ]
 }

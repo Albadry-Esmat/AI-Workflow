@@ -71,11 +71,18 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory(prefix="aiw-o2-controls-") as raw:
         state_root = Path(raw) / "state"
+        empty_path = Path(raw) / "empty-path"
+        empty_path.mkdir()
         env = {
             "AIW_O2_STATE_ROOT": str(state_root),
             "AIW_O2_TARGET_ROOT": str(Path(raw) / "target"),
+            # This fixture verifies absence, regardless of installed user tools.
+            # Python is invoked by its explicit absolute executable above.
+            "PATH": str(empty_path),
+            "AIW_AGENT_COMMAND": "",
         }
-        check("check-only setup is no-write/no-network", run([PYTHON, "scripts/onboarding-o2.py", "setup", "--check-only", "--json"], env=env).returncode == 0 and not state_root.exists())
+        setup_env = {key: value for key, value in env.items() if key not in {"PATH", "AIW_AGENT_COMMAND"}}
+        check("check-only setup is no-write/no-network", run([PYTHON, "scripts/onboarding-o2.py", "setup", "--check-only", "--json"], env=setup_env).returncode == 0 and not state_root.exists())
         detection = run([PYTHON, "scripts/onboarding-o2.py", "agent-detect", "--json"], env=env)
         detection_data = json.loads(detection.stdout)
         check("safe detection reports zero writes and secrets", detection_data["external_writes"] == 0 and detection_data["secrets_seen"] is False)

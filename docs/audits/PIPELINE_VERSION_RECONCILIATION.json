@@ -1,0 +1,336 @@
+{
+  "date": "2026-11-03",
+  "reason": "Align declarations to versions already present in the approved local source catalog; no skill implementation version is bumped by this reconciliation.",
+  "runtime_activation": "blocked until exact-source host/integration acceptance and required review",
+  "changes": [
+    {
+      "pipeline": "admin-panel.json",
+      "phase": "phase-2b-design",
+      "skill": "frontend-ux-architect",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "admin-panel.json",
+      "phase": "phase-4-planning",
+      "skill": "feature-planning",
+      "from": "^1.1.0",
+      "to": "^2.2.1"
+    },
+    {
+      "pipeline": "admin-panel.json",
+      "phase": "phase-7-quality",
+      "skill": "testing-strategy",
+      "from": "^1.1.0",
+      "to": "^2.0.0"
+    },
+    {
+      "pipeline": "admin-panel.json",
+      "phase": "phase-7-quality",
+      "skill": "test-generator",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "admin-panel.json",
+      "phase": "phase-7b-guards",
+      "skill": "ui-ux-compliance-guard",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "ai-agent-system.json",
+      "phase": "phase-4-planning",
+      "skill": "feature-planning",
+      "from": "^1.1.0",
+      "to": "^2.2.1"
+    },
+    {
+      "pipeline": "ai-agent-system.json",
+      "phase": "phase-7-quality",
+      "skill": "testing-strategy",
+      "from": "^1.1.0",
+      "to": "^2.0.0"
+    },
+    {
+      "pipeline": "ai-agent-system.json",
+      "phase": "phase-7-quality",
+      "skill": "test-generator",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "api-first.json",
+      "phase": "phase-7-code",
+      "skill": "test-generator",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "change-request.json",
+      "phase": "phase-7-export",
+      "skill": "work-item-exporter",
+      "from": "^2.0.0",
+      "to": "^3.0.0"
+    },
+    {
+      "pipeline": "compliance-first.json",
+      "phase": "phase-7-quality",
+      "skill": "testing-strategy",
+      "from": "^1.1.0",
+      "to": "^2.0.0"
+    },
+    {
+      "pipeline": "compliance-first.json",
+      "phase": "phase-10-docs",
+      "skill": "work-item-exporter",
+      "from": "^2.0.0",
+      "to": "^3.0.0"
+    },
+    {
+      "pipeline": "consumer-website.json",
+      "phase": "phase-4-planning",
+      "skill": "feature-planning",
+      "from": "^1.1.0",
+      "to": "^2.2.1"
+    },
+    {
+      "pipeline": "consumer-website.json",
+      "phase": "phase-7-quality",
+      "skill": "testing-strategy",
+      "from": "^1.1.0",
+      "to": "^2.0.0"
+    },
+    {
+      "pipeline": "consumer-website.json",
+      "phase": "phase-7-quality",
+      "skill": "test-generator",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "data-ml-pipeline.json",
+      "phase": "phase-7b-guards",
+      "skill": "security-guard",
+      "from": "1.0.0",
+      "to": "1.1.0"
+    },
+    {
+      "pipeline": "data-ml-pipeline.json",
+      "phase": "phase-10-async",
+      "skill": "work-item-exporter",
+      "from": "2.0.0",
+      "to": "3.0.0"
+    },
+    {
+      "pipeline": "defect-lifecycle.json",
+      "phase": "phase-5-test",
+      "skill": "test-generator",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "defect-lifecycle.json",
+      "phase": "phase-8-export",
+      "skill": "work-item-exporter",
+      "from": "^2.0.0",
+      "to": "^3.0.0"
+    },
+    {
+      "pipeline": "developer-portal.json",
+      "phase": "phase-2b-design",
+      "skill": "frontend-ux-architect",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "developer-portal.json",
+      "phase": "phase-2c-design-system",
+      "skill": "design-system-generator",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "developer-portal.json",
+      "phase": "phase-4-planning",
+      "skill": "feature-planning",
+      "from": "^1.1.0",
+      "to": "^2.2.1"
+    },
+    {
+      "pipeline": "developer-portal.json",
+      "phase": "phase-7-quality",
+      "skill": "testing-strategy",
+      "from": "^1.1.0",
+      "to": "^2.0.0"
+    },
+    {
+      "pipeline": "developer-portal.json",
+      "phase": "phase-7-quality",
+      "skill": "test-generator",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "developer-portal.json",
+      "phase": "phase-7b-guards",
+      "skill": "ui-ux-compliance-guard",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "full-pipeline.json",
+      "phase": "phase-7-quality",
+      "skill": "testing-strategy",
+      "from": "^1.1.0",
+      "to": "^2.0.0"
+    },
+    {
+      "pipeline": "full-pipeline.json",
+      "phase": "phase-10b-export",
+      "skill": "work-item-exporter",
+      "from": "^2.0.0",
+      "to": "^3.0.0"
+    },
+    {
+      "pipeline": "iot-embedded.json",
+      "phase": "phase-4-planning",
+      "skill": "feature-planning",
+      "from": "^1.1.0",
+      "to": "^2.2.1"
+    },
+    {
+      "pipeline": "iot-embedded.json",
+      "phase": "phase-7-quality",
+      "skill": "testing-strategy",
+      "from": "^1.1.0",
+      "to": "^2.0.0"
+    },
+    {
+      "pipeline": "iot-embedded.json",
+      "phase": "phase-7-quality",
+      "skill": "test-generator",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "microservices.json",
+      "phase": "phase-7b-api-contract-guards",
+      "skill": "security-guard",
+      "from": "1.0.0",
+      "to": "1.1.0"
+    },
+    {
+      "pipeline": "microservices.json",
+      "phase": "phase-10-async",
+      "skill": "work-item-exporter",
+      "from": "2.0.0",
+      "to": "3.0.0"
+    },
+    {
+      "pipeline": "mobile-app.json",
+      "phase": "phase-2b-design",
+      "skill": "frontend-ux-architect",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "mobile-app.json",
+      "phase": "phase-4-planning",
+      "skill": "feature-planning",
+      "from": "^1.1.0",
+      "to": "^2.2.1"
+    },
+    {
+      "pipeline": "mobile-app.json",
+      "phase": "phase-7-quality",
+      "skill": "testing-strategy",
+      "from": "^1.1.0",
+      "to": "^2.0.0"
+    },
+    {
+      "pipeline": "mobile-app.json",
+      "phase": "phase-7-quality",
+      "skill": "test-generator",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "mobile-app.json",
+      "phase": "phase-7b-guards",
+      "skill": "ui-ux-compliance-guard",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "pre-deploy.json",
+      "phase": "phase-1-testing",
+      "skill": "testing-strategy",
+      "from": "^1.1.0",
+      "to": "^2.0.0"
+    },
+    {
+      "pipeline": "pre-deploy.json",
+      "phase": "phase-3-guards",
+      "skill": "ui-ux-compliance-guard",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "saas-platform.json",
+      "phase": "phase-2b-design",
+      "skill": "frontend-ux-architect",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "saas-platform.json",
+      "phase": "phase-2e-design-system",
+      "skill": "design-system-generator",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "saas-platform.json",
+      "phase": "phase-4-planning",
+      "skill": "feature-planning",
+      "from": "^1.1.0",
+      "to": "^2.2.1"
+    },
+    {
+      "pipeline": "saas-platform.json",
+      "phase": "phase-7-quality",
+      "skill": "testing-strategy",
+      "from": "^1.1.0",
+      "to": "^2.0.0"
+    },
+    {
+      "pipeline": "saas-platform.json",
+      "phase": "phase-7-quality",
+      "skill": "test-generator",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "saas-platform.json",
+      "phase": "phase-7b-guards",
+      "skill": "ui-ux-compliance-guard",
+      "from": "^1.0.0",
+      "to": "^2.1.0"
+    },
+    {
+      "pipeline": "serverless-edge.json",
+      "phase": "phase-7b-bundle-size-guard",
+      "skill": "security-guard",
+      "from": "1.0.0",
+      "to": "1.1.0"
+    },
+    {
+      "pipeline": "serverless-edge.json",
+      "phase": "phase-10-async",
+      "skill": "work-item-exporter",
+      "from": "2.0.0",
+      "to": "3.0.0"
+    }
+  ]
+}

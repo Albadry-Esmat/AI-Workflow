@@ -77,10 +77,14 @@ else
 fi
 ID_AUTHED=$(AIW_GATE_REGISTRY="$AIW_GATE_REGISTRY" node -e "
 const gd = require(process.env.AIW_TEST_ROOT + '/scripts/gate-decisions');
-const rec = gd.record({ gate_id: 'G2-DEPLOY', gate_class: 'deployment', decision: 'approve',
+const fixture = require(process.env.AIW_TEST_ROOT + '/tests/control-plane/verified-approval-fixture');
+(async () => {
+const rec = await fixture.recordVerified(gd, { gate_id: 'G2-DEPLOY', gate_class: 'deployment', decision: 'approve',
+  subject_kind: 'plan', subject_hash_algorithm: 'sha256', subject_hash: 'a'.repeat(64), execution_id: 'g2-deploy-verified',
   principal: { type: 'human', id: 'captain', authenticated: true, source: 'chat-hitl' },
-  reason: 'phase2 test deploy approval by authenticated human' });
+  reason: 'phase2 deploy approval with fixture-verified identity' });
 console.log(rec.decision_id);
+})().catch((error) => { console.error(error.stack || error.message); process.exit(1); });
 ")
 if AIW_GATE_REGISTRY="$AIW_GATE_REGISTRY" node scripts/resolve-override.js --decision-id "$ID_AUTHED" --gate-id G2-DEPLOY --gate-class deployment > /dev/null 2>&1; then
   ok "authenticated human resolves at deployment class"

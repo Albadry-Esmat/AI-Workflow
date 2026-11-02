@@ -1,0 +1,3 @@
+{
+  "contract_type": "route-disposition", "contract_version": "1.0.0", "route_id": "runtime-opencode", "entrypoint": "runtime catalog adapter: opencode", "mode": "governed", "authorization_path": [], "status": "unverified", "adapter_id": "opencode", "rationale": "An unverified route cannot be governed."
+}

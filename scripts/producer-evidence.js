@@ -262,9 +262,26 @@ function record({ agentIdentity, subjectHash, outcome, sourceRef }) {
 function recordDispatch({ agentIdentity, result, sourceRef }) {
   if (result && result.denied) return { recorded: false, skipped: true, reason: 'policy-denied' };
   if (!agentIdentity || !PRODUCER_ROLES.has(agentIdentity.role)) return { recorded: false, skipped: true, reason: 'non-producer-role' };
+  if (!result || result.planned || !result.runtime_receipt) {
+    throw evidenceError('producer dispatch requires a persisted runtime receipt; a plan or caller outcome is not completion evidence', 'PRODUCER_COMPLETION_UNVERIFIED');
+  }
+  const receipt = result.runtime_receipt;
+  const { canonical } = require('./control-plane/compiler');
+  const runtime = require('./control-plane/agent-runtime');
+  const state = require('./control-plane/run-reducer').replayEvents(runtime.runJournalPath(receipt.run_id));
+  const persisted = state.receipts[receipt.receipt_id]?.receipt;
+  const grant = state.grants[receipt.grant_id]?.grant;
+  const decision = state.decisions[receipt.decision_id]?.decision;
+  if (!persisted || !grant || !decision || canonical(persisted) !== canonical(receipt)
+      || canonical(grant.agent_identity) !== canonical(identity.validateAgentIdentity(agentIdentity))
+      || !['succeeded', 'failed'].includes(receipt.outcome)) {
+    throw evidenceError('producer receipt, grant and launcher identity must match verified journal state', 'PRODUCER_COMPLETION_UNVERIFIED');
+  }
   const subject = repoHeadSha();
   if (!subject) throw evidenceError('cannot derive repo HEAD subject for producer dispatch', 'PRODUCER_SUBJECT_UNAVAILABLE');
-  const written = record({ agentIdentity, subjectHash: subject, outcome: result && result.failed ? 'failed' : 'completed', sourceRef });
+  if (grant.source_sha !== subject) throw evidenceError('runtime grant source does not match current repo HEAD', 'PRODUCER_SUBJECT_MISMATCH');
+  if (decision.allowed !== true) return { recorded: false, skipped: true, reason: 'capability-denied' };
+  const written = record({ agentIdentity, subjectHash: subject, outcome: receipt.outcome === 'succeeded' ? 'completed' : 'failed', sourceRef });
   if (!written.recorded) throw evidenceError(`producer dispatch was not recorded: ${written.reason}`, 'PRODUCER_WRITE_FAILED');
   return written;
 }

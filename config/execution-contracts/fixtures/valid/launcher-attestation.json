@@ -1,0 +1,18 @@
+{
+  "contract_type": "launcher-attestation",
+  "contract_version": "1.0.0",
+  "attestation_id": "LAT-0123456789abcdef",
+  "issuer_id": "fixture-github-actions",
+  "issuer_key_id": "fixture-kms-launcher",
+  "run_id": "RUN-0123456789ab",
+  "task_id": "T001",
+  "execution_id": "exec-001",
+  "agent_id": "planner",
+  "agent_role": "planner",
+  "source_sha": "0123456789abcdef0123456789abcdef01234567",
+  "workflow_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "issued_at": "2030-01-01T00:00:00.000Z",
+  "expires_at": "2030-01-01T00:05:00.000Z",
+  "nonce": "nonce-for-contract-fixture-1234",
+  "signature": "c2lnbmF0dXJl"
+}

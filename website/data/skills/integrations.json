@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "integration": "spec-kit",
+  "entries": [
+    {
+      "id": "INT-SPECKIT-ANALYZE",
+      "name": "speckit-analyze",
+      "path": ".agents/skills/speckit-analyze/SKILL.md",
+      "version": "1.1.0",
+      "format": "spec-kit-command",
+      "sha256": "0b3261b13cc33537f24b3e1f6d5320694c348302c385d0046dc6b958cf2db6cb",
+      "upstream_sha256": "0b3261b13cc33537f24b3e1f6d5320694c348302c385d0046dc6b958cf2db6cb",
+      "dispatchable": false
+    },
+    {
+      "id": "INT-SPECKIT-CHECKLIST",
+      "name": "speckit-checklist",
+      "path": ".agents/skills/speckit-checklist/SKILL.md",
+      "version": "1.1.0",
+      "format": "spec-kit-command",
+      "sha256": "7ac5cba31a27151a1a7b73f691bd478d42750ce2dd734701a07eb0e235ffbd94",
+      "upstream_sha256": "7ac5cba31a27151a1a7b73f691bd478d42750ce2dd734701a07eb0e235ffbd94",
+      "dispatchable": false
+    },
+    {
+      "id": "INT-SPECKIT-CLARIFY",
+      "name": "speckit-clarify",
+      "path": ".agents/skills/speckit-clarify/SKILL.md",
+      "version": "1.1.0",
+      "format": "spec-kit-command",
+      "sha256": "f6acfbc82c96c0d91b2429fd0b51ce7df7f94b003d1b73acc54470d48bcc455e",
+      "upstream_sha256": "f6acfbc82c96c0d91b2429fd0b51ce7df7f94b003d1b73acc54470d48bcc455e",
+      "dispatchable": false
+    },
+    {
+      "id": "INT-SPECKIT-CONSTITUTION",
+      "name": "speckit-constitution",
+      "path": ".agents/skills/speckit-constitution/SKILL.md",
+      "version": "1.1.0",
+      "format": "spec-kit-command",
+      "sha256": "b2a6a979ef7511812b60cde4adb6f1c4a8b1b57314ea2f1861ebc3f4796bf377",
+      "upstream_sha256": "b2a6a979ef7511812b60cde4adb6f1c4a8b1b57314ea2f1861ebc3f4796bf377",
+      "dispatchable": false
+    },
+    {
+      "id": "INT-SPECKIT-CONVERGE",
+      "name": "speckit-converge",
+      "path": ".agents/skills/speckit-converge/SKILL.md",
+      "version": "1.1.0",
+      "format": "spec-kit-command",
+      "sha256": "5859c9780ddc012f600e7d35a5691e032fe05861296f226b5665a0ec03135ccd",
+      "upstream_sha256": "5859c9780ddc012f600e7d35a5691e032fe05861296f226b5665a0ec03135ccd",
+      "dispatchable": false
+    },
+    {
+      "id": "INT-SPECKIT-IMPLEMENT",
+      "name": "speckit-implement",
+      "path": ".agents/skills/speckit-implement/SKILL.md",
+      "version": "1.1.0",
+      "format": "spec-kit-command",
+      "sha256": "848a5c9eff7b99e348927cbde6c35378de9fea3fd317941f58fa0b0b79301eec",
+      "upstream_sha256": "848a5c9eff7b99e348927cbde6c35378de9fea3fd317941f58fa0b0b79301eec",
+      "dispatchable": false
+    },
+    {
+      "id": "INT-SPECKIT-PLAN",
+      "name": "speckit-plan",
+      "path": ".agents/skills/speckit-plan/SKILL.md",
+      "version": "1.1.0",
+      "format": "spec-kit-command",
+      "sha256": "db2406adfa50103fc04ca8109ac934cd715086fba64365fb404630a88c62bda5",
+      "upstream_sha256": "db2406adfa50103fc04ca8109ac934cd715086fba64365fb404630a88c62bda5",
+      "dispatchable": false
+    },
+    {
+      "id": "INT-SPECKIT-SPECIFY",
+      "name": "speckit-specify",
+      "path": ".agents/skills/speckit-specify/SKILL.md",
+      "version": "1.1.0",
+      "format": "spec-kit-command",
+      "sha256": "a505028de7f6489878696d6656c7d057f3a66119ebb8c0cc82d69fabb7b344ff",
+      "upstream_sha256": "a505028de7f6489878696d6656c7d057f3a66119ebb8c0cc82d69fabb7b344ff",
+      "dispatchable": false
+    },
+    {
+      "id": "INT-SPECKIT-TASKS",
+      "name": "speckit-tasks",
+      "path": ".agents/skills/speckit-tasks/SKILL.md",
+      "version": "1.1.0",
+      "format": "spec-kit-command",
+      "sha256": "1086d7885df1188d00e7d5eb4715e678b4340b893e8f24ae748d823b13599a56",
+      "upstream_sha256": "1086d7885df1188d00e7d5eb4715e678b4340b893e8f24ae748d823b13599a56",
+      "dispatchable": false
+    },
+    {
+      "id": "INT-SPECKIT-TASKSTOISSUES",
+      "name": "speckit-taskstoissues",
+      "path": ".agents/skills/speckit-taskstoissues/SKILL.md",
+      "version": "1.1.0",
+      "format": "retired-command",
+      "sha256": "a7fefc201b26dd8ca084f3fb415556a2425bf6b31b7cd87b6d6b15b36af7d1d0",
+      "upstream_sha256": "a349d410c180385215bf5180b13319bd8259199267af24917f4f4d0adcbb6ad2",
+      "dispatchable": false
+    }
+  ]
+}

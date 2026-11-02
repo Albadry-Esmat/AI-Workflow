@@ -1,0 +1,3 @@
+{
+  "contract_type": "route-disposition", "contract_version": "1.0.0", "route_id": "opencode-native-tools", "entrypoint": "OpenCode native tool execution", "mode": "blocked", "authorization_path": [], "status": "blocked", "rationale": "No verified host-bound interposer is active in the canonical runtime."
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/execution/journal-head-anchor.schema.json",
+  "title": "AI-Workflow Journal Head Anchor",
+  "description": "Signed protected monotonic journal state. Local journal files are not anchors.",
+  "type": "object", "additionalProperties": false,
+  "required": ["contract_type", "contract_version", "anchor_id", "run_id", "sequence", "event_hash", "revision", "authority_id", "issuer_key_id", "recorded_at", "signature"],
+  "properties": {
+    "contract_type": { "const": "journal-head-anchor", "type": "string" },
+    "contract_version": { "const": "1.0.0", "type": "string" },
+    "anchor_id": { "type": "string", "pattern": "^JHA-[0-9a-f]{16}$" },
+    "run_id": { "type": "string", "pattern": "^RUN-[0-9a-f]{12}$" },
+    "sequence": { "type": "integer", "minimum": 0 },
+    "event_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "authority_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "issuer_key_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "signature": { "type": "string", "pattern": "^[A-Za-z0-9+/]+={0,2}$", "maxLength": 4096 }
+  }
+}

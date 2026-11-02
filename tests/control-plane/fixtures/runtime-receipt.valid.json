@@ -1,0 +1,15 @@
+{
+  "contract_type": "runtime-receipt",
+  "contract_version": "1.0.0",
+  "receipt_id": "RCPT-0123456789abcdef",
+  "grant_id": "GRANT-0123456789abcdef",
+  "run_id": "RUN-0123456789ab",
+  "task_id": "T002",
+  "adapter_id": "codex",
+  "outcome": "denied",
+  "started_at": "2026-10-09T00:00:00.000Z",
+  "completed_at": "2026-10-09T00:00:01.000Z",
+  "tool_calls": [{ "tool": "write", "path": "src/a.js", "decision": "deny" }],
+  "evidence_refs": [],
+  "failure_code": "CAPABILITY_DENIED"
+}

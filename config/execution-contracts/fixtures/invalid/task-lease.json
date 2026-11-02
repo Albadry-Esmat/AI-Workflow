@@ -1,0 +1,3 @@
+{
+  "contract_type": "task-lease", "contract_version": "1.0.0", "lease_id": "LEASE-1111111111111111", "run_id": "RUN-111111111111", "task_id": "T001", "principal": { "id": "human:operator", "kind": "human" }, "delegation_depth": 3, "max_delegation_depth": 1, "issued_at": "2026-10-17T10:00:00Z", "expires_at": "2026-10-17T10:15:00Z"
+}

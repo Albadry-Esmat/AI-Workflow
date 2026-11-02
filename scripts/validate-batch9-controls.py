@@ -29,6 +29,9 @@ def run(command: list[str], cwd: Path = ROOT, expect: int = 0) -> subprocess.Com
     env = os.environ.copy()
     env.setdefault("AIW_AJV_BIN", str(ROOT / "scripts/validate-json-schema.mjs"))
     env.setdefault("AIW_PYTHON_BIN", sys.executable)
+    # Fixture copies intentionally omit dependencies. Resolve only this
+    # checkout's installed Node libraries, like the explicit Python/AJV tools.
+    env["NODE_PATH"] = str(ROOT / "node_modules")
     result = subprocess.run(command, cwd=cwd, text=True, capture_output=True, env=env)
     if result.returncode != expect:
         raise AssertionError(f"command failed with {result.returncode}: {' '.join(command)}\nstdout={result.stdout}\nstderr={result.stderr}")
@@ -37,7 +40,7 @@ def run(command: list[str], cwd: Path = ROOT, expect: int = 0) -> subprocess.Com
 
 def copy_source(destination: Path) -> None:
     def ignore(path: str, names: list[str]) -> set[str]:
-        ignored = {".git", "node_modules", "artifacts", "__pycache__"}
+        ignored = {".git", "node_modules", ".venv", "artifacts", "__pycache__", "graphify-out", "backups", ".archify"}
         return {name for name in names if name in ignored}
     shutil.copytree(ROOT, destination, ignore=ignore, dirs_exist_ok=True)
 
@@ -90,18 +93,18 @@ def main() -> int:
             copy_source(temp)
             draft = temp / "artifacts/skill-scaffolds/validator-demo-skill"
             run([
-                "python3", str(ROOT / "scripts/create-skill-scaffold.py"),
+                sys.executable, str(ROOT / "scripts/create-skill-scaffold.py"),
                 "--name", "validator-demo-skill", "--domain", "system",
                 "--description", "Batch 9 validator fixture skill.",
                 "--team", "platform", "--maintainer", "batch9-validator",
                 "--output-root", str(draft.parent),
             ])
             before_index = (temp / "skills/index.yaml").read_text()
-            dry = run(["python3", str(ROOT / "scripts/apply-skill-scaffold.py"), "--root", str(temp), "--scaffold", str(draft)])
+            dry = run([sys.executable, str(ROOT / "scripts/apply-skill-scaffold.py"), "--root", str(temp), "--scaffold", str(draft)])
             assert '"verdict": "plan"' in dry.stdout
             assert (temp / "skills/index.yaml").read_text() == before_index
             applied = run([
-                "python3", str(ROOT / "scripts/apply-skill-scaffold.py"), "--root", str(temp),
+                sys.executable, str(ROOT / "scripts/apply-skill-scaffold.py"), "--root", str(temp),
                 "--scaffold", str(draft), "--apply", "--approved-by", "batch9-validator",
             ])
             assert '"registered": true' in applied.stdout
@@ -120,7 +123,7 @@ def main() -> int:
             copy_source(temp)
             draft = temp / "artifacts/skill-scaffolds/rollback-demo-skill"
             run([
-                "python3", str(ROOT / "scripts/create-skill-scaffold.py"),
+                sys.executable, str(ROOT / "scripts/create-skill-scaffold.py"),
                 "--name", "rollback-demo-skill", "--domain", "system",
                 "--description", "Batch 9 rollback fixture skill.", "--output-root", str(draft.parent),
             ])
@@ -128,7 +131,7 @@ def main() -> int:
             skill_file.write_text(skill_file.read_text().replace("## Purpose", "## Objective"))
             before = (temp / "skills/index.yaml").read_text()
             result = run([
-                "python3", str(ROOT / "scripts/apply-skill-scaffold.py"), "--root", str(temp),
+                sys.executable, str(ROOT / "scripts/apply-skill-scaffold.py"), "--root", str(temp),
                 "--scaffold", str(draft), "--apply", "--approved-by", "batch9-validator",
             ], expect=1)
             assert "missing sections" in (result.stdout + result.stderr).lower()
@@ -142,27 +145,27 @@ def main() -> int:
             input_path = temp / "feedback.jsonl"
             input_path.write_text((ROOT / "evals/feedback/feedback-input.jsonl").read_text())
             pending = run([
-                "python3", str(ROOT / "scripts/ingest-feedback-to-eval.py"), "--input", str(input_path),
+                sys.executable, str(ROOT / "scripts/ingest-feedback-to-eval.py"), "--input", str(input_path),
                 "--output", str(temp / "pending.json"), "--corpus-root", str(temp / "corpus"),
             ])
             assert '"pending": 2' in pending.stdout
             assert not (temp / "corpus").exists()
             approved = run([
-                "python3", str(ROOT / "scripts/ingest-feedback-to-eval.py"), "--input", str(input_path),
+                sys.executable, str(ROOT / "scripts/ingest-feedback-to-eval.py"), "--input", str(input_path),
                 "--output", str(temp / "approved.json"), "--corpus-root", str(temp / "corpus"),
                 "--approve", "FB-BATCH9-001", "--approved-by", "batch9-validator",
             ])
             assert '"approved": 1' in approved.stdout
             assert (temp / "corpus/cases/FB-BATCH9-001.json").is_file()
             duplicate = run([
-                "python3", str(ROOT / "scripts/ingest-feedback-to-eval.py"), "--input", str(input_path),
+                sys.executable, str(ROOT / "scripts/ingest-feedback-to-eval.py"), "--input", str(input_path),
                 "--output", str(temp / "duplicate.json"), "--corpus-root", str(temp / "corpus"),
             ])
             assert '"duplicates": 1' in duplicate.stdout
             sensitive = temp / "sensitive.jsonl"
             sensitive.write_text('{"feedback_id":"FB-BATCH9-SECRET","skill_name":"security-review","source":"human-feedback","task_summary":"x","expected_properties":["y"],"sensitivity_class":"internal","token":"blocked"}\n')
             blocked = run([
-                "python3", str(ROOT / "scripts/ingest-feedback-to-eval.py"), "--input", str(sensitive),
+                sys.executable, str(ROOT / "scripts/ingest-feedback-to-eval.py"), "--input", str(sensitive),
                 "--output", str(temp / "sensitive-report.json"), "--corpus-root", str(temp / "corpus"),
             ], expect=1)
             assert '"invalid": 1' in blocked.stdout
@@ -172,7 +175,7 @@ def main() -> int:
         with tempfile.TemporaryDirectory(prefix="aiw-batch9-autonomy-") as raw:
             temp = Path(raw)
             result = run([
-                "python3", str(ROOT / "scripts/run-autonomy-experiments.py"),
+                sys.executable, str(ROOT / "scripts/run-autonomy-experiments.py"),
                 "--output-root", str(temp / "autonomy"),
             ])
             summary = json.loads(result.stdout)
@@ -181,7 +184,7 @@ def main() -> int:
             assert summary["external_writes"] == 0
             assert summary["promoted"] == 0
             approved = run([
-                "python3", str(ROOT / "scripts/run-autonomy-experiments.py"),
+                sys.executable, str(ROOT / "scripts/run-autonomy-experiments.py"),
                 "--pattern", "routing", "--output-root", str(temp / "approved"),
                 "--approve", "--approved-by", "batch9-validator",
             ])
@@ -192,7 +195,7 @@ def main() -> int:
         with tempfile.TemporaryDirectory(prefix="aiw-batch9-consolidation-") as raw:
             temp = Path(raw)
             result = run([
-                "python3", str(ROOT / "scripts/analyze-skill-consolidation.py"),
+                sys.executable, str(ROOT / "scripts/analyze-skill-consolidation.py"),
                 "--output", str(temp / "report.json"),
             ])
             report = json.loads(result.stdout)

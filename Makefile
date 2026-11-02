@@ -13,6 +13,8 @@
 
 .DEFAULT_GOAL := help
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
+# Child scripts using python3 must use the same local environment as PYTHON.
+export PATH := $(if $(wildcard .venv/bin/python),$(CURDIR)/.venv/bin:$(PATH),$(PATH))
 
 # ── Help ──────────────────────────────────────────────────────────────────────
 help: ## Show this help message
@@ -78,6 +80,12 @@ validate: ## Run the full skill, contract, Batch 6/7/8/9, evaluation, and operat
 	@$(MAKE) validate-onboarding-o6
 	@$(MAKE) validate-onboarding-o7
 	@$(MAKE) validate-evals
+	@$(MAKE) test-components
+
+.PHONY: test-components
+test-components: ## Run control-plane, planning, efficiency, operations and discovery contract regressions
+	@node --test tests/skill-inventory.test.js tests/control-plane/*.test.js tests/planning-intelligence/*.test.js tests/efficiency/*.test.js tests/operations/*.test.js
+	@$(PYTHON) tests/test-slo-measurements.py
 
 preflight: ## Run the local, no-remote preflight checks
 	@bash scripts/preflight-check.sh
@@ -133,7 +141,6 @@ validate-batch7: ## Validate Batch 7 quality, policy, traceability, and context 
 	@$(MAKE) test-context-preservation
 
 validate-batch8: ## Run Batch 8 operational evidence, SLO, privacy, incident, and supply-chain controls
-	@$(MAKE) operational-evidence
 	@$(MAKE) generate-sbom
 	@$(MAKE) scan-supply-chain
 	@$(MAKE) test-telemetry-privacy
@@ -243,8 +250,8 @@ test-telemetry-privacy: ## Test Batch 8 opt-out, redaction, allowlist, and reten
 simulate-incident-containment: ## Run contained runaway, prompt-injection, supply-chain, and credential fixtures
 	@$(PYTHON) scripts/simulate-incident-containment.py
 
-measure-slos: ## Measure Batch 8 SLOs from local evaluation and operational evidence
-	@$(PYTHON) scripts/measure-slos.py
+measure-slos: eval-quick-review operational-evidence ## Measure Batch 8 SLOs from fresh local evaluation and operational evidence
+	@$(PYTHON) scripts/measure-slos.py $(if $(OUTPUT_ROOT),--evaluation-report "$(OUTPUT_ROOT)/evaluation-report.json",)
 
 evaluate-model-compatibility: ## Evaluate model/provider compatibility and rollback behavior
 	@$(PYTHON) scripts/evaluate-model-compatibility.py
@@ -259,7 +266,7 @@ validate-evals: ## Validate Batch 5/6 evaluation definitions, fixtures, and repl
 	@$(PYTHON) scripts/validate-quick-review-evals.py
 
 eval-quick-review: ## Run the Batch 5/6 golden, adversarial, budget, and policy evaluation suite
-	@$(PYTHON) scripts/evaluate-quick-review.py $(if $(OUTPUT_ROOT),--output-root $(OUTPUT_ROOT),)
+	@$(PYTHON) scripts/evaluate-quick-review.py $(if $(OUTPUT_ROOT),--output-root "$(OUTPUT_ROOT)",)
 
 eval-quality-vector: ## Aggregate evaluation evidence into the Batch 7 quality vector
 	@$(PYTHON) scripts/evaluate-quality-vector.py $(if $(MANIFEST),--manifest $(MANIFEST),)

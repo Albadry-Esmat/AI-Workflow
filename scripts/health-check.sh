@@ -165,9 +165,14 @@ header "Skill count consistency"
 
 if command -v grep &>/dev/null; then
   INDEX_COUNT=$(grep -c "^- id:" "$ROOT/skills/index.yaml" 2>/dev/null || echo 0)
-  DIR_COUNT=$(find "$ROOT/.agents/skills" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')
-  if [[ "$INDEX_COUNT" -eq "$DIR_COUNT" ]] && [[ "$INDEX_COUNT" -gt 0 ]]; then
-    _ok "index.yaml ($INDEX_COUNT) matches .agents/skills/ ($DIR_COUNT)"
+  DIR_COUNT=$(find "$ROOT/.agents/skills" -mindepth 1 -maxdepth 1 \( -type d -o -type l \) 2>/dev/null | wc -l | tr -d ' ')
+  INTEGRATION_COUNT=0
+  if ! INTEGRATION_COUNT=$(node "$ROOT/scripts/skill-inventory.js" --integration-count); then
+    _fail "Canonical skill/integration inventory is invalid"
+    INTEGRATION_COUNT=0
+  fi
+  if [[ "$((INDEX_COUNT+INTEGRATION_COUNT))" -eq "$DIR_COUNT" ]] && [[ "$INDEX_COUNT" -gt 0 ]]; then
+    _ok "$INDEX_COUNT portable skills + $INTEGRATION_COUNT validated integrations match .agents/skills/ ($DIR_COUNT)"
   else
     _fail "Skill count mismatch — index.yaml: $INDEX_COUNT, .agents/skills/: $DIR_COUNT"
     echo "       Run: make validate — for a full diagnostic"

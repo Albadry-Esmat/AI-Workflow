@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "startedAt": "2026-11-02T21:27:49.978Z",
+  "specification": {
+    "path": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/candidate.archify.md",
+    "sha256": "e6584d9d99ff9b0ee27a37d6b5d329d4663569277593b79ce464bf2916d11079",
+    "bytes": 4333
+  },
+  "artifact": {
+    "path": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/project-health.html",
+    "sha256": "c1a5fed30ea9dfa46a3e7b916aaeca2eebdfc6779fdbdd2ad2027986087b8037",
+    "bytes": 556464
+  },
+  "stages": {
+    "browser-check": {
+      "status": "not-run",
+      "execution": "not-requested"
+    },
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/Users/albadryesmat/.hermes/node/bin/node",
+        "/Users/albadryesmat/.codex/skills/archify/bin/archify.mjs",
+        "deliver",
+        "explainer",
+        "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/candidate.archify.md",
+        "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/project-health.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "e6584d9d99ff9b0ee27a37d6b5d329d4663569277593b79ce464bf2916d11079",
+          "bytes": 4333
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 350,
+      "command": [
+        "/Users/albadryesmat/.hermes/node/bin/node",
+        "/Users/albadryesmat/.codex/skills/archify/bin/archify.mjs",
+        "deliver",
+        "explainer",
+        "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/candidate.archify.md",
+        "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/project-health.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "e5f34aa1-78a6-494e-a5c1-15641aab9ca1",
+        "ok": true,
+        "command": "deliver",
+        "type": "explainer",
+        "input": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/candidate.archify.md",
+        "output": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/project-health.html",
+        "explainer": {
+          "preparedSha256": "697c7e4ecde0e7bfb13e0ea443aac9e08f6669ff26c37fdc8eac1b294dee7fb0",
+          "dependencies": [
+            {
+              "kind": "diagram-spec",
+              "id": "recovery-path",
+              "inline": true,
+              "sha256": "6f557adab71c6f3aa0c88f2b6b2a77149dd60f405ea1fdd7ae8fbf9fa1df4287",
+              "bytes": 1336
+            }
+          ]
+        },
+        "specification": {
+          "sha256": "e6584d9d99ff9b0ee27a37d6b5d329d4663569277593b79ce464bf2916d11079",
+          "bytes": 4333
+        },
+        "artifact": {
+          "sha256": "c1a5fed30ea9dfa46a3e7b916aaeca2eebdfc6779fdbdd2ad2027986087b8037",
+          "bytes": 556464
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 166,
+      "command": [
+        "/Users/albadryesmat/.hermes/node/bin/node",
+        "/Users/albadryesmat/.codex/skills/archify/bin/archify.mjs",
+        "check",
+        "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/project-health.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/project-health.html",
+        "family": "explainer",
+        "artifact": {
+          "sha256": "c1a5fed30ea9dfa46a3e7b916aaeca2eebdfc6779fdbdd2ad2027986087b8037",
+          "bytes": 556464
+        },
+        "checks": [
+          {
+            "name": "explainer_structure",
+            "ok": true,
+            "details": [
+              "51 unique DOM IDs"
+            ]
+          },
+          {
+            "name": "explainer_payload_identity",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_dependencies",
+            "ok": true,
+            "details": [
+              "1 frozen dependencies"
+            ]
+          },
+          {
+            "name": "explainer_native_diagrams",
+            "ok": true,
+            "details": [
+              "recovery-path: pass"
+            ]
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "issues": [],
+          "nativeDiagrams": [
+            {
+              "id": "recovery-path",
+              "receipt": {
+                "ok": true,
+                "file": "/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/archify-explainer-check-gW3PwR/child.html",
+                "artifact": {
+                  "sha256": "2c849fb59504a00b28697742c1ba706ddbd9ff9042c2a85955d20429353e4976",
+                  "bytes": 833401
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 59,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 6.413793103448276,
+                    "maxBends": 0,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 19,
+                    "minInteriorSegmentPx": null,
+                    "shortSegmentCount": 0,
+                    "shortEndpointSegmentCount": 0,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "legacy-930",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "limit": "legacy",
+                    "requestedTargetPx": null,
+                    "requestedTargetMet": null,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "boundary-to-lifecycle-1",
+                      "from": "boundary",
+                      "to": "lifecycle"
+                    },
+                    "minimumSourceTextPx": 8,
+                    "minimumProjectedTextPx": 6.413793103448276,
+                    "semanticTextCount": 9
+                  },
+                  "issues": []
+                }
+              }
+            }
+          ]
+        },
+        "diagnostics": [],
+        "provenance": "current",
+        "deliveryReceiptId": "e5f34aa1-78a6-494e-a5c1-15641aab9ca1"
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/project-health.finalize.json",
+    "summaryReceipt": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/project-health.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-11-02T21:27:50.584Z",
+  "durationMs": 605,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "cache-valid"
+  }
+}

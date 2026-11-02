@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/candidate.archify.md",
+    "sha256": "e6584d9d99ff9b0ee27a37d6b5d329d4663569277593b79ce464bf2916d11079",
+    "bytes": 4333
+  },
+  "artifact": {
+    "path": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/project-health.html",
+    "sha256": "c1a5fed30ea9dfa46a3e7b916aaeca2eebdfc6779fdbdd2ad2027986087b8037",
+    "bytes": 556464
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/project-health.finalize.json",
+    "summaryReceipt": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/project-health.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 605,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}

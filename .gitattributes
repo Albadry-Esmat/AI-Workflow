@@ -1,0 +1,3 @@
+# Archify's validated standalone bundles indent otherwise empty HTML lines.
+# Preserve renderer bytes/provenance; ordinary source keeps Git whitespace checks.
+/.archify/**/*.html whitespace=-blank-at-eol

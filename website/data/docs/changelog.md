@@ -9,6 +9,25 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Completion baseline — 2026-11-03
+
+- Reconciled the latest canonical implementation with remote main in an isolated completion branch, preserving both dirty source workspaces and retaining the remote GitHub-independence/verifier removals. Runtime activation and final acceptance remain incomplete.
+- Added a content-bound Spec Kit integration namespace alongside the portable skill catalog. Discovery validates all directories, source hashes, names and path containment; imported workflows cannot silently become pipeline skills.
+- Made pipeline role, placeholder and version resolution consistent across the compiler and reference validator. Existing skills cannot be hidden as placeholders. Reconciled 47 stale declarations with the versions already present in local source; no skill implementation version was changed by the pin reconciliation.
+- Bound task-graph v2 exports to repository revision and complete source-plan digest. Reject malformed plans, mismatched evidence revisions, duplicate evidence, invalid observation windows, cycles and missing owners with structured diagnostics.
+- Corrected invalid receipt diagnostics and expanded governance protection to the new authority modules/contracts. Normal local validation now executes the new component suites.
+- Producer dispatch evidence now requires an exact replayed runtime receipt, grant, identity and repository revision. Planned/caller-only outcomes reject; denied capability decisions are skipped regardless of the caller's outcome label. Successful host execution remains gated.
+- Runtime adapter synchronization now consumes the validated namespace inventory, retains contained canonical symlinks, rejects invalid preconditions before adapter changes, and uses randomly created temporary files. Legacy entrypoint checks explicitly verify route denial, no subprocess contact and no execution checkpoint.
+- Repaired legacy verified-approval fixtures, isolated runtime-absence tests, and supplied fresh evaluation prerequisites for service measurements. Latency metrics now derive from validated duration samples rather than a constant success value. These local fixtures do not establish production SLOs or host acceptance.
+
+### Feature 001 — local execution-control-plane consolidation
+
+- Added the Feature 001 contract registry, compiler/reducer core, route inventory, fail-closed AIW entrypoint checks, and deny-only OpenCode tool hook. Caller-injected runtime adapters are rejected; no governed host allow path is enabled.
+- Added signed checkpoint-proof validation against the configured trust store and system time; tests use an ephemeral key and production trust remains unconfigured. Added evidence-reference validation and reducer-backed recorder APIs for decisions, receipts, and route dispositions. Normal Task denial now passes through the shared runtime boundary and persists a correlation derived from its reducer submission; caller-provided correlations are rejected and Flow journals reject Normal correlations. No host adapter or allow route is enabled. See the [migration map](control-plane-migration.md) and [Feature 001 audit](audits/FEATURE_001_CONSOLIDATION_PLAN.md). Flow scheduling, live-host authorization, and complete grant-consumption event integration remain acceptance blockers.
+- Hardened the dormant read-only live-dispatch arguments: Codex explicitly requests `--sandbox read-only`, and Claude Code is limited to the `Read` tool. These arguments do not enable the routes; installed-host verification is still required.
+- Added an opt-in installed OpenCode 1.18.34 boundary harness with a loopback-only mock provider, OS-sandbox preflight, and native-write positive control. The plugin/model probe times out before a tool call, so T017 remains open; see the [host-boundary verification](audits/FEATURE_001_HOST_BOUNDARY_VERIFICATION.md).
+- Reproduced 100 canonical control-plane tests and 124 combined Feature 001–004 tests; the unchanged sibling candidate passed 80 tests, runtime selection passed 28 checks, and the Spec Kit structure check passed. No installed-host permission, real/external provider, external effect, commit, or merge was changed.
+
 ### Wave 3d — specialized pipeline wiring
 
 - Added the subordinate `release-producer` route (`pre-deploy` → `builder`) and its inherited, fail-closed model requirement without changing natural-language primary routing. Release review now rejects non-completed producer evidence, including failed dispatches, before gate consumption; deterministic routing and evidence regressions cover successful, denied, and failed dispatch outcomes.

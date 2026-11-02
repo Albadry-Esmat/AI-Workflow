@@ -84,7 +84,7 @@
       "skills": [
         {
           "name": "frontend-ux-architect",
-          "version": "^1.0.0",
+          "version": "^2.1.0",
           "max_retries": 2
         },
         {
@@ -103,7 +103,7 @@
       "skills": [
         {
           "name": "design-system-generator",
-          "version": "^1.0.0",
+          "version": "^2.1.0",
           "max_retries": 2
         }
       ]
@@ -125,7 +125,7 @@
       "skills": [
         {
           "name": "feature-planning",
-          "version": "^1.1.0",
+          "version": "^2.2.1",
           "max_retries": 2
         }
       ]
@@ -164,7 +164,7 @@
         },
         {
           "name": "testing-strategy",
-          "version": "^1.1.0",
+          "version": "^2.0.0",
           "max_retries": 2,
           "config": {
             "domain_hints": [
@@ -183,7 +183,7 @@
         },
         {
           "name": "test-generator",
-          "version": "^1.0.0",
+          "version": "^2.1.0",
           "max_retries": 2
         }
       ]
@@ -221,7 +221,7 @@
         },
         {
           "name": "ui-ux-compliance-guard",
-          "version": "^1.0.0",
+          "version": "^2.1.0",
           "max_retries": 1,
           "type": "validation_check"
         },

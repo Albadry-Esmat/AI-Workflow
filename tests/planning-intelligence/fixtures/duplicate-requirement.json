@@ -1,0 +1,10 @@
+{
+  "contract_type": "planning-plan", "contract_version": "1.0.0", "plan_id": "PLAN-DUPLICATE", "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "requirements": [
+    { "requirement_id": "REQ-001", "statement": "A", "evidence_ids": ["EVID-0000000000000001"], "priority": "P1", "confidence": 0.8, "assumptions": [], "risks": [], "acceptance_criteria": ["A"] },
+    { "requirement_id": "REQ-001", "statement": "B", "evidence_ids": ["EVID-0000000000000001"], "priority": "P1", "confidence": 0.8, "assumptions": [], "risks": [], "acceptance_criteria": ["B"] }
+  ],
+  "architecture": { "summary": "One graph.", "components": ["planner"], "authoritative_control_plane": "feature-001", "additional_execution_engines": [] },
+  "verification_strategy": ["Validate ids."],
+  "tasks": [{ "task_id": "T001", "title": "Plan", "requirement_ids": ["REQ-001"], "depends_on": [], "owner": "planner", "acceptance_criteria": ["Plan exists."] }]
+}

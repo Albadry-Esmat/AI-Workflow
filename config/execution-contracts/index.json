@@ -10,10 +10,138 @@
     "unknown_contract_version": "reject"
   },
   "contracts": [
-    { "contract_type": "run-manifest", "contract_version": "1.1.0", "schema": "run-manifest.schema.json", "stability": "experimental" },
-    { "contract_type": "step-execution", "contract_version": "1.1.0", "schema": "step-execution.schema.json", "stability": "experimental" },
-    { "contract_type": "artifact-reference", "contract_version": "1.0.0", "schema": "artifact-reference.schema.json", "stability": "experimental" },
-    { "contract_type": "gate-decision", "contract_version": "1.0.0", "schema": "gate-decision.schema.json", "stability": "experimental" },
-    { "contract_type": "policy-decision", "contract_version": "1.1.0", "schema": "policy-decision.schema.json", "stability": "experimental" }
+    {
+      "contract_type": "run-manifest",
+      "contract_version": "1.1.0",
+      "schema": "run-manifest.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "step-execution",
+      "contract_version": "1.1.0",
+      "schema": "step-execution.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "artifact-reference",
+      "contract_version": "1.0.0",
+      "schema": "artifact-reference.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "gate-decision",
+      "contract_version": "1.0.0",
+      "schema": "gate-decision.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "policy-decision",
+      "contract_version": "1.1.0",
+      "schema": "policy-decision.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "compiled-workflow",
+      "contract_version": "1.0.0",
+      "schema": "compiled-workflow.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "run-event",
+      "contract_version": "1.0.0",
+      "schema": "run-event.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "execution-grant",
+      "contract_version": "1.0.0",
+      "schema": "execution-grant.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "task-lease",
+      "contract_version": "1.0.0",
+      "schema": "task-lease.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "capability-decision",
+      "contract_version": "1.0.0",
+      "schema": "capability-decision.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "runtime-receipt",
+      "contract_version": "1.0.0",
+      "schema": "runtime-receipt.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "recovery-decision",
+      "contract_version": "1.0.0",
+      "schema": "recovery-decision.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "evidence-reference",
+      "contract_version": "1.0.0",
+      "schema": "evidence-reference.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "route-disposition",
+      "contract_version": "1.0.0",
+      "schema": "route-disposition.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "launcher-attestation",
+      "contract_version": "1.0.0",
+      "schema": "launcher-attestation.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "model-runtime-attestation",
+      "contract_version": "1.0.0",
+      "schema": "model-runtime-attestation.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "verified-approval",
+      "contract_version": "1.0.0",
+      "schema": "verified-approval.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "journal-head-anchor",
+      "contract_version": "1.0.0",
+      "schema": "journal-head-anchor.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "consumption-record",
+      "contract_version": "1.0.0",
+      "schema": "consumption-record.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "adapter-registration",
+      "contract_version": "1.0.0",
+      "schema": "adapter-registration.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "checkpoint-proof",
+      "contract_version": "1.0.0",
+      "schema": "checkpoint-proof.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "task-graph",
+      "contract_version": "2.0.0",
+      "schema": "../planning-contracts/task-graph.schema.json",
+      "stability": "experimental",
+      "owner": "planning-contracts"
+    }
   ]
 }

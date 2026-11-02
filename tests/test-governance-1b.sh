@@ -98,27 +98,33 @@ const old = gd.record({
 if (gd.resolve(old.decision_id).valid) process.exit(1);
 " && ok "expiry + gate/scope/subject binding enforced" || bad "binding"
 
-# 5. Authority assessment: authenticated human suffices; unauthenticated at
-#    high-stakes gates is reported insufficient (advisory in 1B, enforced in Phase 2).
+# 5. High-stakes approval requires verifier-backed evidence; caller claims are rejected.
 node -e "
 const gd = require('$ROOT/scripts/gate-decisions');
-const authed = gd.record({
-  gate_id: 'GATE-DEPLOY', gate_class: 'deployment', decision: 'approve',
-  principal: { type: 'human', id: 'release-captain', authenticated: true, source: 'chat-hitl' },
-  reason: 'deploy approved after reading release notes',
-});
-const r1 = gd.resolve(authed.decision_id);
-if (!r1.valid || r1.authority.sufficient_for_high_stakes !== true) process.exit(1);
-const anon = gd.record({
-  gate_id: 'GATE-DEPLOY', gate_class: 'deployment', decision: 'approve',
-  principal: { type: 'agent', id: 'primary', authenticated: false, source: 'orchestrator-relay' },
-  reason: 'agent-relayed approval without authentication',
-});
-const r2 = gd.resolve(anon.decision_id);
-if (!r2.valid) process.exit(1); // recorded and resolvable (1B does not reject)..
-if (r2.authority.sufficient_for_high_stakes !== false) process.exit(1);
-if (r2.authority.level !== 'unauthenticated-for-high-stakes') process.exit(1);
-" && ok "authority assessment distinguishes authenticated principals" || bad "authority"
+const fixture = require('$ROOT/tests/control-plane/verified-approval-fixture');
+(async () => {
+  const authed = await fixture.recordVerified(gd, {
+    gate_id: 'GATE-DEPLOY', gate_class: 'deployment', decision: 'approve',
+    subject_kind: 'repo_head', subject_hash_algorithm: 'sha256', subject_hash: 'a'.repeat(64),
+    execution_id: 'exec-deploy-verified',
+    principal: { type: 'human', id: 'release-captain', authenticated: true, source: 'verified-fixture' },
+    reason: 'deploy approved after reading release notes',
+  });
+  const r1 = gd.resolve(authed.decision_id);
+  if (!r1.valid || r1.authority.sufficient_for_high_stakes !== true) process.exit(1);
+  try {
+    gd.record({
+      gate_id: 'GATE-DEPLOY', gate_class: 'deployment', decision: 'approve',
+      subject_kind: 'repo_head', subject_hash_algorithm: 'sha256', subject_hash: 'b'.repeat(64),
+      principal: { type: 'human', id: 'claimed-captain', authenticated: true, source: 'caller-claim' },
+      reason: 'caller claims an authenticated deployment approval', execution_id: 'exec-deploy-unverified',
+    });
+    process.exit(1);
+  } catch (error) {
+    if (error.code !== 'UNVERIFIED_HIGH_STAKES_APPROVAL') throw error;
+  }
+})().catch((error) => { console.error(error.stack || error.message); process.exit(1); });
+" && ok "verified high-stakes approval accepted; caller claim rejected" || bad "authority"
 
 # 6. Concurrent records keep a valid chain with unique ids.
 node -e "

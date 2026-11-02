@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-03",
+  "state": "locally_verified_uncommitted_baseline_not_release_acceptance",
+  "base_revision": "f7548a8bd4034499bb8919f910750881b8c280bd",
+  "branch": "codex/project-completion-20261102",
+  "source_manifest_sha256": "0d7b5b273e25abeeb0436ea2cc48b9c29c28b26f6cded750d48a0b247940b816",
+  "initial_manifest_sha256": "b268932d7fe6eaf4a7caa7331ab4b821302aac3cd3b5c32c0906467d9b30ed89",
+  "delta_during_full_run": [
+    "scripts/sync-runtimes.sh",
+    "tests/skill-inventory.test.js"
+  ],
+  "delta_disposition": "Only temporary-file cleanup and its inventory regression changed during the full run. Final component suite and subsequent complete preflight ran after this repair. Final release still requires a stable exact-candidate run.",
+  "dependency_isolation": {
+    "root": "fresh npm ci --ignore-scripts --no-audit --no-fund",
+    "plugin": "fresh npm ci --prefix .opencode --ignore-scripts --no-audit --no-fund",
+    "python": "fresh Python 3.11 venv; pip install --requirement requirements-dev.txt",
+    "shared_dependency_symlinks": false
+  },
+  "commands": [
+    {
+      "command": "make validate",
+      "exit_code": 0,
+      "log": "make-validate.log",
+      "component_tests": {
+        "passed": 142,
+        "failed": 0,
+        "skipped": 2,
+        "total": 144
+      },
+      "python_slo_tests": {
+        "passed": 4,
+        "failed": 0
+      }
+    },
+    {
+      "command": "bash scripts/preflight-check.sh",
+      "exit_code": 0,
+      "log": "preflight.log"
+    }
+  ],
+  "limits": [
+    "Installed-host tests remain opt-in/skipped in these default runs.",
+    "No accepted runtime allow path, Flow scheduler, production trust or final independent T035 review is established.",
+    "Focused source reviews do not constitute final-candidate acceptance."
+  ]
+}

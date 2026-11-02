@@ -21,6 +21,16 @@ const {loadPolicies, isGovernancePath} = require('$ROOT/scripts/policy-loader');
 const {policies} = loadPolicies();
 if (!isGovernancePath('.github/workflows/agent-review.yml', policies)) process.exit(1);
 if (!isGovernancePath('config/merge-policy.yml', policies)) process.exit(1);
+for (const protectedPath of [
+  'scripts/control-plane/agent-runtime.js', 'scripts/control-plane/capability-broker.js',
+  'scripts/planning/task-graph.js', 'scripts/efficiency/budget-ledger.js',
+  'scripts/operations/skill-lifecycle.js', 'config/execution-contracts/runtime-receipt.schema.json',
+  'config/planning-contracts/task-graph.schema.json', 'config/operations-contracts/skill-catalog.schema.json',
+  '.opencode/plugins/feature-001-boundary.js', 'scripts/skill-inventory.js',
+  'skills/index.yaml', 'skills/integrations.json', 'config/skill-integrations.schema.json'
+]) {
+  if (!isGovernancePath(protectedPath, policies)) { console.error('unprotected authority: ' + protectedPath); process.exit(1); }
+}
 if (isGovernancePath('scripts/checkpointer.js', policies)) process.exit(1);
 if (isGovernancePath('docs/how-to-use.md', policies)) process.exit(1);
 " && ok "governance path classification" || bad "governance classification"

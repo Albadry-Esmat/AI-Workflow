@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/execution/task-lease.schema.json",
+  "title": "AI-Workflow Task Lease",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_type", "contract_version", "lease_id", "run_id", "task_id", "principal", "delegation_depth", "max_delegation_depth", "issued_at", "expires_at"],
+  "properties": {
+    "contract_type": { "const": "task-lease" },
+    "contract_version": { "const": "1.0.0" },
+    "lease_id": { "type": "string", "pattern": "^LEASE-[0-9a-f]{16}$" },
+    "run_id": { "type": "string", "pattern": "^RUN-[0-9a-f]{12}$" },
+    "task_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]{1,99}$" },
+    "principal": { "type": "object", "additionalProperties": false, "required": ["id", "kind"], "properties": { "id": { "type": "string", "minLength": 1, "maxLength": 200 }, "kind": { "type": "string", "enum": ["human", "agent", "service"] } } },
+    "delegation_depth": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "max_delegation_depth": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" }
+  },
+  "not": {
+    "anyOf": [
+      { "properties": { "delegation_depth": { "const": 1 }, "max_delegation_depth": { "const": 0 } }, "required": ["delegation_depth", "max_delegation_depth"] },
+      { "properties": { "delegation_depth": { "const": 2 }, "max_delegation_depth": { "enum": [0, 1] } }, "required": ["delegation_depth", "max_delegation_depth"] },
+      { "properties": { "delegation_depth": { "const": 3 }, "max_delegation_depth": { "enum": [0, 1, 2] } }, "required": ["delegation_depth", "max_delegation_depth"] }
+    ]
+  }
+}

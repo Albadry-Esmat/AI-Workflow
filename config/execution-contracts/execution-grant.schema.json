@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/execution/execution-grant.schema.json",
+  "title": "AI-Workflow Execution Grant",
+  "description": "Task-scoped single-use authorization envelope. A record alone is not valid unless broker policy verifies it.",
+  "type": "object", "additionalProperties": false,
+  "required": ["contract_type", "contract_version", "grant_id", "run_id", "task_id", "agent_identity", "source_sha", "model_id", "runtime_id", "tools", "paths", "issued_at", "expires_at", "lease", "single_use", "issuer_id", "issuer_key_id", "issuer_signature"],
+  "properties": {
+    "contract_type": { "const": "execution-grant", "type": "string" },
+    "contract_version": { "const": "1.0.0", "type": "string" },
+    "grant_id": { "type": "string", "pattern": "^GRANT-[0-9a-f]{16}$" },
+    "run_id": { "type": "string", "pattern": "^RUN-[0-9a-f]{12}$" },
+    "task_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]{1,99}$" },
+    "agent_identity": { "type": "object", "required": ["agent", "principal"], "properties": { "agent": { "type": "string", "minLength": 1 }, "principal": { "type": "object" } } },
+    "source_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "model_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "runtime_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,80}$" },
+    "tools": { "type": "array", "uniqueItems": true, "items": { "type": "string", "enum": ["read", "grep", "glob", "plan", "write", "shell", "git", "deploy", "network", "secrets"] } },
+    "paths": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 1024 } },
+    "approval_ref": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "lease": { "type": "object", "additionalProperties": false, "required": ["expires_at", "delegation_depth", "max_delegation_depth"], "properties": { "expires_at": { "type": "string", "format": "date-time" }, "delegation_depth": { "type": "integer", "minimum": 0, "maximum": 3 }, "max_delegation_depth": { "type": "integer", "minimum": 0, "maximum": 3 } } },
+    "single_use": { "type": "boolean", "const": true },
+    "issuer_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "issuer_key_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "issuer_signature": { "type": "string", "pattern": "^[A-Za-z0-9+/]+={0,2}$", "maxLength": 1024 }
+  }
+}
