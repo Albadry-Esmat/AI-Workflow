@@ -11,11 +11,21 @@ function requireProvider(provider, method) {
   return provider;
 }
 
-async function readVerifiedHead({ provider, verifier, run_id }) {
+async function readOptionalVerifiedHead({ provider, verifier, run_id }) {
   const state = requireProvider(provider, 'readHead');
   let evidence;
   try { evidence = await state.readHead({ run_id }); } catch (error) { if (error?.code) throw error; fail('PROTECTED_STATE_UNAVAILABLE', 'protected head could not be read'); }
-  return contracts.verifyEvidence({ verifier, kind: 'journalHead', evidence, expected: { run_id } });
+  if (evidence === null) return null; // Absence grants nothing; conditional creation still decides.
+  return contracts.verifyEvidence({ verifier, kind: 'journalHead', evidence, expected: {
+    run_id, authority_id: state.authority_id || state.provider_id,
+    ...(state.issuer_key_id ? { issuer_key_id: state.issuer_key_id } : {}),
+  } });
+}
+
+async function readVerifiedHead(input) {
+  const result = await readOptionalVerifiedHead(input);
+  if (!result) fail('PROTECTED_HEAD_MISSING', 'protected journal head does not exist');
+  return result;
 }
 
 async function assertJournalHead({ provider, verifier, run_id, sequence, event_hash }) {
@@ -53,21 +63,22 @@ function requireOutcome(result, state, operation) {
   return result;
 }
 
-async function appendAndAdvance({ provider, verifier, event, expected_head = null }) {
-  const state = requireProvider(provider, 'appendAndAdvance');
+async function appendProtected({ provider, verifier, event, expected_head = null, consumption = null, operation }) {
+  const state = requireProvider(provider, operation);
   const canonicalEvent = requireEvent(event);
   let result;
   try {
-    result = await state.appendAndAdvance({
+    result = await state[operation]({
       run_id: canonicalEvent.run_id,
       event: canonicalEvent,
       expected_head,
+      ...(consumption ? { consumption } : {}),
     });
   } catch (error) {
     if (error?.code) throw error;
     fail('PROTECTED_APPEND_UNAVAILABLE', 'protected journal append could not be confirmed');
   }
-  requireOutcome(result, state, 'appendAndAdvance');
+  requireOutcome(result, state, operation);
   if (!['appended', 'idempotent'].includes(result.outcome)) {
     fail('PROTECTED_JOURNAL_CONFLICT', 'protected journal append was not accepted atomically');
   }
@@ -75,11 +86,53 @@ async function appendAndAdvance({ provider, verifier, event, expected_head = nul
     run_id: canonicalEvent.run_id,
     sequence: canonicalEvent.sequence,
     event_hash: canonicalEvent.event_hash,
+    authority_id: state.authority_id || state.provider_id,
+    ...(state.issuer_key_id ? { issuer_key_id: state.issuer_key_id } : {}),
   } });
   if (expected_head && result.anchor.revision !== expected_head.revision + 1 && result.outcome === 'appended') {
     fail('PROTECTED_JOURNAL_REVISION_INVALID', 'protected journal anchor did not advance exactly once');
   }
-  return { outcome: result.outcome, anchor: verified.evidence, verification: verified.verification };
+  let consumed = null;
+  if (consumption) consumed = await contracts.verifyEvidence({ verifier, kind: 'consumption', evidence: result.record, expected: {
+    ...consumption, authority_id: state.authority_id || state.provider_id,
+  } });
+  return { outcome: result.outcome, anchor: verified.evidence, verification: verified.verification,
+    ...(consumed ? { consumption: consumed.evidence, consumption_verification: consumed.verification } : {}) };
+}
+
+async function appendAndAdvance(input) {
+  if (input?.event?.event_type === 'INVOCATION_PREPARED') fail('PROTECTED_INVOCATION_ATOMIC_REQUIRED', 'invocation reservation cannot use an unpaired head append');
+  return appendProtected({ ...input, operation: 'appendAndAdvance', consumption: null });
+}
+
+function invocationConsumption({ event, grant, decision }) {
+  const intent = require('./invocation-intent').validateInvocationIntent(event?.payload?.intent, { grant, decision });
+  if (!grant || !decision || event.event_type !== 'INVOCATION_PREPARED'
+      || event.run_id !== intent.run_id || event.task_id !== intent.task_id || event.grant_id !== intent.grant_id
+      || typeof grant.agent_identity?.execution_id !== 'string' || !grant.agent_identity.execution_id) {
+    fail('PROTECTED_INVOCATION_BINDING_INVALID', 'protected invocation must bind the exact reducer-owned grant, decision and execution');
+  }
+  return { resource_type: 'execution-grant', resource_id: intent.grant_id,
+    run_id: intent.run_id, execution_id: grant.agent_identity.execution_id, scope_hash: intent.invocation_id.slice(4) };
+}
+
+async function appendInvocation({ provider, verifier, event, expected_head = null, grant, decision }) {
+  const consumption = invocationConsumption({ event, grant, decision });
+  return appendProtected({ provider, verifier, event, expected_head, consumption, operation: 'appendInvocation' });
+}
+
+async function verifyInvocationConsumption({ provider, verifier, event, grant, decision }) {
+  const consumption = invocationConsumption({ event, grant, decision });
+  const state = requireProvider(provider, 'readInvocation');
+  let result;
+  try { result = await state.readInvocation({ run_id: event.run_id, event, consumption }); }
+  catch (error) { if (error?.code) throw error; fail('PROTECTED_STATE_UNAVAILABLE', 'invocation consumption proof could not be read'); }
+  requireOutcome(result, state, 'readInvocation');
+  if (result.event_hash !== event.event_hash || result.invocation_id !== event.payload.intent.invocation_id) {
+    fail('PROTECTED_INVOCATION_BINDING_INVALID', 'protected consumption proof does not bind the prepared signed event');
+  }
+  return contracts.verifyEvidence({ verifier, kind: 'consumption', evidence: result.record,
+    expected: { ...consumption, authority_id: state.authority_id || state.provider_id } });
 }
 
 async function verifyJournalReplay({ provider, verifier, run_id, events }) {
@@ -112,7 +165,7 @@ async function consumeProtectedResource({ provider, verifier, resource_type, res
   if (result.outcome === 'replayed') fail('PROTECTED_CONSUMPTION_REPLAYED', 'protected resource has already been consumed');
   if (result.outcome !== 'consumed') fail('PROTECTED_CONSUMPTION_DENIED', 'protected consumption was not atomically accepted');
   const verified = await contracts.verifyEvidence({ verifier, kind: 'consumption', evidence: result.record, expected: {
-    resource_type, resource_id, run_id, execution_id, scope_hash, authority_id: state.provider_id,
+    resource_type, resource_id, run_id, execution_id, scope_hash, authority_id: state.authority_id || state.provider_id,
   } });
   return { evidence: verified.evidence, verification: verified.verification };
 }
@@ -136,5 +189,5 @@ async function consumeProtectedDecision({ provider, verifier, decision, run_id, 
     run_id, execution_id: decision.execution_id, scope_hash: binding });
 }
 
-module.exports = { readVerifiedHead, assertJournalHead, consumeOnce, appendAndAdvance, verifyJournalReplay,
+module.exports = { readOptionalVerifiedHead, readVerifiedHead, assertJournalHead, consumeOnce, appendAndAdvance, appendInvocation, verifyInvocationConsumption, verifyJournalReplay,
   consumeProtectedResource, consumeProtectedGrant, consumeProtectedDecision, scopeHash };

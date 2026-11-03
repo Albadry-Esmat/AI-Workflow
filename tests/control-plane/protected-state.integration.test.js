@@ -114,6 +114,39 @@ test('R4 rejects a rolled-back journal prefix during protected replay and preser
   await assert.rejects(protectedState.verifyJournalReplay({ provider, verifier: verifier(), run_id: RUN, events: [first] }), { code: 'JOURNAL_HEAD_MISMATCH' });
 });
 
+test('R4 repairs the exact non-initial event after a lost response even after the live append window expires', async () => {
+  const provider = fixtureProvider();
+  const durableAppend = provider.appendAndAdvance.bind(provider);
+  let loseResponse = false;
+  provider.appendAndAdvance = async (input) => {
+    const result = await durableAppend(input);
+    if (loseResponse) { loseResponse = false; throw new Error('lost response after protected commit'); }
+    return result;
+  };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aiw-protected-suffix-repair-'));
+  const journal = path.join(dir, 'events.jsonl');
+  const actualNow = Date.now;
+  try {
+    const first = event(0);
+    await reducer.appendEventProtected(journal, first, { provider, verifier: verifier() });
+    const second = event(1, first.event_hash);
+    loseResponse = true;
+    await assert.rejects(reducer.appendEventProtected(journal, second, { provider, verifier: verifier() }), { code: 'PROTECTED_APPEND_UNAVAILABLE' });
+    assert.equal(reducer.replayEvents(journal).events.length, 1);
+    await assert.rejects(reducer.replayEventsProtected(journal, { provider, verifier: verifier() }), { code: 'JOURNAL_HEAD_MISMATCH' });
+    const different = event(1, first.event_hash);
+    await assert.rejects(reducer.appendEventProtected(journal, different, { provider, verifier: verifier() }), { code: 'JOURNAL_HEAD_MISMATCH' });
+    const future = actualNow() + 600000;
+    Date.now = () => future;
+    const repaired = await reducer.appendEventProtected(journal, second, { provider, verifier: verifier() });
+    assert.equal(repaired.events.length, 2);
+    assert.equal(repaired.events[1].event_hash, second.event_hash);
+    assert.equal((await reducer.appendEventProtected(journal, second, { provider, verifier: verifier() })).events.length, 2);
+    const unanchored = event(2, second.event_hash);
+    await assert.rejects(reducer.appendEventProtected(journal, unanchored, { provider, verifier: verifier() }), { code: 'EVENT_TIMESTAMP_UNTRUSTED' });
+  } finally { Date.now = actualNow; fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('R4 reducer protected append rejects local suffix deletion and replays exact signed events', async () => {
   const provider = fixtureProvider(); const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aiw-protected-journal-')); const journal = path.join(dir, 'events.jsonl');
   try {
@@ -145,4 +178,17 @@ test('R4 atomically consumes protected grants and verified decisions exactly onc
   ]);
   assert.equal(decisionResults.filter((result) => result.status === 'fulfilled').length, 1);
   assert.equal(decisionResults.filter((result) => result.status === 'rejected' && result.reason.code === 'PROTECTED_CONSUMPTION_REPLAYED').length, 1);
+});
+
+test('R4 distinguishes an absent new run from full local journal truncation using a known run id', async () => {
+  const provider = fixtureProvider(); const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aiw-protected-empty-'));
+  const journal = path.join(dir, 'events.jsonl'); const context = { provider, verifier: verifier(), run_id: RUN };
+  try {
+    assert.equal((await reducer.replayEventsProtected(journal, context)).events.length, 0);
+    await assert.rejects(reducer.replayEventsProtected(journal, { provider, verifier: verifier() }), { code: 'PROTECTED_REPLAY_RUN_REQUIRED' });
+    await reducer.appendEventProtected(journal, event(0), context);
+    await assert.rejects(reducer.replayEventsProtected(journal, { ...context, run_id: 'RUN-abcdefabcdef' }), { code: 'EVENT_RUN_MISMATCH' });
+    fs.writeFileSync(journal, '');
+    await assert.rejects(reducer.replayEventsProtected(journal, context), { code: 'JOURNAL_HEAD_MISMATCH' });
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

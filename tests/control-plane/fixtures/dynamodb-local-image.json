@@ -1,0 +1,10 @@
+{
+  "version": "3.3.2",
+  "repository": "amazon/dynamodb-local",
+  "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.DownloadingAndRunning.html",
+  "digests": {
+    "arm64": "sha256:446231fef0b932e294c58f308f83ba8a582eb87837c3d4a45b25a7994c623c93",
+    "amd64": "sha256:bc216b4351fab2299ed73511118405721ecc6e26d9a231344b08dc3e8bdddcaf"
+  },
+  "policy": "Explicit opt-in only; image must already exist locally; never pull or provision a cloud service from the test."
+}

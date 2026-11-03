@@ -4,71 +4,22 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createDynamoDbProtectedState } = require('../../scripts/control-plane/providers/dynamodb-protected-state');
 
-const NOW = '2030-01-01T00:00:00.000Z';
-const RUN = 'RUN-0123456789ab';
-const HASH_A = 'a'.repeat(64);
-const HASH_B = 'b'.repeat(64);
-class GetCommand { constructor(input) { this.input = input; } }
-class PutCommand { constructor(input) { this.input = input; } }
-class TransactWriteCommand { constructor(input) { this.input = input; } }
-const commands = { GetCommand, PutCommand, TransactWriteCommand };
-const keyOf = (key) => `${key.pk}\u0000${key.sk}`;
-
-function memoryDynamo() {
-  const tables = new Map();
-  const table = (name) => { if (!tables.has(name)) tables.set(name, new Map()); return tables.get(name); };
-  let loseTransactionResponse = false;
-  let losePutResponse = false;
-  let malformedRead = false;
-  const client = { async send(command) {
-    const input = command.input;
-    if (command instanceof GetCommand) {
-      if (malformedRead) return { Item: 'not-an-object' };
-      const item = table(input.TableName).get(keyOf(input.Key));
-      return item ? { Item: structuredClone(item) } : {};
-    }
-    if (command instanceof PutCommand) {
-      const rows = table(input.TableName); const key = keyOf(input.Item);
-      if (rows.has(key)) { const error = new Error('conditional'); error.name = 'ConditionalCheckFailedException'; throw error; }
-      rows.set(key, structuredClone(input.Item));
-      if (losePutResponse) { losePutResponse = false; throw new Error('lost response'); }
-      return {};
-    }
-    if (command instanceof TransactWriteCommand) {
-      const [update, put] = input.TransactItems;
-      const heads = table(update.Update.TableName); const events = table(put.Put.TableName);
-      const current = heads.get(keyOf(update.Update.Key)); const eventKey = keyOf(put.Put.Item);
-      const values = update.Update.ExpressionAttributeValues;
-      const conditionMatches = current
-        ? current.revision === values[':old_revision'] && current.sequence === values[':old_sequence'] && current.event_hash === values[':old_hash']
-        : !heads.has(keyOf(update.Update.Key));
-      if (!conditionMatches || events.has(eventKey)) { const error = new Error('transaction canceled'); error.name = 'TransactionCanceledException'; throw error; }
-      const head = { ...update.Update.Key, run_id: values[':run'], sequence: values[':sequence'], event_hash: values[':hash'], revision: values[':revision'], anchor: values[':anchor'] };
-      heads.set(keyOf(update.Update.Key), head); events.set(eventKey, structuredClone(put.Put.Item));
-      if (loseTransactionResponse) { loseTransactionResponse = false; throw new Error('lost response'); }
-      return {};
-    }
-    throw new Error('unexpected command');
-  } };
-  return { client, loseNextTransactionResponse() { loseTransactionResponse = true; }, loseNextPutResponse() { losePutResponse = true; }, malformedRead(value = true) { malformedRead = value; }, tables };
-}
-
-function makeProvider(overrides = {}) {
-  const db = memoryDynamo();
-  let serial = 0;
-  const anchorSigner = { issuer_key_id: 'kms-journal-test', async issue({ run_id, sequence, event_hash, revision }) {
-    return { contract_type: 'journal-head-anchor', contract_version: '1.0.0', anchor_id: `JHA-${String(++serial).padStart(16, '0')}`,
-      run_id, sequence, event_hash, revision, authority_id: 'dynamodb-control-state', issuer_key_id: 'kms-journal-test', recorded_at: NOW, signature: 'c2lnbmF0dXJl' };
-  } };
-  return { db, provider: createDynamoDbProtectedState({ enabled: true, provider_id: 'dynamodb-control-state', authority_id: 'dynamodb-control-state',
-    head_table: 'aiw-test-heads', consumption_table: 'aiw-test-consumptions', client: db.client, commands, anchorSigner, clock: () => NOW, ...overrides }) };
-}
+const { NOW, RUN, HASH_A, HASH_B, makeProvider } = require('./fixtures/memory-dynamo');
 
 function candidate(sequence = 0, previous_hash = null, event_hash = HASH_A) {
   return { run_id: RUN, sequence, event_hash, previous_hash };
 }
 const binding = { resource_type: 'execution-grant', resource_id: 'GRANT-0123456789abcdef', run_id: RUN,
   execution_id: 'execution-001', scope_hash: HASH_A };
+
+function reservation({ argument = HASH_A, hash = HASH_B } = {}) {
+  const { digest } = require('../../scripts/control-plane/invocation-intent');
+  const { invocation_id, ...body } = structuredClone(require('../../config/execution-contracts/fixtures/valid/invocation-intent.json'));
+  body.argument_sha256 = argument;
+  const intent = { ...body, invocation_id: `INV-${digest(body)}` };
+  return { run_id: RUN, event: { ...candidate(1, HASH_A, hash), event_type: 'INVOCATION_PREPARED', task_id: intent.task_id,
+    grant_id: intent.grant_id, payload: { intent } }, consumption: { ...binding, resource_id: intent.grant_id, scope_hash: intent.invocation_id.slice(4) } };
+}
 
 test('DynamoDB adapter is opt-in and rejects incomplete/untrusted configuration', () => {
   assert.throws(() => createDynamoDbProtectedState(), { code: 'PROTECTED_STATE_DISABLED' });
@@ -124,4 +75,75 @@ test('malformed protected-state reads and signer binding failures are rejected',
     contract_type: 'journal-head-anchor', contract_version: '1.0.0', anchor_id: 'JHA-0123456789abcdef', run_id: RUN,
     sequence: 0, event_hash: HASH_A, revision: 1, authority_id: 'wrong-authority', issuer_key_id: 'wrong-key', recorded_at: NOW, signature: 'c2lnbmF0dXJl' }) } });
   await assert.rejects(wrongSigner.appendAndAdvance({ run_id: RUN, event: candidate() }), { code: 'PROTECTED_SIGNING_INVALID' });
+});
+
+test('invocation reservation atomically links grant consumption, event and head and supports only exact retry', async () => {
+  const { db, provider } = makeProvider();
+  await provider.appendAndAdvance({ run_id: RUN, event: candidate() });
+  const input = reservation();
+  await assert.rejects(provider.appendAndAdvance(input), { code: 'PROTECTED_INVOCATION_ATOMIC_REQUIRED' });
+  const result = await provider.appendInvocation(input);
+  assert.equal(result.outcome, 'appended');
+  assert.equal(result.record.scope_hash, input.event.payload.intent.invocation_id.slice(4));
+  const eventRow = [...db.tables.get('aiw-test-heads').values()].find((row) => row.sk === 'EVENT#000000000001');
+  const consumed = [...db.tables.get('aiw-test-consumptions').values()][0];
+  assert.equal(eventRow.consumption_id, result.record.consumption_id);
+  assert.equal(consumed.event_hash, input.event.event_hash);
+  assert.equal(consumed.invocation_id, input.event.payload.intent.invocation_id);
+  const retry = await provider.appendInvocation(input);
+  assert.equal(retry.outcome, 'idempotent');
+  assert.deepEqual(retry.record, result.record);
+  assert.equal((await provider.consumeResource(input.consumption)).outcome, 'replayed');
+});
+
+test('a previously consumed grant prevents the entire invocation transaction without advancing head or adding event', async () => {
+  const { db, provider } = makeProvider();
+  await provider.appendAndAdvance({ run_id: RUN, event: candidate() });
+  const input = reservation();
+  await provider.consumeResource(input.consumption);
+  await assert.rejects(provider.appendInvocation(input), { code: 'PROTECTED_CONSUMPTION_REPLAYED' });
+  assert.equal((await provider.readHead({ run_id: RUN })).sequence, 0);
+  assert.equal([...db.tables.get('aiw-test-heads').values()].filter((row) => row.sk.startsWith('EVENT#')).length, 1);
+});
+
+test('concurrent reservation of different exact arguments can consume one grant only once', async () => {
+  const { db, provider } = makeProvider();
+  await provider.appendAndAdvance({ run_id: RUN, event: candidate() });
+  const results = await Promise.allSettled([provider.appendInvocation(reservation()), provider.appendInvocation(reservation({ argument: HASH_B, hash: 'c'.repeat(64) }))]);
+  assert.equal(results.filter((r) => r.status === 'fulfilled').length, 1);
+  assert.equal(results.filter((r) => r.status === 'rejected').length, 1);
+  assert.equal(db.tables.get('aiw-test-consumptions').size, 1);
+  assert.equal((await provider.readHead({ run_id: RUN })).sequence, 1);
+});
+
+test('lost reservation response requires exact head/event/consumption proof and malformed linkage fails closed', async () => {
+  const { db, provider } = makeProvider();
+  await provider.appendAndAdvance({ run_id: RUN, event: candidate() });
+  db.loseNextTransactionResponse();
+  const input = reservation();
+  const result = await provider.appendInvocation(input);
+  assert.equal(result.outcome, 'idempotent');
+  assert.equal(db.tables.get('aiw-test-consumptions').size, 1);
+  const eventRow = [...db.tables.get('aiw-test-heads').values()].find((row) => row.sk === 'EVENT#000000000001');
+  eventRow.consumption_id = 'CON-ffffffffffffffff';
+  await assert.rejects(provider.appendInvocation(input), { code: 'PROTECTED_STATE_RESPONSE_INVALID' });
+  eventRow.consumption_id = result.record.consumption_id;
+  const row = [...db.tables.get('aiw-test-consumptions').values()][0];
+  row.record.scope_hash = HASH_A;
+  await assert.rejects(provider.appendInvocation(input), { code: 'PROTECTED_STATE_RESPONSE_INVALID' });
+});
+
+test('configured head authority and signer are enforced on reads, extensions and exact retries', async () => {
+  const { db, provider } = makeProvider();
+  await provider.appendAndAdvance({ run_id: RUN, event: candidate() });
+  const head = [...db.tables.get('aiw-test-heads').values()].find((row) => row.sk === 'HEAD');
+  const original = structuredClone(head.anchor);
+  for (const change of [{ authority_id: 'another-trusted-authority' }, { issuer_key_id: 'another-trusted-key' }]) {
+    head.anchor = { ...original, ...change };
+    await assert.rejects(provider.readHead({ run_id: RUN }), { code: 'PROTECTED_STATE_RESPONSE_INVALID' });
+    await assert.rejects(provider.appendAndAdvance({ run_id: RUN, event: candidate() }), { code: 'PROTECTED_STATE_RESPONSE_INVALID' });
+    await assert.rejects(provider.appendAndAdvance({ run_id: RUN, event: candidate(1, HASH_A, HASH_B) }), { code: 'PROTECTED_STATE_RESPONSE_INVALID' });
+  }
+  head.anchor = original;
+  assert.equal((await provider.readHead({ run_id: RUN })).event_hash, HASH_A);
 });

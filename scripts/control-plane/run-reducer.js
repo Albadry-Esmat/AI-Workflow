@@ -646,27 +646,75 @@ function validateSignedEvents(events, runId = null) {
   return { run_id: canonicalRunId, sequence: events.length - 1, event_hash: priorHash };
 }
 
-async function replayEventsProtected(filePath, { provider, verifier } = {}) {
+async function replayEventsProtected(filePath, { provider, verifier, run_id = null } = {}) {
   const state = replayEvents(filePath);
-  if (state.events.length === 0) return state;
-  await require('./protected-state').verifyJournalReplay({ provider, verifier, run_id: state.run_id, events: state.events });
+  if (!state.events.length) {
+    if (!/^RUN-[a-f0-9]{12}$/.test(run_id || '')) throw failure('PROTECTED_REPLAY_RUN_REQUIRED', 'empty protected replay requires its independently known run id');
+    const head = await require('./protected-state').readOptionalVerifiedHead({ provider, verifier, run_id });
+    if (head) throw failure('JOURNAL_HEAD_MISMATCH', 'empty local journal cannot erase an existing protected run');
+    return state; // Absence grants nothing; a new run still needs conditional creation.
+  }
+  if (run_id && run_id !== state.run_id) throw failure('EVENT_RUN_MISMATCH', 'protected replay does not match the requested run');
+  await verifyProtectedState(state, { provider, verifier });
   return state;
+}
+
+async function verifyProtectedState(state, { provider, verifier }) {
+  if (state.events.length === 0) return state;
+  const protectedState = require('./protected-state');
+  await protectedState.verifyJournalReplay({ provider, verifier, run_id: state.run_id, events: state.events });
+  for (const record of Object.values(state.invocations)) {
+    const event = state.events.find((entry) => entry.event_id === record.prepared_event_id);
+    await protectedState.verifyInvocationConsumption({ provider, verifier, event,
+      grant: state.grants[record.intent.grant_id].grant, decision: state.decisions[record.intent.decision_id].decision });
+  }
 }
 
 async function appendEventProtected(filePath, event, { provider, verifier } = {}) {
   const protectedState = require('./protected-state');
-  const state = await replayEventsProtected(filePath, { provider, verifier });
+  copyJson(event);
+  const state = replayEvents(filePath);
+  const existing = state.events.find((entry) => entry.event_id === event.event_id && entry.event_hash === event.event_hash);
+  if (existing) {
+    if (canonical(existing) !== canonical(event)) throw failure('EVENT_HASH_MISMATCH', 'exact-event retry differs from the stored event');
+    return replayEventsProtected(filePath, { provider, verifier });
+  }
   const index = state.events.length;
   const priorHash = index ? state.events[index - 1].event_hash : null;
   validateRecord(event, index, priorHash, state.run_id);
-  validateLiveEventTime(event);
-  reduceEvent(state, event, { consumeGovernance: false });
+  let anchoredRetry = false;
+  if (!index) {
+    const head = await protectedState.readOptionalVerifiedHead({ provider, verifier, run_id: event.run_id });
+    if (head) {
+      if (head.evidence.sequence !== event.sequence || head.evidence.event_hash !== event.event_hash) {
+        throw failure('JOURNAL_HEAD_MISMATCH', 'empty local journal cannot replace a different protected head');
+      }
+      anchoredRetry = true;
+    }
+  } else {
+    try { await verifyProtectedState(state, { provider, verifier }); }
+    catch (error) {
+      if (error.code !== 'JOURNAL_HEAD_MISMATCH') throw error;
+      // Only the exact next signed event may repair a lost acknowledgement.
+      // A conflicting head or a missing suffix longer than one event still denies.
+      await protectedState.assertJournalHead({ provider, verifier, run_id: event.run_id, sequence: event.sequence, event_hash: event.event_hash });
+      anchoredRetry = true;
+    }
+  }
+  if (!anchoredRetry) validateLiveEventTime(event);
+  reduceEvent(state, event, { consumeGovernance: false, replay: anchoredRetry });
   const expected_head = index
     ? (await protectedState.readVerifiedHead({ provider, verifier, run_id: state.run_id })).evidence
     : null;
-  await protectedState.appendAndAdvance({ provider, verifier, event, expected_head });
+  if (event.event_type === 'INVOCATION_PREPARED') {
+    const grant = state.grants[event.grant_id]?.grant;
+    const decision = state.decisions[event.payload.intent.decision_id]?.decision;
+    await protectedState.appendInvocation({ provider, verifier, event, expected_head, grant, decision });
+  } else {
+    await protectedState.appendAndAdvance({ provider, verifier, event, expected_head });
+  }
   try {
-    appendEvent(filePath, event);
+    appendEventCore(filePath, event, { anchoredRetry });
   } catch (error) {
     const current = replayEvents(filePath);
     if (current.events.some((existing) => existing.event_id === event.event_id && existing.event_hash === event.event_hash)) {
@@ -680,13 +728,19 @@ async function appendEventProtected(filePath, event, { provider, verifier } = {}
 }
 
 function appendEvent(filePath, event) {
+  return appendEventCore(filePath, event);
+}
+
+// A stale timestamp is accepted only by the private repair path after the
+// external verifier has bound the exact event to the protected current head.
+function appendEventCore(filePath, event, { anchoredRetry = false } = {}) {
   return withLock(filePath, () => {
     const state = replayEvents(filePath);
     const index = state.events.length;
     const priorHash = index ? state.events[index - 1].event_hash : null;
     validateRecord(event, index, priorHash, state.run_id);
-    validateLiveEventTime(event);
-    const next = reduceEvent(state, event, { consumeGovernance: true });
+    if (!anchoredRetry) validateLiveEventTime(event);
+    const next = reduceEvent(state, event, { consumeGovernance: true, replay: anchoredRetry });
     fs.mkdirSync(path.dirname(filePath), { recursive: true });
     const fd = fs.openSync(filePath, 'a', 0o600);
     const originalSize = fs.fstatSync(fd).size;

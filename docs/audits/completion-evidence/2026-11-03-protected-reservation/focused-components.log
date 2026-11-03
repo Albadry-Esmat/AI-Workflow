@@ -1,0 +1,208 @@
+TAP version 13
+# Subtest: DynamoDB adapter is opt-in and rejects incomplete/untrusted configuration
+ok 1 - DynamoDB adapter is opt-in and rejects incomplete/untrusted configuration
+  ---
+  duration_ms: 2.316833
+  type: 'test'
+  ...
+# Subtest: atomic head transaction supports concurrency, exact retry, and rejects rollback/conflicting append
+ok 2 - atomic head transaction supports concurrency, exact retry, and rejects rollback/conflicting append
+  ---
+  duration_ms: 4.320792
+  type: 'test'
+  ...
+# Subtest: lost append response is resolved by strong read only when exact signed head was committed
+ok 3 - lost append response is resolved by strong read only when exact signed head was committed
+  ---
+  duration_ms: 0.590375
+  type: 'test'
+  ...
+# Subtest: single-use consumption is atomic under concurrency and lost response fails closed
+ok 4 - single-use consumption is atomic under concurrency and lost response fails closed
+  ---
+  duration_ms: 1.057333
+  type: 'test'
+  ...
+# Subtest: nonce consumption hashes the nonce and rejects replay, malformed input, and provider failure
+ok 5 - nonce consumption hashes the nonce and rejects replay, malformed input, and provider failure
+  ---
+  duration_ms: 0.603375
+  type: 'test'
+  ...
+# Subtest: malformed protected-state reads and signer binding failures are rejected
+ok 6 - malformed protected-state reads and signer binding failures are rejected
+  ---
+  duration_ms: 0.710417
+  type: 'test'
+  ...
+# Subtest: invocation reservation atomically links grant consumption, event and head and supports only exact retry
+ok 7 - invocation reservation atomically links grant consumption, event and head and supports only exact retry
+  ---
+  duration_ms: 41.663709
+  type: 'test'
+  ...
+# Subtest: a previously consumed grant prevents the entire invocation transaction without advancing head or adding event
+ok 8 - a previously consumed grant prevents the entire invocation transaction without advancing head or adding event
+  ---
+  duration_ms: 0.486958
+  type: 'test'
+  ...
+# Subtest: concurrent reservation of different exact arguments can consume one grant only once
+ok 9 - concurrent reservation of different exact arguments can consume one grant only once
+  ---
+  duration_ms: 0.78975
+  type: 'test'
+  ...
+# Subtest: lost reservation response requires exact head/event/consumption proof and malformed linkage fails closed
+ok 10 - lost reservation response requires exact head/event/consumption proof and malformed linkage fails closed
+  ---
+  duration_ms: 2.056125
+  type: 'test'
+  ...
+# Subtest: configured head authority and signer are enforced on reads, extensions and exact retries
+ok 11 - configured head authority and signer are enforced on reads, extensions and exact retries
+  ---
+  duration_ms: 0.449291
+  type: 'test'
+  ...
+# Subtest: intent identity binds exact arguments, grant and decision without conferring execution authority
+ok 12 - intent identity binds exact arguments, grant and decision without conferring execution authority
+  ---
+  duration_ms: 3.365083
+  type: 'test'
+  ...
+# Subtest: signed historical v1 events replay explicitly but cannot introduce lifecycle events or unknown versions
+ok 13 - signed historical v1 events replay explicitly but cannot introduce lifecycle events or unknown versions
+  ---
+  duration_ms: 25.615625
+  type: 'test'
+  ...
+# Subtest: journal settles an exact observed invocation and rejects receipt substitutions or a second effect
+ok 14 - journal settles an exact observed invocation and rejects receipt substitutions or a second effect
+  ---
+  duration_ms: 172.5055
+  type: 'test'
+  ...
+# Subtest: before-dispatch abort is terminal and cannot release the consumed grant for another operation
+ok 15 - before-dispatch abort is terminal and cannot release the consumed grant for another operation
+  ---
+  duration_ms: 98.368708
+  type: 'test'
+  ...
+# Subtest: settled failed invocation cannot become task success
+ok 16 - settled failed invocation cannot become task success
+  ---
+  duration_ms: 80.221375
+  type: 'test'
+  ...
+# Subtest: settled timed_out invocation cannot become task success
+ok 17 - settled timed_out invocation cannot become task success
+  ---
+  duration_ms: 69.775917
+  type: 'test'
+  ...
+# Subtest: settled cancelled invocation cannot become task success
+ok 18 - settled cancelled invocation cannot become task success
+  ---
+  duration_ms: 62.623541
+  type: 'test'
+  ...
+# Subtest: output digest is content-addressed in the exact receipt evidence and malformed objects cannot poison replay
+ok 19 - output digest is content-addressed in the exact receipt evidence and malformed objects cannot poison replay
+  ---
+  duration_ms: 55.1315
+  type: 'test'
+  ...
+# Subtest: producer interruption after a disposable effect requires reconciliation and blocks blind retry
+ok 20 - producer interruption after a disposable effect requires reconciliation and blocks blind retry
+  ---
+  duration_ms: 95.492584
+  type: 'test'
+  ...
+# Subtest: journal rejects wrong actors, substituted grants/decisions, expired leases and malformed observations
+ok 21 - journal rejects wrong actors, substituted grants/decisions, expired leases and malformed observations
+  ---
+  duration_ms: 60.286791
+  type: 'test'
+  ...
+# Subtest: separate processes cannot prepare two invocation identities for one consumed grant
+ok 22 - separate processes cannot prepare two invocation identities for one consumed grant
+  ---
+  duration_ms: 239.932375
+  type: 'test'
+  ...
+# Subtest: protected reducer reservation consumes the exact grant with its intent/head and keeps proof during later replay
+ok 23 - protected reducer reservation consumes the exact grant with its intent/head and keeps proof during later replay
+  ---
+  duration_ms: 126.598
+  type: 'test'
+  ...
+# Subtest: lost protected reservation acknowledgement repairs only the exact intent after lease/window expiry without consuming twice
+ok 24 - lost protected reservation acknowledgement repairs only the exact intent after lease/window expiry without consuming twice
+  ---
+  duration_ms: 62.696458
+  type: 'test'
+  ...
+# Subtest: unpaired providers or substituted verified consumption cannot authorize protected reservation
+ok 25 - unpaired providers or substituted verified consumption cannot authorize protected reservation
+  ---
+  duration_ms: 75.92475
+  type: 'test'
+  ...
+# Subtest: a verifier trusting several authorities still cannot substitute the configured provider head owner or key
+ok 26 - a verifier trusting several authorities still cannot substitute the configured provider head owner or key
+  ---
+  duration_ms: 48.48325
+  type: 'test'
+  ...
+# Subtest: R4 atomically advances a protected head, recovers an interrupted retry, and rejects a conflicting writer
+ok 27 - R4 atomically advances a protected head, recovers an interrupted retry, and rejects a conflicting writer
+  ---
+  duration_ms: 6.766958
+  type: 'test'
+  ...
+# Subtest: R4 reducer append recovers a lost provider response and concurrent exact-event retry
+ok 28 - R4 reducer append recovers a lost provider response and concurrent exact-event retry
+  ---
+  duration_ms: 29.343375
+  type: 'test'
+  ...
+# Subtest: R4 rejects a rolled-back journal prefix during protected replay and preserves canonical replay
+ok 29 - R4 rejects a rolled-back journal prefix during protected replay and preserves canonical replay
+  ---
+  duration_ms: 1.604416
+  type: 'test'
+  ...
+# Subtest: R4 repairs the exact non-initial event after a lost response even after the live append window expires
+ok 30 - R4 repairs the exact non-initial event after a lost response even after the live append window expires
+  ---
+  duration_ms: 37.29575
+  type: 'test'
+  ...
+# Subtest: R4 reducer protected append rejects local suffix deletion and replays exact signed events
+ok 31 - R4 reducer protected append rejects local suffix deletion and replays exact signed events
+  ---
+  duration_ms: 19.788042
+  type: 'test'
+  ...
+# Subtest: R4 atomically consumes protected grants and verified decisions exactly once
+ok 32 - R4 atomically consumes protected grants and verified decisions exactly once
+  ---
+  duration_ms: 1.091125
+  type: 'test'
+  ...
+# Subtest: R4 distinguishes an absent new run from full local journal truncation using a known run id
+ok 33 - R4 distinguishes an absent new run from full local journal truncation using a known run id
+  ---
+  duration_ms: 17.9955
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1146.999375

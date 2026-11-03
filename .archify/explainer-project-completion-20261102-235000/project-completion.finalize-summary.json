@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.archify/explainer-project-completion-20261102-235000/candidate.archify.md",
-    "sha256": "68e513db0ba51dcf2f1373fb2104245097c4611c76548d458e97687a1d960a67",
-    "bytes": 5421
+    "sha256": "31119cc3c08d47deb9be9a071d5c110cdb9cdf470096327bb2a1f1b1a9957e5e",
+    "bytes": 5574
   },
   "artifact": {
     "path": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.archify/explainer-project-completion-20261102-235000/project-completion.html",
-    "sha256": "d5641b7435aec18d412e8f812b135ba5ecb59f484be2099c7bec7b8d66c5410c",
-    "bytes": 563515
+    "sha256": "e55cfa1b9ebbf70607ad09fa49d8aa2c9df7557941acf29f4b4a96be3584c7e6",
+    "bytes": 564813
   },
   "gates": {
     "validate": "pass",
@@ -32,7 +32,7 @@
     "summaryReceipt": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.archify/explainer-project-completion-20261102-235000/project-completion.finalize-summary.json"
   },
   "visualReview": "not-requested",
-  "durationMs": 699,
+  "durationMs": 716,
   "browserCheck": {
     "requested": false,
     "ran": false

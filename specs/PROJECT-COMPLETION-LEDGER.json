@@ -1279,9 +1279,10 @@
       ],
       "evidence": [
         "docs/invocation-journal-protocol.md",
-        "docs/audits/completion-evidence/2026-11-03-invocation-journal/verification.json"
+        "docs/audits/completion-evidence/2026-11-03-invocation-journal/verification.json",
+        "docs/audits/completion-evidence/2026-11-03-protected-reservation/verification.json"
       ],
-      "verification_note": "Existing signed journal now has exact intent/reservation, dispatch, observation, settlement and uncertain-outcome states. Eleven dedicated tests and focused independent rechecks pass. Actual adapter mediation, protected monotonic state/consumption coupling and independent uncertain-effect reconciliation remain open; no runtime completion is claimed."
+      "verification_note": "Protected append now atomically binds intent/head/event/grant consumption; replay verifies exact ownership and consumption proof. Thirty-three selected component tests and actual official DynamoDB Local API/process-race/restart checks pass. Actual broker/host operation linkage, authenticated observed effects and independent uncertain-effect reconciliation remain open; task is not marked complete."
     },
     {
       "id": "TASK-1034",
@@ -1318,9 +1319,10 @@
       ],
       "evidence": [
         "docs/invocation-journal-protocol.md",
-        "docs/audits/completion-evidence/2026-11-03-invocation-journal/verification.json"
+        "docs/audits/completion-evidence/2026-11-03-invocation-journal/verification.json",
+        "docs/audits/completion-evidence/2026-11-03-protected-reservation/verification.json"
       ],
-      "verification_note": "Existing signed journal now has exact intent/reservation, dispatch, observation, settlement and uncertain-outcome states. Eleven dedicated tests and focused independent rechecks pass. Actual adapter mediation, protected monotonic state/consumption coupling and independent uncertain-effect reconciliation remain open; no runtime completion is claimed."
+      "verification_note": "Protected append now atomically binds intent/head/event/grant consumption; replay verifies exact ownership and consumption proof. Thirty-three selected component tests and actual official DynamoDB Local API/process-race/restart checks pass. Actual broker/host operation linkage, authenticated observed effects and independent uncertain-effect reconciliation remain open; task is not marked complete."
     },
     {
       "id": "TASK-1035",
@@ -10189,7 +10191,7 @@
       "TASK-1033",
       "TASK-1034"
     ],
-    "next_action": "Implement trusted broker-mediated invocation and durable journal/effect/receipt reconciliation; no adapter registration until full installed-host acceptance.",
+    "next_action": "Implement one scoped broker operation and connect the confined installed host to protected reservation and observation/receipt settlement; keep host registration blocked until the full matrix and independent review pass.",
     "new_findings_resolved": [
       "Legacy planned results could be reported as completed producer dispatch; exact journal receipts now required.",
       "Denied/failed receipts could enter producer set; denied decisions now skipped.",
@@ -10200,7 +10202,12 @@
       "Test host descendants could retain output handles after root exit; owned process groups and bounded post-exit draining now enforced.",
       "Aborted or unsuccessfully settled invocations could be promoted to task success; enrolled tasks now require the current grant and exact successful settlement.",
       "Observation output digest was not carried by receipt evidence; one canonical content-addressed output reference now binds the digest into exact receipt bytes.",
-      "Inherited fields or serialization callbacks could change journal meaning after append; event creation, validation and reduction now reject unsafe bounded JSON before persistence."
+      "Inherited fields or serialization callbacks could change journal meaning after append; event creation, validation and reduction now reject unsafe bounded JSON before persistence.",
+      "Lost acknowledgement of a non-initial protected append prevented exact local repair; the exact externally anchored event now repairs without reopening stale unanchored appends.",
+      "Non-initial DynamoDB updates included an unused expression alias; requests and command-model validation corrected, and the actual local API rejects the negative control.",
+      "Protected head reads could accept another configured authority/key trusted by the verifier; authority and signer now bind reads, extensions and retries.",
+      "Empty local replay could not distinguish an untouched run from full truncation; known run identity and protected absence/head checks now apply.",
+      "Test container cleanup could miss lost or partial CID acknowledgement; unique-name and per-run-owner verification now owns cleanup independently of CID bytes."
     ]
   }
 }
