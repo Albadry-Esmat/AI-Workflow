@@ -2,6 +2,8 @@
 
 ## Completion-branch feasibility update — 2026-11-03
 
+The [invocation journal foundation](../../docs/invocation-journal-protocol.md) now has **11 passing dedicated component tests**. It binds one exact intent to a consumed grant, records dispatch before a future effect, retains uncertain outcomes, binds output evidence to receipt settlement and prevents aborted/unsuccessful work from becoming task success. Separate-process reservation and producer-interruption fixtures pass. Focused correctness/security reviews found success-promotion, output-binding and unsafe-object persistence defects; all were corrected and independently rechecked with no remaining scoped finding. This does not execute an adapter, couple protected-state consumption or authenticate observed content; T019/T023 and T035 remain open.
+
 The unregistered macOS capsule prototype passed **seven focused tests with no skips** against pinned OpenCode 1.18.34. Matched controls show native writes occur in the disposable writable control and are prevented when plugin initialization is broken or the plugin is absent under the constrained profile. Independent filesystem/network observations also cover outside paths, symlinks, Data-volume aliases, child execution and undeclared ports. A test-only sibling-environment regression verifies the corrected private-system-query denial. See [scope, findings and limits](../../docs/audits/FEATURE_001_CONFINEMENT_FEASIBILITY_2026-11-03.md).
 
 A fresh raw installed-host qualification still reports **one failed test and one passed test**: after plugin initialization fails, a native write creates the marker. The managed readiness helper prevents prompt submission in that case. The raw failure is retained as evidence; readiness is not final authorization.

@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/execution/invocation-intent.schema.json",
+  "title": "Exact invocation intent",
+  "description": "Data binding for the existing signed journal; does not authorize or execute a tool.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_type",
+    "contract_version",
+    "invocation_id",
+    "run_id",
+    "task_id",
+    "grant_id",
+    "decision_id",
+    "adapter_id",
+    "route_id",
+    "tool",
+    "path",
+    "grant_sha256",
+    "decision_sha256",
+    "argument_sha256"
+  ],
+  "properties": {
+    "contract_type": {
+      "const": "invocation-intent"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "invocation_id": {
+      "type": "string",
+      "pattern": "^INV-[a-f0-9]{64}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^RUN-[a-f0-9]{12}$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,99}$"
+    },
+    "grant_id": {
+      "type": "string",
+      "pattern": "^GRANT-[a-f0-9]{16}$"
+    },
+    "decision_id": {
+      "type": "string",
+      "pattern": "^DECISION-[a-f0-9]{16}$"
+    },
+    "adapter_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,80}$"
+    },
+    "route_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,120}$"
+    },
+    "tool": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "grant_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "decision_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "argument_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

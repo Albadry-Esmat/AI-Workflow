@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: intent identity binds exact arguments, grant and decision without conferring execution authority
+ok 1 - intent identity binds exact arguments, grant and decision without conferring execution authority
+  ---
+  duration_ms: 2.206083
+  type: 'test'
+  ...
+# Subtest: signed historical v1 events replay explicitly but cannot introduce lifecycle events or unknown versions
+ok 2 - signed historical v1 events replay explicitly but cannot introduce lifecycle events or unknown versions
+  ---
+  duration_ms: 16.04275
+  type: 'test'
+  ...
+# Subtest: journal settles an exact observed invocation and rejects receipt substitutions or a second effect
+ok 3 - journal settles an exact observed invocation and rejects receipt substitutions or a second effect
+  ---
+  duration_ms: 98.207083
+  type: 'test'
+  ...
+# Subtest: before-dispatch abort is terminal and cannot release the consumed grant for another operation
+ok 4 - before-dispatch abort is terminal and cannot release the consumed grant for another operation
+  ---
+  duration_ms: 51.620041
+  type: 'test'
+  ...
+# Subtest: settled failed invocation cannot become task success
+ok 5 - settled failed invocation cannot become task success
+  ---
+  duration_ms: 65.12425
+  type: 'test'
+  ...
+# Subtest: settled timed_out invocation cannot become task success
+ok 6 - settled timed_out invocation cannot become task success
+  ---
+  duration_ms: 62.990041
+  type: 'test'
+  ...
+# Subtest: settled cancelled invocation cannot become task success
+ok 7 - settled cancelled invocation cannot become task success
+  ---
+  duration_ms: 64.150583
+  type: 'test'
+  ...
+# Subtest: output digest is content-addressed in the exact receipt evidence and malformed objects cannot poison replay
+ok 8 - output digest is content-addressed in the exact receipt evidence and malformed objects cannot poison replay
+  ---
+  duration_ms: 58.10875
+  type: 'test'
+  ...
+# Subtest: producer interruption after a disposable effect requires reconciliation and blocks blind retry
+ok 9 - producer interruption after a disposable effect requires reconciliation and blocks blind retry
+  ---
+  duration_ms: 83.64325
+  type: 'test'
+  ...
+# Subtest: journal rejects wrong actors, substituted grants/decisions, expired leases and malformed observations
+ok 10 - journal rejects wrong actors, substituted grants/decisions, expired leases and malformed observations
+  ---
+  duration_ms: 57.255167
+  type: 'test'
+  ...
+# Subtest: separate processes cannot prepare two invocation identities for one consumed grant
+ok 11 - separate processes cannot prepare two invocation identities for one consumed grant
+  ---
+  duration_ms: 196.146333
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 884.55875

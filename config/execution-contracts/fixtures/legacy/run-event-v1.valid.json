@@ -1,0 +1,17 @@
+{
+  "contract_type": "run-event",
+  "contract_version": "1.0.0",
+  "event_id": "EVT-0123456789abcdef",
+  "run_id": "RUN-0123456789ab",
+  "sequence": 0,
+  "event_type": "RUN_CREATED",
+  "occurred_at": "2030-01-01T00:00:00.000Z",
+  "actor_id": "control-plane-dispatcher",
+  "task_id": null,
+  "grant_id": null,
+  "payload": {},
+  "previous_hash": null,
+  "event_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "producer_key_id": "fixture-key",
+  "producer_signature": "c2lnbmF0dXJl"
+}

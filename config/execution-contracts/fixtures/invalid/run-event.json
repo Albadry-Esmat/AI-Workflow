@@ -1,1 +1,4 @@
-{"contract_type":"run-event"}
+{
+  "contract_type": "run-event",
+  "contract_version": "1.1.0"
+}

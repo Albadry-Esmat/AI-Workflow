@@ -44,6 +44,8 @@ Provider authentication is a separate design constraint: preserve runtime-owned 
 
 Flat-file compatibility remains required. Separate file writes are not an atomic external transaction. Select a concrete local protocol with demonstrable concurrency/crash guarantees before registering the adapter; reuse the existing protected-state interfaces rather than claiming a lock alone solves remote effects.
 
+The [invocation journal component protocol](invocation-journal-protocol.md) now implements exact intent binding and prepared/dispatched/aborted/uncertain/observed/settled transitions in the existing reducer. It rejects duplicate reservation/dispatch, unsuccessful task promotion and receipt/output substitution. Actual broker calls, protected monotonic state and independent uncertain-effect reconciliation remain the next integration; the component tests do not register a host.
+
 ## Acceptance sequence
 
 - Prove confinement independently with real sentinels: allowed bounded input, denied outside read/write, symlink traversal, subprocess, network and configuration escape. Observe effects outside the host's returned text.

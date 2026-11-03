@@ -8,6 +8,8 @@ const addFormats = require('ajv-formats');
 const { withLock } = require('../file-lock');
 const { compileWorkflow, canonical, MUTATING_TOOLS } = require('./compiler');
 const trust = require('./trust-store');
+const invocation = require('./invocation-intent');
+const { copyJson } = require('./task-data');
 
 const ROOT = path.resolve(__dirname, '../..');
 function loadSchema(name) {
@@ -16,6 +18,7 @@ function loadSchema(name) {
 const ajv = new Ajv({ strict: false, allErrors: true });
 addFormats(ajv);
 const validateEvent = ajv.compile(loadSchema('run-event.schema.json'));
+const validateLegacyEvent = ajv.compile(loadSchema('run-event-v1.schema.json'));
 const validateGrant = ajv.compile(loadSchema('execution-grant.schema.json'));
 const validateCapabilityDecision = ajv.compile(loadSchema('capability-decision.schema.json'));
 const validateRuntimeReceipt = ajv.compile(loadSchema('runtime-receipt.schema.json'));
@@ -27,6 +30,7 @@ const CONTROL_PLANE_EVENT_TYPES = new Set([
   'RUN_CREATED', 'NORMAL_TASK_SUBMITTED', 'GRANT_ISSUED', 'GRANT_REVOKED', 'TASK_QUEUED', 'GATE_REQUESTED',
   'RETRY_SCHEDULED', 'RECOVERY_DECIDED', 'CAPABILITY_DECIDED', 'RUNTIME_RECEIPT_RECORDED',
   'ROUTE_DISPOSITION_RECORDED', 'RUN_COMPLETED', 'RUN_FAILED', 'RUN_BLOCKED', 'RUN_CANCELLED',
+  'INVOCATION_PREPARED', 'INVOCATION_DISPATCHED', 'INVOCATION_ABORTED', 'INVOCATION_UNCERTAIN', 'INVOCATION_OBSERVED',
 ]);
 
 function failure(code, message) {
@@ -50,8 +54,9 @@ function gateSubjectHash(runId, workflow, taskId, gateId) {
 }
 
 function createEvent({ run_id, sequence, event_type, actor_id, task_id = null, grant_id = null, payload = {}, previous_hash = null, occurred_at = new Date().toISOString(), event_id = `EVT-${crypto.randomBytes(8).toString('hex')}` }) {
+  payload = copyJson(payload);
   const event = {
-    contract_type: 'run-event', contract_version: '1.0.0', event_id, run_id, sequence,
+    contract_type: 'run-event', contract_version: '1.1.0', event_id, run_id, sequence,
     event_type, occurred_at, actor_id, task_id, grant_id, payload, previous_hash,
     producer_key_id: process.env.AIW_CONTROL_PLANE_SIGNING_KEY_ID || '', producer_signature: '', event_hash: '',
   };
@@ -63,7 +68,48 @@ function createEvent({ run_id, sequence, event_type, actor_id, task_id = null, g
 }
 
 function emptyState() {
-  return { run_id: null, status: 'created', mode: null, workflow: null, normal_task: null, tasks: {}, grants: {}, gates: {}, decisions: {}, receipts: {}, route_dispositions: {}, events: [] };
+  return { run_id: null, status: 'created', mode: null, workflow: null, normal_task: null, tasks: {}, grants: {}, gates: {}, decisions: {}, receipts: {}, invocations: {}, route_dispositions: {}, events: [] };
+}
+
+function requireSettledInvocations(state, taskId) {
+  if (Object.values(state.invocations || {}).some((entry) => entry.intent.task_id === taskId && !['aborted', 'settled'].includes(entry.status))) {
+    throw failure('INVOCATION_RECONCILIATION_REQUIRED', 'task has an unresolved invocation; do not repeat a possible effect');
+  }
+}
+
+function requireSuccessfulInvocation(state, task, taskId) {
+  const enrolled = Object.values(state.invocations || {}).some((entry) => entry.intent.task_id === taskId);
+  if (!enrolled) return; // Explicit historical component behavior, never a host allow path.
+  const id = state.grants[task.grant_id]?.invocation_id;
+  const record = id && state.invocations[id];
+  if (!record || record.status !== 'settled' || record.observation?.outcome !== 'succeeded'
+      || state.receipts[record.receipt_id]?.receipt.outcome !== 'succeeded') {
+    throw failure('TASK_SUCCESS_RECEIPT_REQUIRED', 'protocol-enrolled task success requires its current grant and exact settled successful receipt');
+  }
+}
+
+function requireInvocationPayload(payload, keys) {
+  if (!payload || Object.keys(payload).length !== keys.length || keys.some((key) => !Object.hasOwn(payload, key))) {
+    throw failure('INVOCATION_PAYLOAD_INVALID', 'invocation event has missing or unknown fields');
+  }
+}
+
+function invocationFor(state, event) {
+  const id = event.payload?.invocation_id;
+  const record = typeof id === 'string' && Object.hasOwn(state.invocations, id) ? state.invocations[id] : null;
+  if (!record || record.intent.task_id !== event.task_id || record.intent.grant_id !== event.grant_id) {
+    throw failure('INVOCATION_BINDING_MISMATCH', 'invocation event must match its recorded task and grant');
+  }
+  return record;
+}
+
+function requireCurrentInvocationLease(grant, event, replay) {
+  const eventTime = Date.parse(event.occurred_at);
+  const acceptedAt = replay ? eventTime : Date.now();
+  if (!Number.isFinite(eventTime) || Date.parse(grant.issued_at) > eventTime
+      || [grant.expires_at, grant.lease.expires_at].some((time) => Date.parse(time) <= eventTime || Date.parse(time) <= acceptedAt)) {
+    throw failure('INVOCATION_LEASE_EXPIRED', 'invocation preparation/dispatch requires a current grant and lease');
+  }
 }
 
 function taskFor(state, event) {
@@ -104,7 +150,7 @@ function requireGateActor(event, record) {
 }
 
 function validateGateApproval(event, workflow, task, subjectHash, { consume }) {
-  const payload = event.payload || {};
+  const payload = copyJson(event.payload || {});
   const expectedAction = `execution-gate:${event.task_id}`;
   const sod = {
     producers: [{ principal: { type: 'agent', id: task.spec.agent_id } }],
@@ -150,7 +196,7 @@ function reduceEvent(state, event, { consumeGovernance = true, replay = false } 
   if (state.run_id && event.run_id !== state.run_id) throw failure('EVENT_RUN_MISMATCH', 'event run id differs from journal run id');
   requireControlPlaneActor(event);
   const next = structuredClone(state);
-  const payload = event.payload || {};
+  const payload = copyJson(event.payload || {});
 
   if (event.event_type === 'NORMAL_TASK_SUBMITTED') {
     const correlationId = eventCorrelationId(payload);
@@ -201,6 +247,7 @@ function reduceEvent(state, event, { consumeGovernance = true, replay = false } 
 
   switch (event.event_type) {
     case 'GRANT_ISSUED': {
+      requireSettledInvocations(next, event.task_id);
       const grant = payload.grant;
       if (!grant || !validateGrant(grant)) throw failure('GRANT_INVALID', 'grant schema invalid');
       if (grant.issuer_id !== GRANT_ISSUER_ID) throw failure('GRANT_ISSUER_UNTRUSTED', 'grant issuer is not an authorized broker principal');
@@ -259,6 +306,7 @@ function reduceEvent(state, event, { consumeGovernance = true, replay = false } 
       break;
     }
     case 'TASK_QUEUED': {
+      requireSettledInvocations(next, event.task_id);
       const task = taskFor(next, event);
       if (task.status !== 'failed' || task.retryable !== true) throw failure('TASK_QUEUE_INVALID', 'only retryable failed tasks may be queued');
       if (task.attempts >= (task.spec.max_attempts || 3)) throw failure('RETRY_EXHAUSTED', 'task retry limit exhausted');
@@ -266,6 +314,7 @@ function reduceEvent(state, event, { consumeGovernance = true, replay = false } 
       break;
     }
     case 'TASK_STARTED': {
+      requireSettledInvocations(next, event.task_id);
       const task = taskFor(next, event);
       requireTaskActor(event, task);
       if (state.workflow?.contract_version === '2.0.0') throw failure('WORKFLOW_DATAFLOW_RUNTIME_NOT_READY', 'v2 typed dataflow must be connected to accepted host receipts before tasks can start');
@@ -309,15 +358,18 @@ function reduceEvent(state, event, { consumeGovernance = true, replay = false } 
     case 'TASK_SUCCEEDED':
     case 'TASK_FAILED':
     case 'TASK_BLOCKED': {
+      requireSettledInvocations(next, event.task_id);
       const task = taskFor(next, event);
       requireTaskActor(event, task);
       if (task.status !== 'running') throw failure('TASK_FINISH_INVALID', `cannot finish task from ${task.status}`);
+      if (event.event_type === 'TASK_SUCCEEDED') requireSuccessfulInvocation(next, task, event.task_id);
       task.status = event.event_type === 'TASK_SUCCEEDED' ? 'succeeded' : event.event_type === 'TASK_FAILED' ? 'failed' : 'blocked';
       task.failure_code = payload.failure_code || null;
       task.retryable = payload.retryable === true;
       break;
     }
     case 'RETRY_SCHEDULED': {
+      requireSettledInvocations(next, event.task_id);
       const task = taskFor(next, event);
       if (task.status !== 'failed' || task.retryable !== true) throw failure('RETRY_NOT_ALLOWED', 'only retryable failed tasks may be retried');
       if (task.attempts >= (task.spec.max_attempts || 3)) throw failure('RETRY_EXHAUSTED', 'task retry limit exhausted');
@@ -330,6 +382,7 @@ function reduceEvent(state, event, { consumeGovernance = true, replay = false } 
       if (!['retry', 'resume', 'compensate', 'block', 'escalate', 'cancel'].includes(action)) throw failure('RECOVERY_ACTION_INVALID', 'unknown recovery action');
       if (payload.budget_preserved !== true) throw failure('RECOVERY_BUDGET_RESET', 'recovery may not reset the task budget');
       if (action === 'retry' || action === 'resume') {
+        requireSettledInvocations(next, event.task_id);
         if (task.status !== 'failed') throw failure('RECOVERY_STATE_INVALID', `cannot ${action} from ${task.status}`);
         if (task.attempts >= (task.spec.max_attempts || 3)) throw failure('RETRY_EXHAUSTED', 'task retry limit exhausted');
         if (action === 'resume') throw failure('RECOVERY_CHECKPOINT_UNVERIFIED', 'resume requires a reducer-verifiable checkpoint proof; checkpoint references alone are not authoritative');
@@ -342,6 +395,66 @@ function reduceEvent(state, event, { consumeGovernance = true, replay = false } 
         next.status = 'cancelled';
       }
       task.recovery_action = action;
+      break;
+    }
+    case 'INVOCATION_PREPARED': {
+      requireInvocationPayload(payload, ['intent']);
+      const task = taskFor(next, event);
+      const granted = next.grants[event.grant_id];
+      const decision = next.decisions[payload.intent?.decision_id];
+      if (next.status !== 'running' || task.status !== 'running' || !granted?.consumed || granted.revoked
+          || task.grant_id !== event.grant_id || !decision || decision.task_id !== event.task_id) {
+        throw failure('INVOCATION_AUTHORIZATION_REQUIRED', 'preparation requires a running task, its consumed grant and prior allowed decision');
+      }
+      const intent = invocation.validateInvocationIntent(payload.intent, { grant: granted.grant, decision: decision.decision });
+      if (intent.run_id !== event.run_id || intent.task_id !== event.task_id || intent.grant_id !== event.grant_id) {
+        throw failure('INVOCATION_BINDING_MISMATCH', 'prepared intent must bind its containing run event');
+      }
+      if (granted.invocation_id || Object.hasOwn(next.invocations, intent.invocation_id)) {
+        throw failure('INVOCATION_GRANT_ALREADY_BOUND', 'single-use grant already has an invocation intent');
+      }
+      requireCurrentInvocationLease(granted.grant, event, replay);
+      granted.invocation_id = intent.invocation_id;
+      next.invocations[intent.invocation_id] = { intent, status: 'prepared', prepared_event_id: event.event_id };
+      break;
+    }
+    case 'INVOCATION_DISPATCHED': {
+      requireInvocationPayload(payload, ['invocation_id']);
+      const record = invocationFor(next, event);
+      if (next.status !== 'running' || record.status !== 'prepared') throw failure('INVOCATION_DISPATCH_INVALID', 'only a prepared invocation in a running run may be dispatched once');
+      requireCurrentInvocationLease(next.grants[event.grant_id].grant, event, replay);
+      record.status = 'dispatched';
+      record.dispatched_event_id = event.event_id;
+      break;
+    }
+    case 'INVOCATION_ABORTED':
+    case 'INVOCATION_UNCERTAIN': {
+      requireInvocationPayload(payload, ['invocation_id', 'failure_code']);
+      const record = invocationFor(next, event);
+      if (!/^[A-Z][A-Z0-9_.-]{1,79}$/.test(payload.failure_code || '')) throw failure('INVOCATION_FAILURE_INVALID', 'invocation failure requires a typed reason');
+      const abort = event.event_type === 'INVOCATION_ABORTED';
+      if (record.status !== (abort ? 'prepared' : 'dispatched')) throw failure('INVOCATION_RECOVERY_INVALID', 'abort is only before dispatch; a possible effect requires reconciliation');
+      record.status = abort ? 'aborted' : 'uncertain';
+      record.failure_code = payload.failure_code;
+      record.recovery_event_id = event.event_id;
+      break;
+    }
+    case 'INVOCATION_OBSERVED': {
+      requireInvocationPayload(payload, ['invocation_id', 'outcome', 'output_sha256', 'evidence_refs']);
+      const record = invocationFor(next, event);
+      const refs = payload.evidence_refs;
+      if (record.status !== 'dispatched' || !['succeeded', 'failed', 'timed_out', 'cancelled'].includes(payload.outcome)
+          || !/^[a-f0-9]{64}$/.test(payload.output_sha256 || '') || !Array.isArray(refs) || !refs.length || refs.length > 100
+          || refs.some((ref) => !ref || typeof ref !== 'object' || Object.keys(ref).length !== 2
+            || !Object.hasOwn(ref, 'uri') || !Object.hasOwn(ref, 'sha256')
+            || typeof ref.uri !== 'string' || !ref.uri || ref.uri.length > 4096 || !/^[a-f0-9]{64}$/.test(ref.sha256 || ''))
+          || refs.filter((ref) => ref.uri.startsWith('urn:aiw:output:')).length !== 1
+          || !refs.some((ref) => ref.uri === `urn:aiw:output:sha256:${payload.output_sha256}` && ref.sha256 === payload.output_sha256)) {
+        throw failure('INVOCATION_OBSERVATION_INVALID', 'observation requires a dispatched invocation, outcome, output digest and bounded evidence');
+      }
+      record.status = 'observed';
+      record.observation = { outcome: payload.outcome, output_sha256: payload.output_sha256, evidence_refs: structuredClone(refs) };
+      record.observed_event_id = event.event_id;
       break;
     }
     case 'CAPABILITY_DECIDED': {
@@ -430,6 +543,19 @@ function reduceEvent(state, event, { consumeGovernance = true, replay = false } 
       if (!grantState || !grantState.consumed || grantState.revoked) {
         throw failure('RUNTIME_RECEIPT_GRANT_REQUIRED', 'runtime receipt requires the matching consumed grant');
       }
+      if (grantState.invocation_id) {
+        const record = next.invocations[grantState.invocation_id];
+        if (payload.invocation_id !== grantState.invocation_id || record.status !== 'observed'
+            || receipt.input_sha256 !== record.intent.invocation_id.slice(4)
+            || receipt.decision_id !== record.intent.decision_id || receipt.adapter_id !== record.intent.adapter_id
+            || receipt.outcome !== record.observation.outcome || canonical(receipt.evidence_refs) !== canonical(record.observation.evidence_refs)) {
+          throw failure('RUNTIME_RECEIPT_INVOCATION_MISMATCH', 'receipt must settle the exact observed invocation and evidence');
+        }
+        record.status = 'settled';
+        record.receipt_id = receipt.receipt_id;
+      } else if (Object.hasOwn(payload, 'invocation_id')) {
+        throw failure('RUNTIME_RECEIPT_INVOCATION_MISMATCH', 'receipt names an invocation not bound to its grant');
+      }
       if (receipt.tool_calls.length !== 1 || receipt.tool_calls[0].tool !== decisionState.decision.tool
           || receipt.tool_calls[0].path !== decisionState.decision.path
           || receipt.tool_calls[0].decision !== (decisionState.decision.allowed ? 'allow' : 'deny')) {
@@ -470,7 +596,9 @@ function reduceEvent(state, event, { consumeGovernance = true, replay = false } 
 }
 
 function validateRecord(event, index, priorHash, runId) {
-  if (!validateEvent(event)) throw failure('EVENT_SCHEMA_INVALID', `event schema invalid at sequence ${index}: ${(validateEvent.errors || []).map((e) => `${e.instancePath || '/'} ${e.message}`).join('; ')}`);
+  copyJson(event); // Reject objects whose in-memory and persisted JSON meanings differ.
+  const validator = event?.contract_version === '1.0.0' ? validateLegacyEvent : validateEvent;
+  if (!validator(event)) throw failure('EVENT_SCHEMA_INVALID', `event schema invalid at sequence ${index}: ${(validator.errors || []).map((e) => `${e.instancePath || '/'} ${e.message}`).join('; ')}`);
   trust.verify(eventSigningPayload(event), event.producer_key_id, event.producer_signature, 'event', event.actor_id, event.event_type);
   if (event.sequence !== index) throw failure('EVENT_SEQUENCE_INVALID', `expected event sequence ${index}, received ${event.sequence}`);
   if (event.previous_hash !== priorHash) throw failure('EVENT_CHAIN_INVALID', `previous hash mismatch at sequence ${index}`);

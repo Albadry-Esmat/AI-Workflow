@@ -57,9 +57,18 @@
     },
     {
       "contract_type": "run-event",
-      "contract_version": "1.0.0",
+      "contract_version": "1.1.0",
       "schema": "run-event.schema.json",
-      "stability": "experimental"
+      "stability": "experimental",
+      "legacy_versions": [
+        {
+          "contract_version": "1.0.0",
+          "schema": "run-event-v1.schema.json",
+          "valid_fixture": "legacy/run-event-v1.valid.json",
+          "invalid_fixture": "legacy/run-event-v1.invalid.json",
+          "policy": "explicit historical reader; cannot carry invocation lifecycle events"
+        }
+      ]
     },
     {
       "contract_type": "execution-grant",
@@ -151,6 +160,12 @@
       "schema": "../planning-contracts/task-graph.schema.json",
       "stability": "experimental",
       "owner": "planning-contracts"
+    },
+    {
+      "contract_type": "invocation-intent",
+      "contract_version": "1.0.0",
+      "schema": "invocation-intent.schema.json",
+      "stability": "experimental"
     }
   ]
 }

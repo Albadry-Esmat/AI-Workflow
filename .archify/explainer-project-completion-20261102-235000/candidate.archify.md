@@ -72,10 +72,11 @@ The user has authorized completing and publishing the source. This does not acti
 
 | Check | Current result | Limit |
 | --- | --- | --- |
-| Full local validation | 157 component passes, four Python passes | Five opt-in host tests skipped; final candidate still required. |
+| Full local validation | 168 component passes, four Python passes | Five opt-in host tests skipped; final candidate still required. |
 | Sequential preflight | Passed | Does not establish successful host execution. |
 | Confinement feasibility | Seven focused tests passed without skips | Unregistered prototype; raw plugin failure still permits a write. |
 | Typed workflow bridge | Eleven tests pass; evidence retained | V2 runtime starts remain blocked until receipt integration. |
+| Invocation journal | Eleven lifecycle tests pass after review fixes | Real broker and protected-state integration remain open. |
 | Dependency reconstruction | Isolated lockfile installs | Complete fresh-checkout CLI setup remains open. |
 | Delivery tracker | 12 locally verified tasks | Final acceptance and main publication remain open. |
 

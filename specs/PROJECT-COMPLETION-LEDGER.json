@@ -1264,7 +1264,7 @@
         "CMP-REQ-005",
         "001:FR-003"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "complexity": 8,
       "estimate_confidence": "low",
       "owner": "assistant",
@@ -1277,7 +1277,11 @@
       "acceptance_criteria": [
         "Concurrent workers and restart cannot consume one grant twice; journal/head/consumption evidence stays bound and recoverable."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/invocation-journal-protocol.md",
+        "docs/audits/completion-evidence/2026-11-03-invocation-journal/verification.json"
+      ],
+      "verification_note": "Existing signed journal now has exact intent/reservation, dispatch, observation, settlement and uncertain-outcome states. Eleven dedicated tests and focused independent rechecks pass. Actual adapter mediation, protected monotonic state/consumption coupling and independent uncertain-effect reconciliation remain open; no runtime completion is claimed."
     },
     {
       "id": "TASK-1034",
@@ -1299,7 +1303,7 @@
         "001:FR-005",
         "001:SC-002"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "complexity": 8,
       "estimate_confidence": "low",
       "owner": "assistant",
@@ -1312,7 +1316,11 @@
       "acceptance_criteria": [
         "Injected failure before/after effect or event append yields exact denial/receipt or explicit reconciliation, never blind duplicate effect."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/invocation-journal-protocol.md",
+        "docs/audits/completion-evidence/2026-11-03-invocation-journal/verification.json"
+      ],
+      "verification_note": "Existing signed journal now has exact intent/reservation, dispatch, observation, settlement and uncertain-outcome states. Eleven dedicated tests and focused independent rechecks pass. Actual adapter mediation, protected monotonic state/consumption coupling and independent uncertain-effect reconciliation remain open; no runtime completion is claimed."
     },
     {
       "id": "TASK-1035",
@@ -10189,7 +10197,10 @@
       "Temporary inventory cleanup and full runtime-state ignore coverage corrected.",
       "Supporting evidence records were lost from workflow identity; full bounded evidence set and digest now retained and checked.",
       "Experimental confinement admitted private system queries; general queries now deny and disposable sibling-environment regression passes.",
-      "Test host descendants could retain output handles after root exit; owned process groups and bounded post-exit draining now enforced."
+      "Test host descendants could retain output handles after root exit; owned process groups and bounded post-exit draining now enforced.",
+      "Aborted or unsuccessfully settled invocations could be promoted to task success; enrolled tasks now require the current grant and exact successful settlement.",
+      "Observation output digest was not carried by receipt evidence; one canonical content-addressed output reference now binds the digest into exact receipt bytes.",
+      "Inherited fields or serialization callbacks could change journal meaning after append; event creation, validation and reduction now reject unsafe bounded JSON before persistence."
     ]
   }
 }
