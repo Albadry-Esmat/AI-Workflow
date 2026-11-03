@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "contract_family": "ai-workflow-planning",
-  "family_version": "1.0.0",
+  "family_version": "2.0.0",
   "compatibility_policy": {
     "major_version": "breaking",
     "minor_version": "additive",
@@ -27,13 +27,25 @@
     },
     {
       "contract_type": "planning-plan",
-      "contract_version": "1.0.0",
-      "schema": "plan.schema.json"
+      "contract_version": "2.0.0",
+      "schema": "plan.schema.json",
+      "legacy_versions": [
+        {
+          "contract_version": "1.0.0",
+          "schema": "plan-v1.schema.json",
+          "policy": "read-only planning compatibility; explicit data binding required for workflow export"
+        }
+      ]
     },
     {
       "contract_type": "task-graph",
       "contract_version": "2.0.0",
       "schema": "task-graph.schema.json"
+    },
+    {
+      "contract_type": "workflow-bindings",
+      "contract_version": "1.0.0",
+      "schema": "workflow-bindings.schema.json"
     }
   ]
 }

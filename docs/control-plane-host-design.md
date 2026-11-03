@@ -10,6 +10,8 @@ The host also has separate native/MCP tool wrapping and permission handling. The
 
 ## Alternatives and proposed choice
 
+The [3 November feasibility record](audits/FEATURE_001_CONFINEMENT_FEASIBILITY_2026-11-03.md) now demonstrates native confinement and matched OpenCode absent/broken-plugin write controls. It also records the system-query confidentiality finding and correction. This narrows the feasibility risk; final tool mediation and acceptance remain open.
+
 | Approach | Useful property | Why it cannot alone close acceptance |
 | --- | --- | --- |
 | Existing hook plus readiness canary | Detects registration and denies tested calls while loaded | Initialization failure is already proven permissive; registration is not a grant |

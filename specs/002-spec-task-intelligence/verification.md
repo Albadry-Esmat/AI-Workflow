@@ -14,6 +14,12 @@ The single shared `task-graph` schema is **v2.0.0**. Emitted graphs include `sou
 
 Requested skill versions are now checked. The declaration reconciliation references only source versions already installed in the project; the exact 47 pin changes are documented in `docs/audits/PIPELINE_VERSION_RECONCILIATION.json`. Final runtime acceptance, independent exact-candidate review, and source-main publication remain open under `specs/PROJECT-COMPLETION-PLAN.md`.
 
+## Typed workflow bridge — 2026-11-03
+
+The new bridge suite passes **11/11**. Plan/workflow v2 share canonical typed inputs, outputs and constrained condition definitions; v1 readers are explicit. The export binds the exact recomputed graph, complete plan digest, exact runtime binding digest and full evidence records/digest. It rejects widened paths, missing producers, incompatible types, unsafe JSON and changed evidence identity. Focused correctness review had no actionable finding; the security review's evidence-loss finding was fixed and independently rechecked. These are focused implementation reviews, not final-candidate acceptance.
+
+The export remains `dispatchable: false`. The execution reducer explicitly rejects v2 starts until the host receipt and sole scheduler integration exists. See [the bridge contract](../../docs/typed-workflow-bridge.md) and [current evidence](../../docs/audits/completion-evidence/2026-11-03-typed-host-feasibility/verification.json). No automatic Spec Kit migration or runtime authorization is introduced.
+
 ## Historical reproduced checks — 2026-10-17
 
 | Command / check | Result | Scope proven |

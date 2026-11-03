@@ -38,8 +38,8 @@ def main() -> int:
         return 1
 
     contracts = index.get("contracts", [])
-    if index.get("family_version") != "1.0.0":
-        failures.append("contract family version must be 1.0.0")
+    if index.get("family_version") != "2.0.0":
+        failures.append("contract family version must be 2.0.0")
     if len({item.get("contract_type") for item in contracts}) != len(contracts):
         failures.append("contract index contains duplicate contract types")
 
@@ -84,6 +84,22 @@ def main() -> int:
             failures.append(f"{contract_type}: invalid fixture was accepted")
         else:
             passes += 1
+        for legacy in entry.get("legacy_versions", []):
+            try:
+                legacy_schema = load_json(CONTRACT_DIR / legacy["schema"])
+                legacy_valid = load_json(FIXTURE_DIR / legacy["valid_fixture"])
+                legacy_invalid = load_json(FIXTURE_DIR / legacy["invalid_fixture"])
+                legacy_validator = schema_validator(legacy_schema)
+                if legacy_valid.get("contract_version") != legacy["contract_version"] or errors_for(legacy_validator, legacy_valid):
+                    failures.append(f"{contract_type}: declared legacy valid fixture rejected")
+                elif not errors_for(legacy_validator, legacy_invalid):
+                    failures.append(f"{contract_type}: declared legacy invalid fixture accepted")
+                elif not errors_for(validator, legacy_valid):
+                    failures.append(f"{contract_type}: legacy fixture silently accepted by latest schema")
+                else:
+                    passes += 1
+            except Exception as error:
+                failures.append(f"{contract_type}: legacy contract verification failed: {error}")
 
     # Cross-contract relationship checks for the canonical valid fixtures.
     manifest = valid_instances.get("run-manifest", {})

@@ -72,10 +72,12 @@ The user has authorized completing and publishing the source. This does not acti
 
 | Check | Current result | Limit |
 | --- | --- | --- |
-| Full local validation | 142 component passes, four Python passes | Two host tests skipped; final candidate still required. |
+| Full local validation | 157 component passes, four Python passes | Five opt-in host tests skipped; final candidate still required. |
 | Sequential preflight | Passed | Does not establish successful host execution. |
+| Confinement feasibility | Seven focused tests passed without skips | Unregistered prototype; raw plugin failure still permits a write. |
+| Typed workflow bridge | Eleven tests pass; evidence retained | V2 runtime starts remain blocked until receipt integration. |
 | Dependency reconstruction | Isolated lockfile installs | Complete fresh-checkout CLI setup remains open. |
-| Delivery tracker | 11 locally verified tasks | Final acceptance and main publication remain open. |
+| Delivery tracker | 12 locally verified tasks | Final acceptance and main publication remain open. |
 
 The durable progress record keeps source manifests, logs and focused review limits.[](source:progress)
 
@@ -85,5 +87,5 @@ The durable progress record keeps source manifests, logs and focused review limi
 - [x] Preserve both dirty workspaces and inventory local plus remote deltas.
 - [x] Build an isolated current integration candidate.
 - [x] Repair the local catalog, fixture, version and verification baseline.
-- [ ] Prove a viable host boundary early, before committing to a finish date.
+- [ ] Complete broker mediation and durable effect recovery on the confinement prototype.
 - [ ] Track every discovered gap through final review and main readback.

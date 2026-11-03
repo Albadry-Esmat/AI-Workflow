@@ -268,6 +268,7 @@ function reduceEvent(state, event, { consumeGovernance = true, replay = false } 
     case 'TASK_STARTED': {
       const task = taskFor(next, event);
       requireTaskActor(event, task);
+      if (state.workflow?.contract_version === '2.0.0') throw failure('WORKFLOW_DATAFLOW_RUNTIME_NOT_READY', 'v2 typed dataflow must be connected to accepted host receipts before tasks can start');
       if (task.status !== 'queued') throw failure('TASK_START_INVALID', `cannot start task from ${task.status}`);
       if (task.attempts >= (task.spec.max_attempts || 3)) throw failure('RETRY_EXHAUSTED', 'task retry limit exhausted');
       if (Number.isInteger(task.spec.token_limit) && task.tokens_used >= task.spec.token_limit) throw failure('TOKEN_BUDGET_EXHAUSTED', 'task token budget is exhausted');

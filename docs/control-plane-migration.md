@@ -36,4 +36,8 @@ The route registry enumerates catalog adapters, `aiw run` adapters, live/native 
 
 Migration is additive. No database, credential store, new provider auth, or external write path is introduced by the contract layer.
 
+## Completion-branch contract update — 3 November 2026
+
+Planning-plan and CompiledWorkflow v2 preserve typed dataflow and full source/evidence/binding provenance. The declared v1 schemas remain readable separately and cannot carry v2 fields. The shared compiler validates both explicit versions; the reducer currently refuses v2 task start until receipt integration is complete. The [typed bridge](typed-workflow-bridge.md) exports data only. The [confinement prototype](audits/FEATURE_001_CONFINEMENT_FEASIBILITY_2026-11-03.md) is unregistered and adds no runtime authority.
+
 For security-boundary status and exact remaining acceptance blockers, see the [security policy](security.md) and [Feature 001 consolidation audit](audits/FEATURE_001_CONSOLIDATION_PLAN.md).

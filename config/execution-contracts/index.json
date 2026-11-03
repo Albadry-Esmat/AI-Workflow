@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "contract_family": "ai-workflow-execution",
-  "family_version": "1.0.0",
+  "family_version": "2.0.0",
   "compatibility_policy": {
     "major_version": "breaking",
     "minor_version": "backward-compatible-additive",
@@ -42,9 +42,18 @@
     },
     {
       "contract_type": "compiled-workflow",
-      "contract_version": "1.0.0",
+      "contract_version": "2.0.0",
       "schema": "compiled-workflow.schema.json",
-      "stability": "experimental"
+      "stability": "experimental",
+      "legacy_versions": [
+        {
+          "contract_version": "1.0.0",
+          "schema": "compiled-workflow-v1.schema.json",
+          "valid_fixture": "legacy/compiled-workflow-v1.valid.json",
+          "invalid_fixture": "legacy/compiled-workflow-v1.invalid.json",
+          "policy": "readable explicit v1; cannot carry v2 data or infer missing bindings"
+        }
+      ]
     },
     {
       "contract_type": "run-event",

@@ -1,5 +1,13 @@
 # Feature 001 Verification Record
 
+## Completion-branch feasibility update — 2026-11-03
+
+The unregistered macOS capsule prototype passed **seven focused tests with no skips** against pinned OpenCode 1.18.34. Matched controls show native writes occur in the disposable writable control and are prevented when plugin initialization is broken or the plugin is absent under the constrained profile. Independent filesystem/network observations also cover outside paths, symlinks, Data-volume aliases, child execution and undeclared ports. A test-only sibling-environment regression verifies the corrected private-system-query denial. See [scope, findings and limits](../../docs/audits/FEATURE_001_CONFINEMENT_FEASIBILITY_2026-11-03.md).
+
+A fresh raw installed-host qualification still reports **one failed test and one passed test**: after plugin initialization fails, a native write creates the marker. The managed readiness helper prevents prompt submission in that case. The raw failure is retained as evidence; readiness is not final authorization.
+
+The new typed workflow v2 bridge preserves planning evidence and runtime binding data, but starts remain explicitly blocked until accepted receipt/dataflow integration. The adapter registry remains empty. T017/T019/T023/T014/T033/T034/T035 remain open; focused source reviews and prototype tests do not close them. [Durable checkpoint evidence](../../docs/audits/completion-evidence/2026-11-03-typed-host-feasibility/verification.json) records the full default validation and opt-in results.
+
 **Verification date:** 2026-10-18
 **State:** Canonical working tree; uncommitted
 **Purpose:** Record local deterministic and isolated installed-host evidence without claiming production acceptance.

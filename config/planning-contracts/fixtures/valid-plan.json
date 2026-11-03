@@ -1,24 +1,111 @@
 {
   "contract_type": "planning-plan",
-  "contract_version": "1.0.0",
+  "contract_version": "2.0.0",
   "plan_id": "PLAN-001",
   "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
   "requirements": [
     {
       "requirement_id": "REQ-001",
       "statement": "The system records bounded plans.",
-      "evidence_ids": ["EVID-0000000000000001"],
+      "evidence_ids": [
+        "EVID-0000000000000001"
+      ],
       "priority": "P1",
       "confidence": 0.9,
       "assumptions": [],
       "risks": [],
-      "acceptance_criteria": ["A valid plan is emitted."]
+      "acceptance_criteria": [
+        "A valid plan is emitted."
+      ]
     }
   ],
-  "architecture": { "summary": "One planning graph compiler.", "components": ["requirement-validator", "task-graph"], "authoritative_control_plane": "feature-001", "additional_execution_engines": [] },
-  "verification_strategy": ["Run deterministic planning fixtures."],
+  "architecture": {
+    "summary": "One planning graph compiler.",
+    "components": [
+      "requirement-validator",
+      "task-graph"
+    ],
+    "authoritative_control_plane": "feature-001",
+    "additional_execution_engines": []
+  },
+  "verification_strategy": [
+    "Run deterministic planning fixtures."
+  ],
   "tasks": [
-    { "task_id": "T001", "title": "Validate inputs", "requirement_ids": ["REQ-001"], "depends_on": [], "owner": "planner", "acceptance_criteria": ["Reject malformed input."] },
-    { "task_id": "T002", "title": "Compile graph", "requirement_ids": ["REQ-001"], "depends_on": ["T001"], "owner": "builder", "acceptance_criteria": ["Return stable topological order."] }
+    {
+      "task_id": "T001",
+      "title": "Validate inputs",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "depends_on": [],
+      "owner": "planner",
+      "acceptance_criteria": [
+        "Reject malformed input."
+      ],
+      "inputs": [
+        {
+          "name": "request",
+          "type": "string",
+          "source": {
+            "kind": "request",
+            "name": "request"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "validated",
+          "type": "boolean"
+        }
+      ],
+      "file_paths": [
+        "specs/"
+      ]
+    },
+    {
+      "task_id": "T002",
+      "title": "Compile graph",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "depends_on": [
+        "T001"
+      ],
+      "owner": "builder",
+      "acceptance_criteria": [
+        "Return stable topological order."
+      ],
+      "inputs": [
+        {
+          "name": "validated",
+          "type": "boolean",
+          "source": {
+            "kind": "task",
+            "task_id": "T001",
+            "output": "validated"
+          }
+        }
+      ],
+      "outputs": [],
+      "file_paths": [
+        "specs/"
+      ],
+      "condition": {
+        "op": "eq",
+        "left": {
+          "input": "validated"
+        },
+        "right": {
+          "literal": true
+        }
+      }
+    }
+  ],
+  "request_inputs": [
+    {
+      "name": "request",
+      "type": "string"
+    }
   ]
 }

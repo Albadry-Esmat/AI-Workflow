@@ -5,24 +5,30 @@ const path = require('node:path');
 const Ajv = require('ajv');
 const addFormats = require('ajv-formats');
 const { inspectDependencies } = require('./dependencies');
+const taskData = require('../control-plane/task-data');
 
 const CONTRACTS = path.resolve(__dirname, '../../config/planning-contracts');
 const ajv = new Ajv({ allErrors: true, strict: false });
 addFormats(ajv);
 ajv.addSchema(JSON.parse(fs.readFileSync(path.join(CONTRACTS, 'requirement.schema.json'), 'utf8')));
+ajv.addSchema(JSON.parse(fs.readFileSync(path.join(CONTRACTS, '../execution-contracts/compiled-workflow.schema.json'), 'utf8')));
 const validateEvidence = ajv.compile(JSON.parse(fs.readFileSync(path.join(CONTRACTS, 'evidence.schema.json'), 'utf8')));
 const validateSchema = ajv.compile(JSON.parse(fs.readFileSync(path.join(CONTRACTS, 'plan.schema.json'), 'utf8')));
+const validateLegacySchema = ajv.compile(JSON.parse(fs.readFileSync(path.join(CONTRACTS, 'plan-v1.schema.json'), 'utf8')));
 
 function validatePlan(plan, { evidence = null, now = new Date() } = {}) {
   const diagnostics = [];
   if (!plan || typeof plan !== 'object' || Array.isArray(plan)) {
     return { ready: false, diagnostics: [{ code: 'PLAN_SCHEMA_INVALID', path: '/', message: 'plan must be an object' }] };
   }
-  if (!validateSchema(plan)) {
-    for (const error of validateSchema.errors || []) diagnostics.push({ code: 'PLAN_SCHEMA_INVALID', path: error.instancePath || '/', message: error.message || 'invalid plan' });
+  try { plan = taskData.copyJson(plan); }
+  catch (error) { return { ready: false, diagnostics: [{ code: 'PLAN_SCHEMA_INVALID', path: '/', message: error.message }] }; }
+  const validator = plan.contract_version === '1.0.0' ? validateLegacySchema : validateSchema;
+  if (!validator(plan)) {
+    for (const error of validator.errors || []) diagnostics.push({ code: 'PLAN_SCHEMA_INVALID', path: error.instancePath || '/', message: error.message || 'invalid plan' });
     // Type/required errors make nested traversal unsafe. Other constraints can
     // still receive the more specific traceability diagnostics below.
-    if ((validateSchema.errors || []).some((error) => ['type', 'required'].includes(error.keyword))) return { ready: false, diagnostics };
+    if ((validator.errors || []).some((error) => ['type', 'required'].includes(error.keyword))) return { ready: false, diagnostics };
   }
   if (!Array.isArray(plan.requirements) || !Array.isArray(plan.tasks)) return { ready: false, diagnostics };
   const requirementIds = new Set();
@@ -70,6 +76,12 @@ function validatePlan(plan, { evidence = null, now = new Date() } = {}) {
   }
   if (plan.architecture.authoritative_control_plane !== 'feature-001') diagnostics.push({ code: 'PLAN_AUTHORITY_INVALID', path: '/architecture/authoritative_control_plane', message: 'Feature 001 must remain the sole execution authority' });
   diagnostics.push(...inspectDependencies(plan.tasks).diagnostics);
+  if (plan.contract_version === '2.0.0') {
+    diagnostics.push(...taskData.validateTaskData(plan.tasks, plan.request_inputs));
+    for (const task of plan.tasks) {
+      if (!task.file_paths.length || !task.file_paths.every(taskData.isSafeRelativePath)) diagnostics.push({ code: 'TASK_PATH_SCOPE_INVALID', path: `/tasks/${task.task_id}/file_paths`, message: 'task needs canonical relative file/directory scope' });
+    }
+  }
   return { ready: diagnostics.length === 0, diagnostics };
 }
 

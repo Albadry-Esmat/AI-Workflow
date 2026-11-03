@@ -5,6 +5,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const Ajv = require('ajv');
 const addFormats = require('ajv-formats');
+const taskData = require('./task-data');
 
 const ROOT = path.resolve(__dirname, '../..');
 const schema = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/execution-contracts/compiled-workflow.schema.json'), 'utf8'));
@@ -13,6 +14,7 @@ const KNOWN_RUNTIME_ROUTES = new Set(routeRegistry.routes.map((route) => route.r
 const ajv = new Ajv({ strict: false, allErrors: true });
 addFormats(ajv);
 const validate = ajv.compile(schema);
+const validateLegacy = ajv.compile(JSON.parse(fs.readFileSync(path.join(ROOT, 'config/execution-contracts/compiled-workflow-v1.schema.json'), 'utf8')));
 const MUTATING_TOOLS = new Set(['write', 'shell', 'git', 'deploy', 'network', 'secrets']);
 
 function fail(code, message) {
@@ -32,9 +34,12 @@ function stable(value) {
 function canonical(value) { return JSON.stringify(stable(value)); }
 
 function compileWorkflow(input) {
-  const workflow = JSON.parse(JSON.stringify(input));
-  if (!validate(workflow)) {
-    fail('WORKFLOW_SCHEMA_INVALID', `workflow schema invalid: ${validate.errors.map((e) => `${e.instancePath || '/'} ${e.message}`).join('; ')}`);
+  let workflow;
+  try { workflow = taskData.copyJson(input); }
+  catch (error) { fail('WORKFLOW_SCHEMA_INVALID', error.message); }
+  const validator = workflow?.contract_version === '1.0.0' ? validateLegacy : validate;
+  if (!validator(workflow)) {
+    fail('WORKFLOW_SCHEMA_INVALID', `workflow schema invalid: ${validator.errors.map((e) => `${e.instancePath || '/'} ${e.message}`).join('; ')}`);
   }
 
   const byId = new Map();
@@ -75,6 +80,21 @@ function compileWorkflow(input) {
     }
   }
   if (topological_order.length !== workflow.tasks.length) fail('WORKFLOW_CYCLE', 'workflow dependencies contain a cycle');
+
+  if (workflow.contract_version === '2.0.0') {
+    const provenance = workflow.source_provenance;
+    const evidenceIds = provenance.evidence.map((item) => item.evidence_id);
+    const evidenceSet = [...provenance.evidence].sort((left, right) => left.evidence_id.localeCompare(right.evidence_id));
+    if (new Set(evidenceIds).size !== evidenceIds.length || provenance.evidence.some((item) => item.source_type === 'repository' && item.source_revision !== workflow.source_sha)
+        || crypto.createHash('sha256').update(canonical(evidenceSet)).digest('hex') !== provenance.evidence_set_sha256) fail('WORKFLOW_EVIDENCE_BINDING_INVALID', 'workflow evidence must have unique identities, exact repository revision and the canonical evidence-set digest');
+    const diagnostics = taskData.validateTaskData(workflow.tasks, workflow.request_inputs);
+    if (diagnostics.length) fail(diagnostics[0].code, diagnostics.map((item) => item.message).join('; '));
+    taskData.validateValues(workflow.request_inputs, workflow.request_values);
+    for (const task of workflow.tasks) {
+      if (!task.owner.trim() || task.acceptance_criteria.some((item) => !item.trim())) fail('WORKFLOW_OWNER_ACCEPTANCE_INVALID', 'workflow owner and acceptance criteria cannot be blank');
+      if (!task.tools.length || !task.paths.length || !task.paths.every(taskData.isSafeRelativePath)) fail('WORKFLOW_SCOPE_INVALID', 'workflow needs tools and canonical relative path scope');
+    }
+  }
 
   return {
     workflow,

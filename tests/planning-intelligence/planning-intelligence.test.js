@@ -33,6 +33,7 @@ test('planning schema registry validates contracts and graph compiler rejects th
   const index = JSON.parse(fs.readFileSync(path.join(contracts, 'index.json'), 'utf8'));
   const ajv = new Ajv({ allErrors: true, strict: false });
   addFormats(ajv);
+  ajv.addSchema(require('../../config/execution-contracts/compiled-workflow.schema.json'));
   for (const item of index.contracts) ajv.addSchema(JSON.parse(fs.readFileSync(path.join(contracts, item.schema), 'utf8')));
   const validatePlanSchema = ajv.getSchema('https://github.com/Albadry-Esmat/AI-Workflow/schemas/planning/plan.schema.json');
   const validateGraphSchema = ajv.getSchema('https://github.com/Albadry-Esmat/AI-Workflow/schemas/planning/task-graph.schema.json');

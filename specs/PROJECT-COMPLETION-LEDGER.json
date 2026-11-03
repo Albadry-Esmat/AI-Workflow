@@ -1122,7 +1122,7 @@
         "002:FR-006",
         "002:SC-002"
       ],
-      "status": "pending",
+      "status": "verified_local",
       "complexity": 8,
       "estimate_confidence": "medium",
       "owner": "assistant",
@@ -1135,7 +1135,13 @@
       "acceptance_criteria": [
         "Typed inputs, producers, owners, gates/effects and deterministic restricted conditions compile; data-only plans cannot dispatch."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/typed-workflow-bridge.md",
+        "specs/002-spec-task-intelligence/verification.md",
+        "docs/audits/completion-evidence/2026-11-03-typed-host-feasibility/verification.json"
+      ],
+      "verification_note": "Typed v2 export binds source plan/graph, exact runtime scope and complete evidence identity. Eleven dedicated tests and full default validation pass; focused correctness/security review findings resolved. Compilation is non-dispatching; v2 runtime starts remain blocked pending M3/M4.",
+      "final_candidate_acceptance": "pending_M6"
     },
     {
       "id": "TASK-1030",
@@ -1158,7 +1164,7 @@
         "CMP-REQ-011",
         "001:FR-009"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "complexity": 8,
       "estimate_confidence": "low",
       "owner": "assistant",
@@ -1171,7 +1177,11 @@
       "acceptance_criteria": [
         "Bounded prototype proves mandatory final-tool mediation or records host change; plugin absence/init failure cannot authorize governed effects."
       ],
-      "evidence": []
+      "evidence": [
+        "docs/audits/FEATURE_001_CONFINEMENT_FEASIBILITY_2026-11-03.md",
+        "docs/control-plane-host-design.md"
+      ],
+      "verification_note": "Seven native/pinned-host confinement tests pass including absent/broken plugin write controls. Raw CLI initialization failure remains reproduced. Broker-mediated allow path, complete effect matrix and independent acceptance are unfinished."
     },
     {
       "id": "TASK-1031",
@@ -10163,19 +10173,23 @@
     "workspace": "AI-Workflow-completion sibling checkout",
     "branch": "codex/project-completion-20261102",
     "base_revision": "f7548a8bd4034499bb8919f910750881b8c280bd",
-    "locally_verified_task_count": 11,
+    "locally_verified_task_count": 12,
     "locally_verified_is_not_release_acceptance": true,
     "current_focus": [
       "TASK-1023",
-      "TASK-1024",
-      "TASK-1030"
+      "TASK-1030",
+      "TASK-1033",
+      "TASK-1034"
     ],
-    "next_action": "Finish typed planning/workflow bridge and prove mandatory actual host confinement/interposition; keep routes blocked until acceptance.",
+    "next_action": "Implement trusted broker-mediated invocation and durable journal/effect/receipt reconciliation; no adapter registration until full installed-host acceptance.",
     "new_findings_resolved": [
       "Legacy planned results could be reported as completed producer dispatch; exact journal receipts now required.",
       "Denied/failed receipts could enter producer set; denied decisions now skipped.",
       "Adapter synchronization omitted contained canonical symlinks and could delete valid adapters; inventory drives names and errors stop before mutation.",
-      "Temporary inventory cleanup and full runtime-state ignore coverage corrected."
+      "Temporary inventory cleanup and full runtime-state ignore coverage corrected.",
+      "Supporting evidence records were lost from workflow identity; full bounded evidence set and digest now retained and checked.",
+      "Experimental confinement admitted private system queries; general queries now deny and disposable sibling-environment regression passes.",
+      "Test host descendants could retain output handles after root exit; owned process groups and bounded post-exit draining now enforced."
     ]
   }
 }

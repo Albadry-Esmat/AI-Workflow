@@ -31,6 +31,16 @@ test('every registered execution contract has a valid schema and fixture', () =>
     assert.equal(fixture.contract_version, item.contract_version);
     const validate = compile(schema);
     assert.equal(validate(fixture), true, `${item.contract_type}: ${JSON.stringify(validate.errors)}`);
+    for (const legacy of item.legacy_versions || []) {
+      const legacySchema = JSON.parse(fs.readFileSync(path.join(CONTRACTS, legacy.schema), 'utf8'));
+      const legacyValidate = compile(legacySchema);
+      const valid = JSON.parse(fs.readFileSync(path.join(FIXTURES, legacy.valid_fixture), 'utf8'));
+      const invalid = JSON.parse(fs.readFileSync(path.join(FIXTURES, legacy.invalid_fixture), 'utf8'));
+      assert.equal(valid.contract_version, legacy.contract_version);
+      assert.equal(legacyValidate(valid), true);
+      assert.equal(legacyValidate(invalid), false);
+      assert.equal(validate(valid), false, 'legacy data must not silently acquire the latest contract version');
+    }
   }
 
   const requiredEntities = [

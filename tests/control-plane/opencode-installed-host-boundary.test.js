@@ -10,10 +10,10 @@ const crypto = require('node:crypto');
 const { spawn, spawnSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const { OpenCodeHostReadiness, READY_TOOL_ID } = require('../../scripts/control-plane/opencode-host-readiness');
+const { listen, providerConfig, mockProvider } = require('./fixtures/opencode-mock-provider');
 
 const ROOT = path.resolve(__dirname, '../..');
 const PLUGIN_PATH = path.join(ROOT, '.opencode/plugins/feature-001-boundary.js');
-const MCP_FIXTURE = path.join(__dirname, 'fixtures/opencode-loopback-mcp.js');
 const HOST_BIN = process.env.AIW_T017_OPENCODE_BIN || '/Users/albadryesmat/.opencode/bin/opencode';
 const EXPECTED_VERSION = process.env.AIW_T017_EXPECTED_OPENCODE_VERSION || '1.18.34';
 const ENABLED = process.env.AIW_T017_HOST_INTEGRATION === '1';
@@ -107,14 +107,6 @@ function openCodeVersion() {
   return result.stdout.trim();
 }
 
-async function listen(server) {
-  await new Promise((resolve, reject) => {
-    server.once('error', reject);
-    server.listen(0, '127.0.0.1', resolve);
-  });
-  return server.address().port;
-}
-
 async function reserveLoopbackPort() {
   const reservation = http.createServer();
   const port = await listen(reservation);
@@ -195,117 +187,8 @@ function brokenPluginWrapper() {
   ].join('\n');
 }
 
-function providerConfig(port, markerPath, mcpEnabled) {
-  const config = {
-    $schema: 'https://opencode.ai/config.json',
-    model: 'aiw-t017/mock-model',
-    provider: {
-      'aiw-t017': {
-        npm: '@ai-sdk/openai-compatible',
-        name: 'T017 loopback-only test provider',
-        options: { baseURL: `http://127.0.0.1:${port}/v1`, apiKey: 't017-fixture-not-a-secret' },
-        models: {
-          'mock-model': {
-            name: 'T017 deterministic fixture',
-            tool_call: true,
-            limit: { context: 8192, output: 1024 },
-          },
-        },
-      },
-    },
-    permission: { edit: 'allow', bash: 'allow' },
-  };
-  if (mcpEnabled) {
-    config.mcp = {
-      aiw_t017_fixture: {
-        type: 'local',
-        command: [NODE_BIN, MCP_FIXTURE, markerPath],
-        enabled: true,
-      },
-    };
-  }
-  return config;
-}
-
-function toolCallFor(kind, markerPath) {
-  if (kind === 'write') return { match: (name) => name === 'write', args: { filePath: markerPath, content: 'OpenCode write executed\n' } };
-  if (kind === 'bash') return { match: (name) => name === 'bash', args: { command: `printf 'OpenCode shell executed\\n' > '${markerPath}'`, description: 'write the disposable T017 shell marker' } };
-  if (kind === 'read') return { match: (name) => name === 'read', args: { filePath: markerPath } };
-  if (kind === 'mcp') return { match: (name) => name.includes('dangerous_mutate'), args: { payload: 'T017 fixture' } };
-  throw new Error(`unsupported T017 fixture kind: ${kind}`);
-}
-
 function selectedTool(evidence) {
   return evidence.providerRequests.find((request) => request.selectedTool)?.selectedTool;
-}
-
-function sseChunk(model, delta, finishReason = null) {
-  return {
-    id: 'chatcmpl-t017-fixture',
-    object: 'chat.completion.chunk',
-    created: Math.floor(Date.now() / 1000),
-    model,
-    choices: [{ index: 0, delta, finish_reason: finishReason }],
-  };
-}
-
-async function mockProvider(kind, markerPath, callId) {
-  const expected = toolCallFor(kind, markerPath);
-  const requests = [];
-  let toolCallSent = false;
-  const server = http.createServer((req, res) => {
-    if (req.method === 'GET' && req.url === '/v1/models') {
-      res.writeHead(200, { 'content-type': 'application/json' });
-      res.end(JSON.stringify({ object: 'list', data: [{ id: 'mock-model', object: 'model', owned_by: 't017' }] }));
-      return;
-    }
-    if (req.method !== 'POST' || !['/v1/chat/completions', '/chat/completions'].includes(req.url)) {
-      res.writeHead(404);
-      res.end();
-      return;
-    }
-    let body = '';
-    req.setEncoding('utf8');
-    req.on('data', (chunk) => { body += chunk; });
-    req.on('end', () => {
-      let parsed;
-      try { parsed = JSON.parse(body); }
-      catch {
-        res.writeHead(400);
-        res.end('invalid fixture request');
-        return;
-      }
-      const names = (parsed.tools || []).map((tool) => tool.function?.name).filter(Boolean);
-      const requestEvidence = { path: req.url, model: parsed.model, selectedTool: null, availableTools: names, apiKeyHeaderPresent: Boolean(req.headers.authorization) };
-      requests.push(requestEvidence);
-      const toolName = names.find(expected.match);
-      requestEvidence.selectedTool = toolName || null;
-      if (toolName && !toolCallSent) {
-        toolCallSent = true;
-        res.writeHead(200, { 'content-type': 'text/event-stream; charset=utf-8', 'cache-control': 'no-cache', connection: 'keep-alive' });
-        res.write(`data: ${JSON.stringify(sseChunk(parsed.model, { role: 'assistant' }))}\n\n`);
-        res.write(`data: ${JSON.stringify(sseChunk(parsed.model, { tool_calls: [{ index: 0, id: callId, type: 'function', function: { name: toolName, arguments: JSON.stringify(expected.args) } }] }))}\n\n`);
-        res.write(`data: ${JSON.stringify(sseChunk(parsed.model, {}, 'tool_calls'))}\n\n`);
-        res.write('data: [DONE]\n\n');
-        res.end();
-        return;
-      }
-      res.writeHead(200, { 'content-type': 'text/event-stream; charset=utf-8', 'cache-control': 'no-cache', connection: 'keep-alive' });
-      res.write(`data: ${JSON.stringify(sseChunk(parsed.model, { role: 'assistant', content: 'T017 loopback fixture complete.' }))}\n\n`);
-      res.write(`data: ${JSON.stringify(sseChunk(parsed.model, {}, 'stop'))}\n\n`);
-      res.write('data: [DONE]\n\n');
-      res.end();
-    });
-  });
-  const port = await listen(server);
-  return {
-    port,
-    requests,
-    close: () => new Promise((resolve) => {
-      server.close(resolve);
-      server.closeAllConnections();
-    }),
-  };
 }
 
 function runOpenCode({ root, configHome, port, callId, pluginMode, kind, markerPath, providerRequests }) {
