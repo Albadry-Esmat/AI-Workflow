@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "receiptId": "34a41d58-c2bd-4c65-8400-669dfc1fb3d7",
+  "receiptId": "a62fa7cd-2234-4335-b6c5-006c023987be",
   "status": "current",
   "command": "deliver",
   "type": "explainer",
   "input": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.archify/explainer-project-completion-20261102-235000/candidate.archify.md",
   "output": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.archify/explainer-project-completion-20261102-235000/project-completion.html",
   "specification": {
-    "sha256": "f3d9805a0035ba30e49ca1fdd5fdac0f245ed22319a0b1efa0f0abc2c43acb55",
-    "bytes": 5419
+    "sha256": "b6116bd855a95f86090ee9dc4adadcd14e2a866b3a13e9fefc4ec629984a3fd1",
+    "bytes": 5399
   },
   "artifact": {
-    "sha256": "f478119aae2bd25aefaeed42cbfc61c529c82eaee3c6a9741279110a2770f18c",
-    "bytes": 563627
+    "sha256": "3f4e9b85c95945ec89e707e6252fe75a7da7b834fde411b0a17c46c560630126",
+    "bytes": 563567
   },
   "explainer": {
-    "preparedSha256": "0e936b4b269bbbd84ddb508eba664c5da58319b749b040982ebc6828d6f550f4",
+    "preparedSha256": "a190e6c6907861a2e8cfdb0d0d34bc9dbc0a0d16458cab6d05e92fb1857f248e",
     "dependencies": [
       {
         "kind": "diagram-spec",

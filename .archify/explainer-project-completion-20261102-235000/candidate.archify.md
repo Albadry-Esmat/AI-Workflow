@@ -7,7 +7,7 @@ Finish the existing project through **eight evidence-based milestones**, then pu
 - The inventory tracks 443 source obligations and review records without treating old checkboxes as proof.[](source:ledger)
 - Remote main already contains newer work, so reconciliation precedes integration.[](source:plan)
 
-@answer scope="4 Nov 2026 · prototype · current checks fail"
+@answer scope="4 Nov 2026 · recovery verified · acceptance open"
 @meta locale=en style=editorial
 @source plan title="Full completion and main integration plan" path=specs/PROJECT-COMPLETION-PLAN.md
 @source ledger title="Requirements, tasks and obligation ledger" path=specs/PROJECT-COMPLETION-LEDGER.json
@@ -72,12 +72,12 @@ The user has authorized completing and publishing the source. This does not acti
 
 | Check | Current result | Limit |
 | --- | --- | --- |
-| Current full validation | 192 passes, three failures, seven skips | Long timing gaps remain unresolved. |
-| Current preflight | 191 passes, four failures, seven skips | Stopped in components; later steps did not run. |
-| Managed source broker | Earlier 16-test pass; final review 14 passes, two failures | Final failures followed roughly 902-second gaps. |
+| Full local validation | 208 component and four Python passes | Seven opt-in cases skipped; final acceptance remains open. |
+| Sequential preflight | Passed | No source publication or production activation. |
+| Pending-event recovery | 13 focused checks passed | Three actual killed-writer boundaries; unknown effects need reconciliation. |
 | Actual confined host | Four scenarios and parent passed | Fixture trust and unregistered prototype. |
-| Prior green baseline | 179 component and four Python passes | Historical checkpoint; six default skips. |
-| Protected reservation | 33 selected tests and local API checks passed | Separate boundary; production activation remains open. |
+| Local database API | Three reported tests passed | Separate actual local process, not production host/database acceptance. |
+| Historical timing | Failed logs retained; current gates pass | Earlier interval cause remains unconfirmed. |
 | Delivery tracker | 12 locally verified tasks | Final acceptance and main publication remain open. |
 
 The durable progress record keeps source manifests, logs and focused review limits.[](source:progress)
@@ -88,6 +88,6 @@ The durable progress record keeps source manifests, logs and focused review limi
 - [x] Preserve both dirty workspaces and inventory local plus remote deltas.
 - [x] Build an isolated current integration candidate.
 - [x] Repair the local catalog, fixture, version and verification baseline.
-- [ ] Resolve current timing failures without weakening security deadlines.
-- [ ] Complete durable recovery and the full host effect matrix.
+- [x] Restore broad checks with unchanged security windows.
+- [ ] Complete independent effect reconciliation and the full host matrix.
 - [ ] Track every discovered gap through final review and main readback.

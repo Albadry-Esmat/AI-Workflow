@@ -1,5 +1,7 @@
 # Invocation journal protocol
 
+**4 November 2026 update:** [protected journal recovery](protected-journal-recovery.md) now stages exact signed event bytes, uses owner-death-safe kernel locking and restores independently verified matching partial/available suffix records without repeating effects. Thirteen focused lock/recovery tests pass. The remaining text records the component protocol and earlier checkpoint; independent outcome reconciliation and full runtime acceptance remain open.
+
 **State:** implemented component foundation, not an accepted host integration. Completion TASK-1033/TASK-1034 and Feature 001 T019/T023 remain open.
 
 The existing signed run journal now records invocation intent, dispatch, observation and receipt settlement. It remains the only run-transition authority. No second scheduler or authoritative event store is introduced, and these APIs invoke no tool or model.
@@ -29,7 +31,7 @@ Restart classification never returns permission to execute. A prepared record ca
 
 The component suite uses ephemeral signing material and an in-process fixture route that is never written to the route registry. It proves journal transitions, exact receipt binding, cross-process reservation exclusion, historical replay and conservative handling of a disposable effect followed by producer interruption. It does not prove the host obeys those transitions or authenticate a real provider's outputs/usage.
 
-The remaining integration must connect protected reservation to actual broker-mediated operations, authenticated host/model evidence, approval consumption and one shared Normal/Flow runtime. Flat-file locks and signatures alone do not prevent privileged local rollback, guarantee external transactions, authenticate arbitrary caller observations or recover a partial process-killed append. Unknown outcomes remain blocked until a reviewed independent reconciliation protocol exists. No adapter is registered and no v2 runtime start is enabled by this change.
+The remaining integration must complete authenticated host/model evidence, approval consumption and one shared Normal/Flow runtime. The managed source broker connects one read to protected reservation/receipts, and the new pending-event protocol extends partial-append recovery when exact independently verifiable bytes are available. Flat-file locks and signatures alone do not prevent privileged rollback, guarantee external transactions or authenticate arbitrary caller observations. Unknown effects remain blocked until independent reconciliation exists. No adapter is registered and no v2 runtime start is enabled.
 
 ## Protected reservation and exact append repair — 3 November 2026
 

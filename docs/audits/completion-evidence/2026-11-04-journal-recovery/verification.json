@@ -1,0 +1,235 @@
+{
+  "date": "2026-11-04",
+  "state": "reviewed_journal_recovery_checkpoint_local_gates_pass_not_final_acceptance",
+  "parent_checkpoint": "9ed13d3a12ac638e7ddcaa211fb12fffd684a666",
+  "branch": "codex/project-completion-20261102",
+  "source_manifest_sha256": "0b2c1663d5d715a4b7e9b02b906e9b90e441679b83fe7b9c748897bf87d2244d",
+  "source_manifest_entries": 736,
+  "source_manifest_changes_after_capture": [],
+  "commands": [
+    {
+      "command": "node --test tests/control-plane/file-lock.test.js tests/control-plane/journal-outbox.test.js",
+      "exit_code": 0,
+      "log": "focused-components.log",
+      "source_scope": "final_source",
+      "counts": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "make validate",
+      "exit_code": 0,
+      "log": "make-validate.log",
+      "source_scope": "final_source",
+      "counts": {
+        "tests": 215,
+        "pass": 208,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 7
+      }
+    },
+    {
+      "command": "bash scripts/preflight-check.sh",
+      "exit_code": 0,
+      "log": "preflight.log",
+      "source_scope": "final_source",
+      "counts": {
+        "tests": 215,
+        "pass": 208,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 7
+      }
+    },
+    {
+      "command": "AIW_T017_HOST_INTEGRATION=1 node --test tests/control-plane/managed-source-host.test.js",
+      "exit_code": 0,
+      "log": "installed-host.log",
+      "source_scope": "final_source",
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "AIW_DYNAMODB_LOCAL_INTEGRATION=1 node --test tests/control-plane/dynamodb-local.test.js",
+      "exit_code": 0,
+      "log": "dynamodb-local.log",
+      "source_scope": "final_source",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "initial node --test tests/control-plane/journal-outbox.test.js",
+      "exit_code": 1,
+      "log": "initial-outbox-fixture-failure.log",
+      "source_scope": "earlier_helper_and_timer_fixture",
+      "counts": {
+        "tests": 7,
+        "pass": 3,
+        "fail": 2,
+        "cancelled": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "node --test file-lock/journal-outbox before publication correction",
+      "exit_code": 0,
+      "log": "before-publication-window-correction.log",
+      "source_scope": "earlier_source",
+      "counts": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "make test-components before publication correction",
+      "exit_code": 0,
+      "log": "components-before-publication-correction.log",
+      "source_scope": "earlier_source",
+      "counts": {
+        "tests": 213,
+        "pass": 206,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 7
+      }
+    }
+  ],
+  "current_validation": {
+    "component_passed": 208,
+    "component_failed": 0,
+    "component_skipped": 7,
+    "component_total": 215,
+    "python_slo_passed": 4,
+    "preflight": "passed_sequentially"
+  },
+  "actual_killed_writer_boundaries": [
+    "Published pending hardlink before stage unlink, with zero provider requests",
+    "Protected invocation commit acknowledged to child before local append",
+    "Half a signed journal record written and synchronized while kernel mutex held"
+  ],
+  "recovery_result": "Prepared reservation, one exact consumption, no source output and no execution permission; a broker call requires independent reconciliation.",
+  "kernel_lock": {
+    "backend": "administrator-controlled /usr/bin/python3 >=3.9, isolated fixed fcntl.flock operation on inherited fd3",
+    "platform_scope": "tested local macOS; implementation supports native local Linux/WSL locking semantics, not arbitrary POSIX/network filesystems or native Windows",
+    "owner_death_release": "actual Node owner killed; same inode acquired afterward",
+    "no_stale_age_deletion": true,
+    "legacy_migration": "existing directory locks deny; old writers must be quiescent before explicit owner migration",
+    "public_exports_preserved": [
+      "withLock",
+      "lockPath"
+    ]
+  },
+  "focused_reviews": {
+    "record": "focused-review.md",
+    "correctness": "Initial scoped 11/11 passed; no actionable issue in that slice.",
+    "security": "Publication-link interruption found and corrected; independent13/13 passed. Final acknowledgement-under-mutex and Python>=3.9 statically rechecked with no finding.",
+    "final_root_focused": "13/13 passed on final source.",
+    "limits": "Not T035 or full acceptance; reviewers did not run installed-host/profile/system/process-environment/Docker/AWS probes."
+  },
+  "separate_opt_in_boundaries": {
+    "installed_host": {
+      "version": "1.18.34",
+      "sha256": "7b63b34fafabded7d9231f6a9032755d0cdeaf8b9d2b70df8e25535471469eea",
+      "scenario_count": 4,
+      "reported_tests_with_parent": 5,
+      "backend": "cryptographic test trust plus protected-memory fixture",
+      "plugin_modes": [
+        "absent",
+        "intentionally_broken"
+      ]
+    },
+    "local_database": {
+      "version": "3.3.2",
+      "image": "amazon/dynamodb-local@sha256:446231fef0b932e294c58f308f83ba8a582eb87837c3d4a45b25a7994c623c93",
+      "reported_tests": 3,
+      "cloud_contacted": false,
+      "cleanup": "test-owned missing/empty CID scenarios passed; owned containers removed"
+    }
+  },
+  "historical_timing": {
+    "prior_checkpoint": "9ed13d3a12ac638e7ddcaa211fb12fffd684a666",
+    "prior_record": "../2026-11-03-managed-source-broker/verification.json",
+    "status": "current_broad_checks_pass_historical_interval_cause_unconfirmed",
+    "known_defect_fixed": "Nonempty directory lock could bypass timeout forever.",
+    "causal_limit": "That fix does not establish the cause of every prior fsync/Git interval.",
+    "security_windows_extended": false,
+    "no_historical_failure_relabelled": true
+  },
+  "limits": [
+    "No adapter or route registered; v2 starts remain blocked.",
+    "Exact-byte recovery needs available valid pending data. Conflicts, missing candidates or missing consumption fail closed.",
+    "Restored journal state does not authorize repeating prepared/dispatched/uncertain effects; independent outcome reconciliation remains open.",
+    "Full host/model transport/resource matrix, Normal/Flow execution, budgets/context/usage and catalog lifecycle remain unfinished.",
+    "Seven default skips and historical unmanaged raw-host plugin-init write failure remain disclosed.",
+    "Fixture host and local database checks are separate boundaries, not production deployment/trust acceptance.",
+    "No provider credentials, global host permissions or existing user state migrated; no source push or merge."
+  ],
+  "log_provenance": [
+    {
+      "log": "focused-components.log",
+      "original_sha256": "01bf41345a3ba8f5c1eab06ff7e24433a15d1fe0edcef92be29669452869d926",
+      "stored_sha256": "01bf41345a3ba8f5c1eab06ff7e24433a15d1fe0edcef92be29669452869d926",
+      "normalization": "none"
+    },
+    {
+      "log": "make-validate.log",
+      "original_sha256": "797fb3b95f6903e9ad029691ce8560de27ffded66cbe124901cb91a542120dbc",
+      "stored_sha256": "797fb3b95f6903e9ad029691ce8560de27ffded66cbe124901cb91a542120dbc",
+      "normalization": "none"
+    },
+    {
+      "log": "preflight.log",
+      "original_sha256": "bd879e5583a9f2a76b6d225ff353d9a6c5f969ec29ccd1ade983a272f6f79bb2",
+      "stored_sha256": "bd879e5583a9f2a76b6d225ff353d9a6c5f969ec29ccd1ade983a272f6f79bb2",
+      "normalization": "none"
+    },
+    {
+      "log": "installed-host.log",
+      "original_sha256": "60ae7dcff1f3720a612d4c83d8a69e59fd6ec88af0b3ec3690b23dba1217d968",
+      "stored_sha256": "60ae7dcff1f3720a612d4c83d8a69e59fd6ec88af0b3ec3690b23dba1217d968",
+      "normalization": "none"
+    },
+    {
+      "log": "dynamodb-local.log",
+      "original_sha256": "2319bd37641f981ef5f76394136f666431ad0b031a8787a53d89e3ce2a80e213",
+      "stored_sha256": "2319bd37641f981ef5f76394136f666431ad0b031a8787a53d89e3ce2a80e213",
+      "normalization": "none"
+    },
+    {
+      "log": "initial-outbox-fixture-failure.log",
+      "original_sha256": "7682e073d650636a45185d5cf5fa42d61306d07dca590e120180239146bd089e",
+      "stored_sha256": "7682e073d650636a45185d5cf5fa42d61306d07dca590e120180239146bd089e",
+      "normalization": "none"
+    },
+    {
+      "log": "before-publication-window-correction.log",
+      "original_sha256": "b119b1fcc2646480af8171f690aafbde78a804df2f083bc0e4bbf1c5bb6a1375",
+      "stored_sha256": "b119b1fcc2646480af8171f690aafbde78a804df2f083bc0e4bbf1c5bb6a1375",
+      "normalization": "none"
+    },
+    {
+      "log": "components-before-publication-correction.log",
+      "original_sha256": "99baa4cba9953237f07129dae8a4f6d77cc266169d3040374d4046e6172da394",
+      "stored_sha256": "99baa4cba9953237f07129dae8a4f6d77cc266169d3040374d4046e6172da394",
+      "normalization": "none"
+    }
+  ]
+}

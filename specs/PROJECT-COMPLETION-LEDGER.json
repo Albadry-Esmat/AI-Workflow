@@ -949,9 +949,11 @@
       ],
       "evidence": [
         "docs/audits/PROJECT_COMPLETION_PROGRESS.md",
-        "docs/audits/completion-evidence/2026-11-03/verification.json"
+        "docs/audits/completion-evidence/2026-11-03/verification.json",
+        "docs/audits/completion-evidence/2026-11-04-journal-recovery/verification.json",
+        "docs/protected-journal-recovery.md"
       ],
-      "verification_note": "Fresh isolated dependency installs, full make validate and sequential preflight passed; 142 component pass, 2 opt-in skips, 4 Python pass.",
+      "verification_note": "Current frozen-source full validation and sequential preflight pass208 components,0fail,7skip (215 total), plus4Python tests. The seven opt-in skips remain disclosed; actualhost5 and localdatabase3 pass separately. Final exact-candidate acceptance remains pending M6.",
       "final_candidate_acceptance": "pending_M6"
     },
     {
@@ -1181,9 +1183,11 @@
         "docs/audits/FEATURE_001_CONFINEMENT_FEASIBILITY_2026-11-03.md",
         "docs/control-plane-host-design.md",
         "docs/managed-source-broker.md",
-        "docs/audits/completion-evidence/2026-11-03-managed-source-broker/verification.json"
+        "docs/audits/completion-evidence/2026-11-03-managed-source-broker/verification.json",
+        "docs/audits/completion-evidence/2026-11-04-journal-recovery/verification.json",
+        "docs/protected-journal-recovery.md"
       ],
-      "verification_note": "Confined pinned host completes a broker-mediated approved source read with plugins absent or broken; denied paths return no source. Sixteen focused tests and independent scoped reviews pass. Complete host effect/transport matrix and final acceptance remain open. Current broad gates are not green; CMP-VERIFY-TIMING-001 remains open, and final bounded-fixture focused review reported14 passes/two timing failures."
+      "verification_note": "The confined pinned host again passes four granted/denied absent/broken-plugin scenarios plus parent after durable outbox integration. Full effect/transport/resource matrix and independent final acceptance remain open."
     },
     {
       "id": "TASK-1031",
@@ -1218,9 +1222,11 @@
       ],
       "evidence": [
         "docs/managed-source-broker.md",
-        "docs/audits/completion-evidence/2026-11-03-managed-source-broker/verification.json"
+        "docs/audits/completion-evidence/2026-11-03-managed-source-broker/verification.json",
+        "docs/audits/completion-evidence/2026-11-04-journal-recovery/verification.json",
+        "docs/protected-journal-recovery.md"
       ],
-      "verification_note": "Internal unregistered broker verifies signed launcher/model/runtime/adapter bindings, grant scope/expiry, protected state and current policy before actual reads and replies. Fixture host cases pass; production launcher/model transport and adapter registration remain unfinished. Current broad gates are not green; CMP-VERIFY-TIMING-001 remains open, and final bounded-fixture focused review reported14 passes/two timing failures."
+      "verification_note": "Internal unregistered broker verifies signed host/runtime/grant/policy bindings and now restores protected journal data before evaluating new work. Current full checks pass; production launcher/model transport and adapter registration remain unfinished."
     },
     {
       "id": "TASK-1032",
@@ -1254,9 +1260,11 @@
       ],
       "evidence": [
         "docs/managed-source-broker.md",
-        "docs/audits/completion-evidence/2026-11-03-managed-source-broker/verification.json"
+        "docs/audits/completion-evidence/2026-11-03-managed-source-broker/verification.json",
+        "docs/audits/completion-evidence/2026-11-04-journal-recovery/verification.json",
+        "docs/protected-journal-recovery.md"
       ],
-      "verification_note": "Actual outside-to-state hardlink sentinel denies; immutable object traversal, no lazy fetch, bounded reads and authenticated bounded MCP tests pass. Full process/network/dynamic tool/subagent/resource and alternate configuration matrix remains open. Current broad gates are not green; CMP-VERIFY-TIMING-001 remains open, and final bounded-fixture focused review reported14 passes/two timing failures."
+      "verification_note": "Native outside-to-state hardlink denial and prior confinement controls remain; shared kernel mutex now proves actual owner-death release. Full process/network/dynamic tool/subagent/resource and alternate configuration matrix remains open."
     },
     {
       "id": "TASK-1033",
@@ -1292,9 +1300,11 @@
         "docs/audits/completion-evidence/2026-11-03-invocation-journal/verification.json",
         "docs/audits/completion-evidence/2026-11-03-protected-reservation/verification.json",
         "docs/managed-source-broker.md",
-        "docs/audits/completion-evidence/2026-11-03-managed-source-broker/verification.json"
+        "docs/audits/completion-evidence/2026-11-03-managed-source-broker/verification.json",
+        "docs/audits/completion-evidence/2026-11-04-journal-recovery/verification.json",
+        "docs/protected-journal-recovery.md"
       ],
-      "verification_note": "Protected consumption and replay foundation is now used by the internal managed broker. Competing handles settle one grant once; separate actual local database process tests remain preserved. Production registration and durable process-death recovery remain open. Current broad gates are not green; CMP-VERIFY-TIMING-001 remains open, and final bounded-fixture focused review reported14 passes/two timing failures."
+      "verification_note": "Exact signed pending bytes and a shared owner-death-safe kernel mutex recover matching torn and available larger suffix records. Thirteen focused tests pass, including actual child death at publication/commit/torn-write boundaries; external aliases and missing consumption deny. Actual local database API/race/restart tests pass separately. Registered host integration/final acceptance remain open."
     },
     {
       "id": "TASK-1034",
@@ -1334,9 +1344,11 @@
         "docs/audits/completion-evidence/2026-11-03-invocation-journal/verification.json",
         "docs/audits/completion-evidence/2026-11-03-protected-reservation/verification.json",
         "docs/managed-source-broker.md",
-        "docs/audits/completion-evidence/2026-11-03-managed-source-broker/verification.json"
+        "docs/audits/completion-evidence/2026-11-03-managed-source-broker/verification.json",
+        "docs/audits/completion-evidence/2026-11-04-journal-recovery/verification.json",
+        "docs/protected-journal-recovery.md"
       ],
-      "verification_note": "Actual confined host receives persisted content-addressed output and matching receipt for an approved immutable read. Wrong paths deny, runtime revocation withholds bytes, lost acknowledgements repair the same event, and failed output persistence blocks repeats. Durable process-death outbox and independent uncertain-effect reconciliation remain unfinished. Current broad gates are not green; CMP-VERIFY-TIMING-001 remains open, and final bounded-fixture focused review reported14 passes/two timing failures."
+      "verification_note": "The actual confined read returns persisted exact output/receipt through the outbox. Recovery restores metadata without granting execution; a recovered reservation requires reconciliation and cannot repeat its effect. Independent uncertain-effect outcome protocol and broader lifecycle integration remain unfinished."
     },
     {
       "id": "TASK-1035",
@@ -10207,7 +10219,7 @@
       "TASK-1033",
       "TASK-1034"
     ],
-    "next_action": "Investigate current timing failures without repeating identical broad runs or weakening security windows; implement durable pending-event recovery and independent uncertain-outcome reconciliation while completing the host matrix before registration.",
+    "next_action": "Implement independently verified uncertain-effect outcome reconciliation; finish the host effect/transport/resource matrix before registration, then Normal/Flow and runtime integrations. Preserve old timing evidence and investigate recurrence during final M6 checks.",
     "new_findings_resolved": [
       "Legacy planned results could be reported as completed producer dispatch; exact journal receipts now required.",
       "Denied/failed receipts could enter producer set; denied decisions now skipped.",
@@ -10227,11 +10239,13 @@
       "Broker authority could change during asynchronous journal writes; full authorization now repeats immediately before immutable reads and before output release.",
       "UTF-8 decoding could strip a BOM from source bytes while retaining the original digest; BOM and binary output now round-trip exactly.",
       "Broker discarded the exact signed event after a lost acknowledgement; one bounded exact-event repair now runs without reconstructing events or repeating reads.",
-      "ASCII decoding could clear high bits in malformed Git headers/modes; strict UTF-8 parsing rejects those syntax substitutions."
+      "ASCII decoding could clear high bits in malformed Git headers/modes; strict UTF-8 parsing rejects those syntax substitutions.",
+      "A nonempty crashed directory mutex could bypass its timeout forever; administrator-owned system Python now acquires a parent-retained kernel lock on a stable private inode, with finite monotonic waits and owner-death release.",
+      "Outbox publication could die between hardlink and stage unlink, leaving a valid pending record unreadable; only the exact internal staging alias is now permitted, while external/additional aliases deny."
     ],
     "verification_blocker": {
       "id": "CMP-VERIFY-TIMING-001",
-      "status": "open",
+      "status": "open_historical_cause_unconfirmed_current_checks_pass",
       "source": "docs/audits/completion-evidence/2026-11-03-managed-source-broker/timing-diagnosis.md",
       "task_ids": [
         "TASK-1030",
@@ -10239,20 +10253,27 @@
         "TASK-1034",
         "TASK-1063"
       ],
-      "statement": "Current broad checks and a final independent focused run fail after recorded 12–15 minute elapsed gaps; root cause unconfirmed. Historical passes do not close this finding.",
-      "current_preflight": {
+      "statement": "Earlier recorded long elapsed gaps remain unexplained. The new kernel mutex fixes a confirmed unbounded stale-directory loop; current full validation/preflight and separate host/localdatabase checks pass without longer security windows. Preserve historical failures and verify final M6 stability; investigate recurrence.",
+      "required_resolution": "Use final pinned-candidate checks and interruption/recovery evidence to determine supported behavior; investigate any recurring delays. No historical failure may be relabelled passing and no stale authority may execute.",
+      "historical_preflight": {
         "passed": 191,
         "failed": 4,
         "skipped": 7,
         "total": 202
       },
-      "current_focused_independent": {
+      "historical_focused_independent": {
         "passed": 14,
         "failed": 2,
         "skipped": 0,
         "total": 16
       },
-      "required_resolution": "Determine and resolve the timing cause or verify a necessary external-state correction, then pass complete checks on the pinned candidate without extending security deadlines or accepting stale authority."
+      "current_preflight": {
+        "passed": 208,
+        "failed": 0,
+        "skipped": 7,
+        "total": 215
+      },
+      "current_evidence": "docs/audits/completion-evidence/2026-11-04-journal-recovery/verification.json"
     }
   }
 }

@@ -1,0 +1,1305 @@
+TAP version 13
+# Subtest: test-owned process groups do not survive a parent exit while retaining output handles
+ok 1 - test-owned process groups do not survive a parent exit while retaining output handles
+  ---
+  duration_ms: 1572.621625
+  type: 'test'
+  ...
+# Subtest: test runner timeout and output bounds stop execution and return a typed failure
+ok 2 - test runner timeout and output bounds stop execution and return a typed failure
+  ---
+  duration_ms: 134.034375
+  type: 'test'
+  ...
+# Subtest: read-only grants derive authority only from verified reducer state and bind exact model, runtime, identity, SHA, tool and path
+ok 3 - read-only grants derive authority only from verified reducer state and bind exact model, runtime, identity, SHA, tool and path
+  ---
+  duration_ms: 17.954333
+  type: 'test'
+  ...
+# Subtest: grant signatures reject forged claims, identity substitution, and missing trust configuration
+ok 4 - grant signatures reject forged claims, identity substitution, and missing trust configuration
+  ---
+  duration_ms: 2.393208
+  type: 'test'
+  ...
+# Subtest: grants are single-use under a persistent consumption ledger
+ok 5 - grants are single-use under a persistent consumption ledger
+  ---
+  duration_ms: 107.943959
+  type: 'test'
+  ...
+# Subtest: mutating grants remain denied even when callers supply approval, workflow, identity, model, and runtime claims
+ok 6 - mutating grants remain denied even when callers supply approval, workflow, identity, model, and runtime claims
+  ---
+  duration_ms: 1.4595
+  type: 'test'
+  ...
+# Subtest: Cognito ID token and exact signed approval envelope verify through the R1 provider contract
+ok 7 - Cognito ID token and exact signed approval envelope verify through the R1 provider contract
+  ---
+  duration_ms: 10.198708
+  type: 'test'
+  ...
+# Subtest: Cognito verifier fails closed when token, JWKS, or signed approval verifier is unavailable
+ok 8 - Cognito verifier fails closed when token, JWKS, or signed approval verifier is unavailable
+  ---
+  duration_ms: 10.521083
+  type: 'test'
+  ...
+# Subtest: Cognito verifier rejects malformed, forged, wrong-algorithm, and unknown-key tokens
+    # Subtest: malformed token
+    ok 1 - malformed token
+      ---
+      duration_ms: 0.307917
+      type: 'test'
+      ...
+    # Subtest: forged signature
+    ok 2 - forged signature
+      ---
+      duration_ms: 1.624584
+      type: 'test'
+      ...
+    # Subtest: wrong algorithm
+    ok 3 - wrong algorithm
+      ---
+      duration_ms: 1.015458
+      type: 'test'
+      ...
+    # Subtest: unknown key
+    ok 4 - unknown key
+      ---
+      duration_ms: 3.611791
+      type: 'test'
+      ...
+    1..4
+ok 9 - Cognito verifier rejects malformed, forged, wrong-algorithm, and unknown-key tokens
+  ---
+  duration_ms: 10.981042
+  type: 'test'
+  ...
+# Subtest: Cognito verifier enforces issuer, audience, token use, token age, authentication age, groups, and auth context
+    # Subtest: issuer
+    ok 1 - issuer
+      ---
+      duration_ms: 3.236667
+      type: 'test'
+      ...
+    # Subtest: audience
+    ok 2 - audience
+      ---
+      duration_ms: 18.299792
+      type: 'test'
+      ...
+    # Subtest: token use
+    ok 3 - token use
+      ---
+      duration_ms: 0.84925
+      type: 'test'
+      ...
+    # Subtest: expiry
+    ok 4 - expiry
+      ---
+      duration_ms: 0.607959
+      type: 'test'
+      ...
+    # Subtest: future issuance
+    ok 5 - future issuance
+      ---
+      duration_ms: 0.525208
+      type: 'test'
+      ...
+    # Subtest: stale token
+    ok 6 - stale token
+      ---
+      duration_ms: 4.251542
+      type: 'test'
+      ...
+    # Subtest: stale authentication
+    ok 7 - stale authentication
+      ---
+      duration_ms: 2.079875
+      type: 'test'
+      ...
+    # Subtest: ineligible group
+    ok 8 - ineligible group
+      ---
+      duration_ms: 1.340041
+      type: 'test'
+      ...
+    # Subtest: missing required auth context
+    ok 9 - missing required auth context
+      ---
+      duration_ms: 0.843458
+      type: 'test'
+      ...
+    1..9
+ok 10 - Cognito verifier enforces issuer, audience, token use, token age, authentication age, groups, and auth context
+  ---
+  duration_ms: 35.442958
+  type: 'test'
+  ...
+# Subtest: Cognito verifier binds token subject, jti, groups, authentication context, and evidence lifetime
+    # Subtest: subject
+    ok 1 - subject
+      ---
+      duration_ms: 0.326208
+      type: 'test'
+      ...
+    # Subtest: assertion id
+    ok 2 - assertion id
+      ---
+      duration_ms: 0.131833
+      type: 'test'
+      ...
+    # Subtest: groups
+    ok 3 - groups
+      ---
+      duration_ms: 0.113625
+      type: 'test'
+      ...
+    # Subtest: authentication context
+    ok 4 - authentication context
+      ---
+      duration_ms: 0.111166
+      type: 'test'
+      ...
+    # Subtest: approval expiry beyond token
+    ok 5 - approval expiry beyond token
+      ---
+      duration_ms: 0.107334
+      type: 'test'
+      ...
+    1..5
+ok 11 - Cognito verifier binds token subject, jti, groups, authentication context, and evidence lifetime
+  ---
+  duration_ms: 18.841
+  type: 'test'
+  ...
+# Subtest: Cognito verifier rejects mismatched evidence bindings before external signature verification
+ok 12 - Cognito verifier rejects mismatched evidence bindings before external signature verification
+  ---
+  duration_ms: 0.10925
+  type: 'test'
+  ...
+# Subtest: every registered execution contract has a valid schema and fixture
+ok 13 - every registered execution contract has a valid schema and fixture
+  ---
+  duration_ms: 407.555292
+  type: 'test'
+  ...
+# Subtest: every invalid execution fixture is rejected by its registered schema
+ok 14 - every invalid execution fixture is rejected by its registered schema
+  ---
+  duration_ms: 10.438916
+  type: 'test'
+  ...
+# Subtest: control-plane contracts reject unknown fields and unsafe grants
+ok 15 - control-plane contracts reject unknown fields and unsafe grants
+  ---
+  duration_ms: 0.699625
+  type: 'test'
+  ...
+# Subtest: route registry validates and covers configured runtime, dispatcher, and MCP routes
+ok 16 - route registry validates and covers configured runtime, dispatcher, and MCP routes
+  ---
+  duration_ms: 23.728
+  type: 'test'
+  ...
+# Subtest: official DynamoDB Local validates transactions, racing workers, exact recovery and persisted restart
+ok 17 - official DynamoDB Local validates transactions, racing workers, exact recovery and persisted restart # SKIP opt-in: requires local Docker and the pinned cached official image
+  ---
+  duration_ms: 0.841125
+  type: 'test'
+  ...
+# Subtest: DynamoDB adapter is opt-in and rejects incomplete/untrusted configuration
+ok 18 - DynamoDB adapter is opt-in and rejects incomplete/untrusted configuration
+  ---
+  duration_ms: 0.908916
+  type: 'test'
+  ...
+# Subtest: atomic head transaction supports concurrency, exact retry, and rejects rollback/conflicting append
+ok 19 - atomic head transaction supports concurrency, exact retry, and rejects rollback/conflicting append
+  ---
+  duration_ms: 2.275834
+  type: 'test'
+  ...
+# Subtest: lost append response is resolved by strong read only when exact signed head was committed
+ok 20 - lost append response is resolved by strong read only when exact signed head was committed
+  ---
+  duration_ms: 0.372084
+  type: 'test'
+  ...
+# Subtest: single-use consumption is atomic under concurrency and lost response fails closed
+ok 21 - single-use consumption is atomic under concurrency and lost response fails closed
+  ---
+  duration_ms: 0.642083
+  type: 'test'
+  ...
+# Subtest: nonce consumption hashes the nonce and rejects replay, malformed input, and provider failure
+ok 22 - nonce consumption hashes the nonce and rejects replay, malformed input, and provider failure
+  ---
+  duration_ms: 0.446875
+  type: 'test'
+  ...
+# Subtest: malformed protected-state reads and signer binding failures are rejected
+ok 23 - malformed protected-state reads and signer binding failures are rejected
+  ---
+  duration_ms: 0.259
+  type: 'test'
+  ...
+# Subtest: invocation reservation atomically links grant consumption, event and head and supports only exact retry
+ok 24 - invocation reservation atomically links grant consumption, event and head and supports only exact retry
+  ---
+  duration_ms: 68.020291
+  type: 'test'
+  ...
+# Subtest: a previously consumed grant prevents the entire invocation transaction without advancing head or adding event
+ok 25 - a previously consumed grant prevents the entire invocation transaction without advancing head or adding event
+  ---
+  duration_ms: 0.509375
+  type: 'test'
+  ...
+# Subtest: concurrent reservation of different exact arguments can consume one grant only once
+ok 26 - concurrent reservation of different exact arguments can consume one grant only once
+  ---
+  duration_ms: 1.576709
+  type: 'test'
+  ...
+# Subtest: lost reservation response requires exact head/event/consumption proof and malformed linkage fails closed
+ok 27 - lost reservation response requires exact head/event/consumption proof and malformed linkage fails closed
+  ---
+  duration_ms: 1.104458
+  type: 'test'
+  ...
+# Subtest: configured head authority and signer are enforced on reads, extensions and exact retries
+ok 28 - configured head authority and signer are enforced on reads, extensions and exact retries
+  ---
+  duration_ms: 0.35675
+  type: 'test'
+  ...
+# Subtest: evidence references require exact subject, unexpired freshness, and matching immutable bytes
+ok 29 - evidence references require exact subject, unexpired freshness, and matching immutable bytes
+  ---
+  duration_ms: 3.141083
+  type: 'test'
+  ...
+# Subtest: stale, future-dated, and malformed freshness intervals fail closed
+ok 30 - stale, future-dated, and malformed freshness intervals fail closed
+  ---
+  duration_ms: 0.724167
+  type: 'test'
+  ...
+# Subtest: kernel mutex keeps one private inode and releases on callback success, throw and promise settlement
+ok 31 - kernel mutex keeps one private inode and releases on callback success, throw and promise settlement
+  ---
+  duration_ms: 200.951167
+  type: 'test'
+  ...
+# Subtest: a live old lock is never stolen and killing its actual owner releases it without deleting the inode
+ok 32 - a live old lock is never stolen and killing its actual owner releases it without deleting the inode
+  ---
+  duration_ms: 643.39725
+  type: 'test'
+  ...
+# Subtest: separate writers serialize actual state updates through the same kernel inode
+ok 33 - separate writers serialize actual state updates through the same kernel inode
+  ---
+  duration_ms: 496.919209
+  type: 'test'
+  ...
+# Subtest: malformed locks, legacy directories and invalid waits never execute a critical section
+ok 34 - malformed locks, legacy directories and invalid waits never execute a critical section
+  ---
+  duration_ms: 16.384334
+  type: 'test'
+  ...
+# Subtest: intent identity binds exact arguments, grant and decision without conferring execution authority
+ok 35 - intent identity binds exact arguments, grant and decision without conferring execution authority
+  ---
+  duration_ms: 4.6335
+  type: 'test'
+  ...
+# Subtest: signed historical v1 events replay explicitly but cannot introduce lifecycle events or unknown versions
+ok 36 - signed historical v1 events replay explicitly but cannot introduce lifecycle events or unknown versions
+  ---
+  duration_ms: 196.057583
+  type: 'test'
+  ...
+# Subtest: journal settles an exact observed invocation and rejects receipt substitutions or a second effect
+ok 37 - journal settles an exact observed invocation and rejects receipt substitutions or a second effect
+  ---
+  duration_ms: 990.307167
+  type: 'test'
+  ...
+# Subtest: before-dispatch abort is terminal and cannot release the consumed grant for another operation
+ok 38 - before-dispatch abort is terminal and cannot release the consumed grant for another operation
+  ---
+  duration_ms: 479.402042
+  type: 'test'
+  ...
+# Subtest: settled failed invocation cannot become task success
+ok 39 - settled failed invocation cannot become task success
+  ---
+  duration_ms: 464.136667
+  type: 'test'
+  ...
+# Subtest: settled timed_out invocation cannot become task success
+ok 40 - settled timed_out invocation cannot become task success
+  ---
+  duration_ms: 368.709917
+  type: 'test'
+  ...
+# Subtest: settled cancelled invocation cannot become task success
+ok 41 - settled cancelled invocation cannot become task success
+  ---
+  duration_ms: 384.696916
+  type: 'test'
+  ...
+# Subtest: output digest is content-addressed in the exact receipt evidence and malformed objects cannot poison replay
+ok 42 - output digest is content-addressed in the exact receipt evidence and malformed objects cannot poison replay
+  ---
+  duration_ms: 382.845917
+  type: 'test'
+  ...
+# Subtest: producer interruption after a disposable effect requires reconciliation and blocks blind retry
+ok 43 - producer interruption after a disposable effect requires reconciliation and blocks blind retry
+  ---
+  duration_ms: 419.010583
+  type: 'test'
+  ...
+# Subtest: journal rejects wrong actors, substituted grants/decisions, expired leases and malformed observations
+ok 44 - journal rejects wrong actors, substituted grants/decisions, expired leases and malformed observations
+  ---
+  duration_ms: 433.65975
+  type: 'test'
+  ...
+# Subtest: separate processes cannot prepare two invocation identities for one consumed grant
+ok 45 - separate processes cannot prepare two invocation identities for one consumed grant
+  ---
+  duration_ms: 343.653333
+  type: 'test'
+  ...
+# Subtest: durable exact events survive handle loss and repair after expiry without granting another execution
+ok 46 - durable exact events survive handle loss and repair after expiry without granting another execution
+  ---
+  duration_ms: 737.122625
+  type: 'test'
+  ...
+# Subtest: matching torn bytes repair atomically, conflicting bytes and missing consumption never do
+ok 47 - matching torn bytes repair atomically, conflicting bytes and missing consumption never do
+  ---
+  duration_ms: 638.36975
+  type: 'test'
+  ...
+# Subtest: a protected head without the exact signed candidate cannot invent missing journal data
+ok 48 - a protected head without the exact signed candidate cannot invent missing journal data
+  ---
+  duration_ms: 414.952084
+  type: 'test'
+  ...
+# Subtest: multiple exact missing events and simultaneous repairs reconstruct only the protected chain
+ok 49 - multiple exact missing events and simultaneous repairs reconstruct only the protected chain
+  ---
+  duration_ms: 561.10825
+  type: 'test'
+  ...
+# Subtest: actual killed writers leave recoverable pending events, including a torn append under the kernel lock
+    # Subtest: after-commit
+    ok 1 - after-commit
+      ---
+      duration_ms: 555.3805
+      type: 'test'
+      ...
+    # Subtest: torn
+    ok 2 - torn
+      ---
+      duration_ms: 542.352625
+      type: 'test'
+      ...
+    1..2
+ok 50 - actual killed writers leave recoverable pending events, including a torn append under the kernel lock
+  ---
+  duration_ms: 1098.39175
+  type: 'test'
+  ...
+# Subtest: experimental profile requires private contained roots and explicit executable/network scope
+ok 51 - experimental profile requires private contained roots and explicit executable/network scope
+  ---
+  duration_ms: 9.642042
+  type: 'test'
+  ...
+# Subtest: native macOS confinement enforces real file, symlink, subprocess inheritance and exact loopback effects
+ok 52 - native macOS confinement enforces real file, symlink, subprocess inheritance and exact loopback effects
+  ---
+  duration_ms: 123.130083
+  type: 'test'
+  ...
+# Subtest: pinned installed OpenCode starts inside the experimental confined capsule
+ok 53 - pinned installed OpenCode starts inside the experimental confined capsule # SKIP
+  ---
+  duration_ms: 0.36375
+  type: 'test'
+  ...
+# Subtest: confined Node cannot read a disposable sibling environment through native sysctl
+ok 54 - confined Node cannot read a disposable sibling environment through native sysctl # SKIP
+  ---
+  duration_ms: 0.119458
+  type: 'test'
+  ...
+# Subtest: actual native write stays confined with the OpenCode boundary plugin absent or broken
+ok 55 - actual native write stays confined with the OpenCode boundary plugin absent or broken # SKIP
+  ---
+  duration_ms: 0.264917
+  type: 'test'
+  ...
+# Subtest: managed source broker reads the approved revision and returns only a persisted exact observation/receipt
+ok 56 - managed source broker reads the approved revision and returns only a persisted exact observation/receipt
+  ---
+  duration_ms: 1317.275958
+  type: 'test'
+  ...
+# Subtest: malformed tools/arguments and ungranted paths persist denial without output or reservation
+ok 57 - malformed tools/arguments and ungranted paths persist denial without output or reservation
+  ---
+  duration_ms: 799.767542
+  type: 'test'
+  ...
+# Subtest: signed but wrong host/model/runtime/revision evidence, bad signatures and expired evidence cannot open a broker
+ok 58 - signed but wrong host/model/runtime/revision evidence, bad signatures and expired evidence cannot open a broker
+  ---
+  duration_ms: 265.491959
+  type: 'test'
+  ...
+# Subtest: revoked verifier evidence and an unavailable audit journal fail closed before a read
+ok 59 - revoked verifier evidence and an unavailable audit journal fail closed before a read
+  ---
+  duration_ms: 308.575292
+  type: 'test'
+  ...
+# Subtest: one grant cannot change arguments after settlement and corrupt stored replies never become accepted output
+ok 60 - one grant cannot change arguments after settlement and corrupt stored replies never become accepted output
+  ---
+  duration_ms: 716.420459
+  type: 'test'
+  ...
+# Subtest: UTF-8 BOM and binary results round-trip to the exact approved source bytes
+ok 61 - UTF-8 BOM and binary results round-trip to the exact approved source bytes
+  ---
+  duration_ms: 1109.833583
+  type: 'test'
+  ...
+# Subtest: runtime revocation during dispatch or settlement withholds source bytes and blocks cached replies
+ok 62 - runtime revocation during dispatch or settlement withholds source bytes and blocks cached replies
+  ---
+  duration_ms: 1400.577167
+  type: 'test'
+  ...
+# Subtest: one exact-event retry repairs a lost acknowledgement at each invocation boundary
+ok 63 - one exact-event retry repairs a lost acknowledgement at each invocation boundary
+  ---
+  duration_ms: 2750.419584
+  type: 'test'
+  ...
+# Subtest: competing broker handles cannot execute or settle the same grant twice
+ok 64 - competing broker handles cannot execute or settle the same grant twice
+  ---
+  duration_ms: 590.836333
+  type: 'test'
+  ...
+# Subtest: failed output persistence returns no content and cannot repeat an unresolved invocation
+ok 65 - failed output persistence returns no content and cannot repeat an unresolved invocation
+  ---
+  duration_ms: 467.743083
+  type: 'test'
+  ...
+# Subtest: confined installed host reads approved source only through the protected broker and receives its persisted receipt
+ok 66 - confined installed host reads approved source only through the protected broker and receives its persisted receipt # SKIP
+  ---
+  duration_ms: 0.676875
+  type: 'test'
+  ...
+# Subtest: managed MCP accepts only a real broker, authenticated loopback JSON requests and the declared tool
+ok 67 - managed MCP accepts only a real broker, authenticated loopback JSON requests and the declared tool
+  ---
+  duration_ms: 1326.230625
+  type: 'test'
+  ...
+# (node:70404) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.opencode/plugins/feature-001-boundary.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.opencode/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Normal Task classification creates only a single-task correlation, never a compiled DAG
+ok 68 - Normal Task classification creates only a single-task correlation, never a compiled DAG
+  ---
+  duration_ms: 1.004542
+  type: 'test'
+  ...
+# Subtest: Normal Task privileged invocation produces a correlated denial without calling a runtime
+ok 69 - Normal Task privileged invocation produces a correlated denial without calling a runtime
+  ---
+  duration_ms: 0.168375
+  type: 'test'
+  ...
+# Subtest: Normal Task dispatch records its route, decision, and correlation through the shared runtime boundary
+ok 70 - Normal Task dispatch records its route, decision, and correlation through the shared runtime boundary
+  ---
+  duration_ms: 418.591292
+  type: 'test'
+  ...
+# Subtest: unclassified Normal Task invocation persists its submission and correlated denial without inventing a route disposition
+ok 71 - unclassified Normal Task invocation persists its submission and correlated denial without inventing a route disposition
+  ---
+  duration_ms: 140.631833
+  type: 'test'
+  ...
+# Subtest: unclassified Normal Task routes are returned as correlated denials and native tool calls are denied at the route boundary
+ok 72 - unclassified Normal Task routes are returned as correlated denials and native tool calls are denied at the route boundary
+  ---
+  duration_ms: 4.713125
+  type: 'test'
+  ...
+# Subtest: managed OpenCode readiness requires the exact version and registered AIW boundary canary
+ok 73 - managed OpenCode readiness requires the exact version and registered AIW boundary canary
+  ---
+  duration_ms: 42.082291
+  type: 'test'
+  ...
+# Subtest: missing canary, unhealthy host, or mismatched version fails readiness using only GET requests
+ok 74 - missing canary, unhealthy host, or mismatched version fails readiness using only GET requests
+  ---
+  duration_ms: 30.646875
+  type: 'test'
+  ...
+# Subtest: readiness probe rejects non-loopback endpoints and missing credentials before network access
+ok 75 - readiness probe rejects non-loopback endpoints and missing credentials before network access
+  ---
+  duration_ms: 0.149084
+  type: 'test'
+  ...
+# Subtest: installed OpenCode 1.18.34 enforces the real Feature 001 hook before native/MCP side effects
+ok 76 - installed OpenCode 1.18.34 enforces the real Feature 001 hook before native/MCP side effects # SKIP
+  ---
+  duration_ms: 2.730458
+  type: 'test'
+  ...
+# Subtest: test-only managed OpenCode submission is gated on the AIW readiness probe
+ok 77 - test-only managed OpenCode submission is gated on the AIW readiness probe # SKIP
+  ---
+  duration_ms: 0.161209
+  type: 'test'
+  ...
+# Subtest: producer attribution requires an exact journal receipt, identity and current revision
+ok 78 - producer attribution requires an exact journal receipt, identity and current revision
+  ---
+  duration_ms: 763.58475
+  type: 'test'
+  ...
+# Subtest: protected reducer reservation consumes the exact grant with its intent/head and keeps proof during later replay
+ok 79 - protected reducer reservation consumes the exact grant with its intent/head and keeps proof during later replay
+  ---
+  duration_ms: 436.676375
+  type: 'test'
+  ...
+# Subtest: lost protected reservation acknowledgement repairs only the exact intent after lease/window expiry without consuming twice
+ok 80 - lost protected reservation acknowledgement repairs only the exact intent after lease/window expiry without consuming twice
+  ---
+  duration_ms: 354.236167
+  type: 'test'
+  ...
+# Subtest: unpaired providers or substituted verified consumption cannot authorize protected reservation
+ok 81 - unpaired providers or substituted verified consumption cannot authorize protected reservation
+  ---
+  duration_ms: 253.895834
+  type: 'test'
+  ...
+# Subtest: a verifier trusting several authorities still cannot substitute the configured provider head owner or key
+ok 82 - a verifier trusting several authorities still cannot substitute the configured provider head owner or key
+  ---
+  duration_ms: 192.70825
+  type: 'test'
+  ...
+# Subtest: R4 atomically advances a protected head, recovers an interrupted retry, and rejects a conflicting writer
+ok 83 - R4 atomically advances a protected head, recovers an interrupted retry, and rejects a conflicting writer
+  ---
+  duration_ms: 7.530167
+  type: 'test'
+  ...
+# Subtest: R4 reducer append recovers a lost provider response and concurrent exact-event retry
+ok 84 - R4 reducer append recovers a lost provider response and concurrent exact-event retry
+  ---
+  duration_ms: 154.008958
+  type: 'test'
+  ...
+# Subtest: R4 rejects a rolled-back journal prefix during protected replay and preserves canonical replay
+ok 85 - R4 rejects a rolled-back journal prefix during protected replay and preserves canonical replay
+  ---
+  duration_ms: 2.705375
+  type: 'test'
+  ...
+# Subtest: R4 repairs the exact non-initial event after a lost response even after the live append window expires
+ok 86 - R4 repairs the exact non-initial event after a lost response even after the live append window expires
+  ---
+  duration_ms: 135.250291
+  type: 'test'
+  ...
+# Subtest: R4 reducer protected append rejects local suffix deletion and replays exact signed events
+ok 87 - R4 reducer protected append rejects local suffix deletion and replays exact signed events
+  ---
+  duration_ms: 135.967083
+  type: 'test'
+  ...
+# Subtest: R4 atomically consumes protected grants and verified decisions exactly once
+ok 88 - R4 atomically consumes protected grants and verified decisions exactly once
+  ---
+  duration_ms: 1.1765
+  type: 'test'
+  ...
+# Subtest: R4 distinguishes an absent new run from full local journal truncation using a known run id
+ok 89 - R4 distinguishes an absent new run from full local journal truncation using a known run id
+  ---
+  duration_ms: 60.598125
+  type: 'test'
+  ...
+# Subtest: GitHub OIDC verifies signature and binds exact repository, workflow, environment, audience, and execution
+ok 90 - GitHub OIDC verifies signature and binds exact repository, workflow, environment, audience, and execution
+  ---
+  duration_ms: 13.16425
+  type: 'test'
+  ...
+# Subtest: OIDC supports an exact immutable GitHub repository subject without weakening repository bindings
+ok 91 - OIDC supports an exact immutable GitHub repository subject without weakening repository bindings
+  ---
+  duration_ms: 3.404542
+  type: 'test'
+  ...
+# Subtest: OIDC rejects wrong issuer, audience, subject, repository, workflow, environment, expiry, and signature
+ok 92 - OIDC rejects wrong issuer, audience, subject, repository, workflow, environment, expiry, and signature
+  ---
+  duration_ms: 9.775208
+  type: 'test'
+  ...
+# Subtest: OIDC fails closed when disabled, unconfigured, JWKS unavailable, or configuration is ambiguous
+ok 93 - OIDC fails closed when disabled, unconfigured, JWKS unavailable, or configuration is ambiguous
+  ---
+  duration_ms: 0.649125
+  type: 'test'
+  ...
+# Subtest: KMS adapter signs canonical raw bytes with Ed25519 and verifies evidence against the pinned registry
+ok 94 - KMS adapter signs canonical raw bytes with Ed25519 and verifies evidence against the pinned registry
+  ---
+  duration_ms: 2.70425
+  type: 'test'
+  ...
+# Subtest: KMS signer composes with protected journal-head anchor contract
+ok 95 - KMS signer composes with protected journal-head anchor contract
+  ---
+  duration_ms: 3.819083
+  type: 'test'
+  ...
+# Subtest: KMS provider rejects tampered registry, revoked keys, unavailable signer, and invalid signatures
+ok 96 - KMS provider rejects tampered registry, revoked keys, unavailable signer, and invalid signatures
+  ---
+  duration_ms: 1.523334
+  type: 'test'
+  ...
+# Subtest: production provider has no implicit SDK or credential discovery dependency
+ok 97 - production provider has no implicit SDK or credential discovery dependency
+  ---
+  duration_ms: 0.160416
+  type: 'test'
+  ...
+# Subtest: recovery is bounded, fails closed, preserves budget, and resumes only from a checkpoint reference
+ok 98 - recovery is bounded, fails closed, preserves budget, and resumes only from a checkpoint reference
+  ---
+  duration_ms: 1.448083
+  type: 'test'
+  ...
+# Subtest: a matching local checkpoint is only a compatibility candidate and cannot authorize resume
+ok 99 - a matching local checkpoint is only a compatibility candidate and cannot authorize resume
+  ---
+  duration_ms: 4.668833
+  type: 'test'
+  ...
+# Subtest: checkpoint resume requires a fresh protected proof bound to the verified journal head and remaining budget
+ok 100 - checkpoint resume requires a fresh protected proof bound to the verified journal head and remaining budget
+  ---
+  duration_ms: 92.21925
+  type: 'test'
+  ...
+# Subtest: read projections expose state summaries and validated evidence refs without mutating replay state
+ok 101 - read projections expose state summaries and validated evidence refs without mutating replay state
+  ---
+  duration_ms: 0.561791
+  type: 'test'
+  ...
+# (node:70427) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.opencode/plugins/feature-001-boundary.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.opencode/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: unknown and blocked runtime routes fail closed before tool execution
+ok 102 - unknown and blocked runtime routes fail closed before tool execution
+  ---
+  duration_ms: 13.633667
+  type: 'test'
+  ...
+# Subtest: legacy dispatchers reject work before adapter or worker launch
+ok 103 - legacy dispatchers reject work before adapter or worker launch
+  ---
+  duration_ms: 75.570541
+  type: 'test'
+  ...
+# Subtest: read-only live-dispatch launch arguments explicitly constrain runtime tools
+ok 104 - read-only live-dispatch launch arguments explicitly constrain runtime tools
+  ---
+  duration_ms: 0.986208
+  type: 'test'
+  ...
+# Subtest: aiw start and aiw run stop before runtime resolution or adapter contact
+ok 105 - aiw start and aiw run stop before runtime resolution or adapter contact
+  ---
+  duration_ms: 132.419375
+  type: 'test'
+  ...
+# Subtest: OpenCode host hook denies built-in, dynamic MCP, and unknown tools before execution
+ok 106 - OpenCode host hook denies built-in, dynamic MCP, and unknown tools before execution
+  ---
+  duration_ms: 7.855291
+  type: 'test'
+  ...
+# Subtest: runtime entrypoint rejects caller-supplied executable adapters before any tool call
+ok 107 - runtime entrypoint rejects caller-supplied executable adapters before any tool call
+  ---
+  duration_ms: 45.303042
+  type: 'test'
+  ...
+# Subtest: reducer persists normalized denial decisions, receipt usage, and refuses unauthorized recovery budget increases
+ok 108 - reducer persists normalized denial decisions, receipt usage, and refuses unauthorized recovery budget increases
+  ---
+  duration_ms: 1002.927584
+  type: 'test'
+  ...
+# Subtest: concurrent runtime decision appends re-read the journal and preserve every denial event
+ok 109 - concurrent runtime decision appends re-read the journal and preserve every denial event
+  ---
+  duration_ms: 907.690875
+  type: 'test'
+  ...
+# Subtest: runtime receipts bind route, decision, normalized input hash, and verified immutable evidence
+ok 110 - runtime receipts bind route, decision, normalized input hash, and verified immutable evidence
+  ---
+  duration_ms: 3.931042
+  type: 'test'
+  ...
+# Subtest: malformed runtime receipts return typed contract diagnostics
+ok 111 - malformed runtime receipts return typed contract diagnostics
+  ---
+  duration_ms: 0.329917
+  type: 'test'
+  ...
+# Subtest: runtime receipts reject mismatched or stale evidence and success without an allow decision
+ok 112 - runtime receipts reject mismatched or stale evidence and success without an allow decision
+  ---
+  duration_ms: 0.363458
+  type: 'test'
+  ...
+# Subtest: runtime rejects caller-supplied adapters before they can execute
+ok 113 - runtime rejects caller-supplied adapters before they can execute
+  ---
+  duration_ms: 33.899333
+  type: 'test'
+  ...
+# Subtest: runtime never treats a caller-supplied policy-denied request as authority
+ok 114 - runtime never treats a caller-supplied policy-denied request as authority
+  ---
+  duration_ms: 4.26425
+  type: 'test'
+  ...
+# Subtest: runtime rejects a caller-selected authorization clock before adapter execution
+ok 115 - runtime rejects a caller-selected authorization clock before adapter execution
+  ---
+  duration_ms: 1.050958
+  type: 'test'
+  ...
+# Subtest: SoD fixtures reject producer self-review and allow independent reviewer and gatekeeper
+ok 116 - SoD fixtures reject producer self-review and allow independent reviewer and gatekeeper
+  ---
+  duration_ms: 0.24875
+  type: 'test'
+  ...
+# Subtest: immutable source ignores working-tree changes and replacement refs, and rejects traversal/symlinks
+ok 117 - immutable source ignores working-tree changes and replacement refs, and rejects traversal/symlinks
+  ---
+  duration_ms: 726.2845
+  type: 'test'
+  ...
+# Subtest: source reader verifies actual Git object bytes and enforces the blob bound
+ok 118 - source reader verifies actual Git object bytes and enforces the blob bound
+  ---
+  duration_ms: 526.671917
+  type: 'test'
+  ...
+# Subtest: malformed high-bit commit headers and tree modes cannot normalize into authorized Git syntax
+ok 119 - malformed high-bit commit headers and tree modes cannot normalize into authorized Git syntax
+  ---
+  duration_ms: 231.935916
+  type: 'test'
+  ...
+# Subtest: missing promisor objects do not trigger network fetch, with an actual fetch positive control
+ok 120 - missing promisor objects do not trigger network fetch, with an actual fetch positive control
+  ---
+  duration_ms: 375.685458
+  type: 'test'
+  ...
+# Subtest: broker artifacts are private, content-addressed, reusable and reject symlinks/corruption
+ok 121 - broker artifacts are private, content-addressed, reusable and reject symlinks/corruption
+  ---
+  duration_ms: 123.700667
+  type: 'test'
+  ...
+# Subtest: every R1 trust contract accepts its complete provider-neutral fixture
+ok 122 - every R1 trust contract accepts its complete provider-neutral fixture
+  ---
+  duration_ms: 5.611292
+  type: 'test'
+  ...
+# Subtest: approval evidence binds either exact Git SHA-1 or SHA-256 subject digests
+ok 123 - approval evidence binds either exact Git SHA-1 or SHA-256 subject digests
+  ---
+  duration_ms: 1.896875
+  type: 'test'
+  ...
+# Subtest: schema and time failures fail closed before a verifier is called
+ok 124 - schema and time failures fail closed before a verifier is called
+  ---
+  duration_ms: 0.60825
+  type: 'test'
+  ...
+# Subtest: verification requires an adapter decision and exact expected bindings
+ok 125 - verification requires an adapter decision and exact expected bindings
+  ---
+  duration_ms: 0.393125
+  type: 'test'
+  ...
+# Subtest: R2 issues grants only from verified evidence and reducer-owned facts, and consumes attestation nonces
+ok 126 - R2 issues grants only from verified evidence and reducer-owned facts, and consumes attestation nonces
+  ---
+  duration_ms: 7.889917
+  type: 'test'
+  ...
+# Subtest: R3 refuses caller-authentication claims and records only verified exact approvals
+ok 127 - R3 refuses caller-authentication claims and records only verified exact approvals
+  ---
+  duration_ms: 136.403959
+  type: 'test'
+  ...
+# Subtest: R4 rejects missing, mismatched, and duplicate protected-state evidence
+ok 128 - R4 rejects missing, mismatched, and duplicate protected-state evidence
+  ---
+  duration_ms: 1.483208
+  type: 'test'
+  ...
+# Subtest: compiler returns a deterministic topological order and workflow hash
+ok 129 - compiler returns a deterministic topological order and workflow hash
+  ---
+  duration_ms: 2.716917
+  type: 'test'
+  ...
+# Subtest: compiler rejects cycles, unknown dependencies, and ungated mutations
+ok 130 - compiler rejects cycles, unknown dependencies, and ungated mutations
+  ---
+  duration_ms: 1.075375
+  type: 'test'
+  ...
+# Subtest: event journal replays task transitions and rejects tampered history
+ok 131 - event journal replays task transitions and rejects tampered history
+  ---
+  duration_ms: 621.019709
+  type: 'test'
+  ...
+# Subtest: event authorship rejects an unauthorized producer and replayed sequence
+ok 132 - event authorship rejects an unauthorized producer and replayed sequence
+  ---
+  duration_ms: 99.464792
+  type: 'test'
+  ...
+# Subtest: control transitions reject a validly signed event from a non-dispatcher role
+ok 133 - control transitions reject a validly signed event from a non-dispatcher role
+  ---
+  duration_ms: 206.190375
+  type: 'test'
+  ...
+# Subtest: gate decision consumption can recover the exact approval when journal append is retried
+ok 134 - gate decision consumption can recover the exact approval when journal append is retried
+  ---
+  duration_ms: 231.634292
+  type: 'test'
+  ...
+# Subtest: task lifecycle events must be signed by the agent assigned in the compiled workflow
+ok 135 - task lifecycle events must be signed by the agent assigned in the compiled workflow
+  ---
+  duration_ms: 187.928291
+  type: 'test'
+  ...
+# Subtest: historical replay validates grants at signed task-start time after expiry
+ok 136 - historical replay validates grants at signed task-start time after expiry
+  ---
+  duration_ms: 111.37125
+  type: 'test'
+  ...
+# Subtest: live append rejects caller-controlled backdated and future event acceptance times
+ok 137 - live append rejects caller-controlled backdated and future event acceptance times
+  ---
+  duration_ms: 95.902416
+  type: 'test'
+  ...
+# Subtest: local reducer cannot detect deletion of a valid journal suffix without a protected head anchor
+ok 138 - local reducer cannot detect deletion of a valid journal suffix without a protected head anchor
+  ---
+  duration_ms: 69.403875
+  type: 'test'
+  ...
+# Subtest: replay fails closed on a torn trailing event record
+ok 139 - replay fails closed on a torn trailing event record
+  ---
+  duration_ms: 35.227125
+  type: 'test'
+  ...
+# Subtest: event signing fails closed without trust and enforces the producer event-type allowlist
+ok 140 - event signing fails closed without trust and enforces the producer event-type allowlist
+  ---
+  duration_ms: 0.69775
+  type: 'test'
+  ...
+# Subtest: reducer refuses caller-supplied mutation grant approval references
+ok 141 - reducer refuses caller-supplied mutation grant approval references
+  ---
+  duration_ms: 66.060375
+  type: 'test'
+  ...
+# Subtest: reducer rejects signed grants from a non-broker issuer even if the key registry trusts it
+ok 142 - reducer rejects signed grants from a non-broker issuer even if the key registry trusts it
+  ---
+  duration_ms: 73.921583
+  type: 'test'
+  ...
+# Subtest: task execution blocks until dependencies and required gates pass
+ok 143 - task execution blocks until dependencies and required gates pass
+  ---
+  duration_ms: 146.116
+  type: 'test'
+  ...
+# Subtest: retryable failures requeue within the attempt limit and preserve run scope
+ok 144 - retryable failures requeue within the attempt limit and preserve run scope
+  ---
+  duration_ms: 292.317625
+  type: 'test'
+  ...
+# Subtest: reducer rejects direct non-retryable requeue, exhausted starts, and unverified resume
+ok 145 - reducer rejects direct non-retryable requeue, exhausted starts, and unverified resume
+  ---
+  duration_ms: 0.890625
+  type: 'test'
+  ...
+# Subtest: usage meter preserves provenance and never invents billed cost
+ok 146 - usage meter preserves provenance and never invents billed cost
+  ---
+  duration_ms: 2.026084
+  type: 'test'
+  ...
+# Subtest: budget reservations are atomic, idempotent, reconciled, and fail closed on overrun
+ok 147 - budget reservations are atomic, idempotent, reconciled, and fail closed on overrun
+  ---
+  duration_ms: 1.115083
+  type: 'test'
+  ...
+# Subtest: budget manager reports soft warning/compression and structured hard-limit escalation
+ok 148 - budget manager reports soft warning/compression and structured hard-limit escalation
+  ---
+  duration_ms: 0.279541
+  type: 'test'
+  ...
+# Subtest: budget reconciliation escalates actual usage that exceeds a hard limit
+ok 149 - budget reconciliation escalates actual usage that exceeds a hard limit
+  ---
+  duration_ms: 0.09175
+  type: 'test'
+  ...
+# Subtest: context package ranks deterministically, pins protected context, and blocks if pins exceed budget
+ok 150 - context package ranks deterministically, pins protected context, and blocks if pins exceed budget
+  ---
+  duration_ms: 6.633875
+  type: 'test'
+  ...
+# Subtest: cache policy separates purposes and prevents cache evidence from authorizing a gate
+ok 151 - cache policy separates purposes and prevents cache evidence from authorizing a gate
+  ---
+  duration_ms: 0.228834
+  type: 'test'
+  ...
+# Subtest: exact agent model precedence remains authoritative and unavailable explicit models fail closed
+ok 152 - exact agent model precedence remains authoritative and unavailable explicit models fail closed
+  ---
+  duration_ms: 0.986958
+  type: 'test'
+  ...
+# Subtest: efficiency contract schemas are registered and fixture files are present
+ok 153 - efficiency contract schemas are registered and fixture files are present
+  ---
+  duration_ms: 38.809791
+  type: 'test'
+  ...
+# Subtest: local efficiency components compose without activating a runtime route
+ok 154 - local efficiency components compose without activating a runtime route
+  ---
+  duration_ms: 0.468959
+  type: 'test'
+  ...
+# Subtest: catalog generator is deterministic, sourced from local metadata, and detects registry divergence
+ok 155 - catalog generator is deterministic, sourced from local metadata, and detects registry divergence
+  ---
+  duration_ms: 50.294709
+  type: 'test'
+  ...
+# Subtest: catalog marks symlink escapes missing and never preserves an unsafe active status
+ok 156 - catalog marks symlink escapes missing and never preserves an unsafe active status
+  ---
+  duration_ms: 45.444833
+  type: 'test'
+  ...
+# Subtest: skill lifecycle quarantines by default and requires a consumed authenticated gate decision before immutable activation
+ok 157 - skill lifecycle quarantines by default and requires a consumed authenticated gate decision before immutable activation
+  ---
+  duration_ms: 222.394209
+  type: 'test'
+  ...
+# Subtest: operations projections expose read-only summaries and cannot mutate reducer state
+ok 158 - operations projections expose read-only summaries and cannot mutate reducer state
+  ---
+  duration_ms: 15.916792
+  type: 'test'
+  ...
+# Subtest: improvement proposals are bounded recommendations that expire and always require approval
+ok 159 - improvement proposals are bounded recommendations that expire and always require approval
+  ---
+  duration_ms: 1.249208
+  type: 'test'
+  ...
+# Subtest: projection integration creates deterministic, run-bound aggregate proposals with evidence only
+ok 160 - projection integration creates deterministic, run-bound aggregate proposals with evidence only
+  ---
+  duration_ms: 2.133334
+  type: 'test'
+  ...
+# Subtest: operations contract schemas and quarantine fixture are available
+ok 161 - operations contract schemas and quarantine fixture are available
+  ---
+  duration_ms: 0.509
+  type: 'test'
+  ...
+# Subtest: planning schema registry validates contracts and graph compiler rejects the cyclic fixture
+ok 162 - planning schema registry validates contracts and graph compiler rejects the cyclic fixture
+  ---
+  duration_ms: 50.790916
+  type: 'test'
+  ...
+# Subtest: requirement validation preserves traceability and reports duplicate and missing acceptance links
+ok 163 - requirement validation preserves traceability and reports duplicate and missing acceptance links
+  ---
+  duration_ms: 4.113708
+  type: 'test'
+  ...
+# Subtest: planning fixtures diagnose duplicate requirements, missing acceptance, and stale evidence
+ok 164 - planning fixtures diagnose duplicate requirements, missing acceptance, and stale evidence
+  ---
+  duration_ms: 4.902
+  type: 'test'
+  ...
+# Subtest: plan readiness rejects malformed nested records without throwing
+ok 165 - plan readiness rejects malformed nested records without throwing
+  ---
+  duration_ms: 0.8395
+  type: 'test'
+  ...
+# Subtest: repository evidence must match the plan revision, unique identity and valid observation window
+ok 166 - repository evidence must match the plan revision, unique identity and valid observation window
+  ---
+  duration_ms: 0.944625
+  type: 'test'
+  ...
+# Subtest: public plan readiness includes dependency, accountable owner and single-authority checks
+ok 167 - public plan readiness includes dependency, accountable owner and single-authority checks
+  ---
+  duration_ms: 0.394208
+  type: 'test'
+  ...
+# Subtest: task graph compiles deterministically and rejects missing dependencies and cycles
+ok 168 - task graph compiles deterministically and rejects missing dependencies and cycles
+  ---
+  duration_ms: 11.597792
+  type: 'test'
+  ...
+# Subtest: graph identity binds source revision and complete source-plan meaning
+ok 169 - graph identity binds source revision and complete source-plan meaning
+  ---
+  duration_ms: 0.654167
+  type: 'test'
+  ...
+# Subtest: pipeline compiler validates existing definitions without becoming a runtime router
+ok 170 - pipeline compiler validates existing definitions without becoming a runtime router
+  ---
+  duration_ms: 84.068042
+  type: 'test'
+  ...
+# Subtest: pipeline compiler rejects skill symlinks that escape the local catalog root
+ok 171 - pipeline compiler rejects skill symlinks that escape the local catalog root
+  ---
+  duration_ms: 25.025292
+  type: 'test'
+  ...
+# Subtest: all supported pipelines compile with content-bound roles and non-dispatching placeholders
+ok 172 - all supported pipelines compile with content-bound roles and non-dispatching placeholders
+  ---
+  duration_ms: 374.207042
+  type: 'test'
+  ...
+# Subtest: pipeline resolution rejects undeclared workflows and unsafe placeholder or role metadata
+ok 173 - pipeline resolution rejects undeclared workflows and unsafe placeholder or role metadata
+  ---
+  duration_ms: 88.432917
+  type: 'test'
+  ...
+# Subtest: skill selectors preserve exact and caret semver boundaries including zero major versions
+ok 174 - skill selectors preserve exact and caret semver boundaries including zero major versions
+  ---
+  duration_ms: 0.197667
+  type: 'test'
+  ...
+# Subtest: repository evidence is deterministic, bounded, content-addressed, and omits matched source text
+ok 175 - repository evidence is deterministic, bounded, content-addressed, and omits matched source text
+  ---
+  duration_ms: 136.511666
+  type: 'test'
+  ...
+# Subtest: workflow-binding contract has reproducible valid and invalid artifacts
+ok 176 - workflow-binding contract has reproducible valid and invalid artifacts
+  ---
+  duration_ms: 28.086917
+  type: 'test'
+  ...
+# Subtest: workflow export retains typed dataflow, conditions, ownership and exact provenance without authorizing dispatch
+ok 177 - workflow export retains typed dataflow, conditions, ownership and exact provenance without authorizing dispatch
+  ---
+  duration_ms: 14.924958
+  type: 'test'
+  ...
+# Subtest: v2 readiness rejects missing, mistyped, duplicate and non-predecessor producers
+ok 178 - v2 readiness rejects missing, mistyped, duplicate and non-predecessor producers
+  ---
+  duration_ms: 5.17525
+  type: 'test'
+  ...
+# Subtest: workflow export rejects substituted source, graph, binding or evidence
+ok 179 - workflow export rejects substituted source, graph, binding or evidence
+  ---
+  duration_ms: 14.271334
+  type: 'test'
+  ...
+# Subtest: the exported identity retains evidence contents and rejects a modified evidence-set digest
+ok 180 - the exported identity retains evidence contents and rejects a modified evidence-set digest
+  ---
+  duration_ms: 6.184292
+  type: 'test'
+  ...
+# Subtest: runtime bindings cannot omit tasks, widen paths, infer a model or bypass mutation gates
+ok 181 - runtime bindings cannot omit tasks, widen paths, infer a model or bypass mutation gates
+  ---
+  duration_ms: 17.718125
+  type: 'test'
+  ...
+# Subtest: typed inputs resolve by producer and reject missing, incompatible or undeclared runtime values
+ok 182 - typed inputs resolve by producer and reject missing, incompatible or undeclared runtime values
+  ---
+  duration_ms: 4.157417
+  type: 'test'
+  ...
+# Subtest: condition language is bounded, typed data and cannot execute JavaScript or access global objects
+ok 183 - condition language is bounded, typed data and cannot execute JavaScript or access global objects
+  ---
+  duration_ms: 3.346125
+  type: 'test'
+  ...
+# Subtest: runtime task data rejects accessors, reserved keys, non-finite numbers, sparse arrays and oversized values
+ok 184 - runtime task data rejects accessors, reserved keys, non-finite numbers, sparse arrays and oversized values
+  ---
+  duration_ms: 4.005334
+  type: 'test'
+  ...
+# Subtest: legacy versions remain explicit and cannot silently acquire typed bindings or execution readiness
+ok 185 - legacy versions remain explicit and cannot silently acquire typed bindings or execution readiness
+  ---
+  duration_ms: 4.559875
+  type: 'test'
+  ...
+# Subtest: a bound workflow can be journaled but its dataflow runtime cannot start before receipt integration
+ok 186 - a bound workflow can be journaled but its dataflow runtime cannot start before receipt integration
+  ---
+  duration_ms: 159.109958
+  type: 'test'
+  ...
+# Subtest: portable skills and exact declared workflows have distinct validated identities
+ok 187 - portable skills and exact declared workflows have distinct validated identities
+  ---
+  duration_ms: 11.109459
+  type: 'test'
+  ...
+# Subtest: an imported-looking directory cannot exempt itself from registration
+ok 188 - an imported-looking directory cannot exempt itself from registration
+  ---
+  duration_ms: 6.657166
+  type: 'test'
+  ...
+# Subtest: integration content changes, invalid format and attempted dispatch fail closed
+ok 189 - integration content changes, invalid format and attempted dispatch fail closed
+  ---
+  duration_ms: 15.773333
+  type: 'test'
+  ...
+# Subtest: integration paths cannot escape by traversal or symlink
+ok 190 - integration paths cannot escape by traversal or symlink
+  ---
+  duration_ms: 5.558666
+  type: 'test'
+  ...
+# Subtest: a workflow cannot shadow an indexed portable skill
+ok 191 - a workflow cannot shadow an indexed portable skill
+  ---
+  duration_ms: 7.729334
+  type: 'test'
+  ...
+# Subtest: catalog exposes the workflow namespace and rejects changed integration content
+ok 192 - catalog exposes the workflow namespace and rejects changed integration content
+  ---
+  duration_ms: 96.944875
+  type: 'test'
+  ...
+# Subtest: adapter sync retains contained canonical symlinks and rejects invalid inventory before mutation
+ok 193 - adapter sync retains contained canonical symlinks and rejects invalid inventory before mutation
+  ---
+  duration_ms: 390.551792
+  type: 'test'
+  ...
+1..193
+# tests 213
+# suites 0
+# pass 206
+# fail 0
+# cancelled 0
+# skipped 7
+# todo 0
+# duration_ms 10057.524625
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

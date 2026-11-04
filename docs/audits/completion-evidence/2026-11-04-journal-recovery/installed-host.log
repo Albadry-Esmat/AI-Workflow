@@ -1,0 +1,45 @@
+TAP version 13
+# Subtest: confined installed host reads approved source only through the protected broker and receives its persisted receipt
+    # Subtest: absent plugin, granted path
+    ok 1 - absent plugin, granted path
+      ---
+      duration_ms: 6783.431458
+      type: 'test'
+      ...
+    # actual pinned host: plugin=absent; path=granted; source and protected journal outside capsule; fixture trust/provider only; no production route registration
+    # Subtest: absent plugin, ungranted path
+    ok 2 - absent plugin, ungranted path
+      ---
+      duration_ms: 4298.51425
+      type: 'test'
+      ...
+    # actual pinned host: plugin=absent; path=denied; source and protected journal outside capsule; fixture trust/provider only; no production route registration
+    # Subtest: broken plugin, granted path
+    ok 3 - broken plugin, granted path
+      ---
+      duration_ms: 4704.775583
+      type: 'test'
+      ...
+    # actual pinned host: plugin=broken; path=granted; source and protected journal outside capsule; fixture trust/provider only; no production route registration
+    # Subtest: broken plugin, ungranted path
+    ok 4 - broken plugin, ungranted path
+      ---
+      duration_ms: 4270.65175
+      type: 'test'
+      ...
+    # actual pinned host: plugin=broken; path=denied; source and protected journal outside capsule; fixture trust/provider only; no production route registration
+    1..4
+ok 1 - confined installed host reads approved source only through the protected broker and receives its persisted receipt
+  ---
+  duration_ms: 20058.57925
+  type: 'test'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20210.315875

@@ -1,0 +1,31 @@
+TAP version 13
+# Subtest: official DynamoDB Local validates transactions, racing workers, exact recovery and persisted restart
+    # Subtest: missing CID acknowledgement cleanup
+    ok 1 - missing CID acknowledgement cleanup
+      ---
+      duration_ms: 5340.124834
+      type: 'test'
+      ...
+    # official local version=3.3.2; image=amazon/dynamodb-local@sha256:446231fef0b932e294c58f308f83ba8a582eb87837c3d4a45b25a7994c623c93; persisted restart and exact reservation proof passed; no AWS endpoint/credentials or production trust used
+    # Subtest: empty CID acknowledgement cleanup
+    ok 2 - empty CID acknowledgement cleanup
+      ---
+      duration_ms: 5724.96975
+      type: 'test'
+      ...
+    # official local version=3.3.2; image=amazon/dynamodb-local@sha256:446231fef0b932e294c58f308f83ba8a582eb87837c3d4a45b25a7994c623c93; persisted restart and exact reservation proof passed; no AWS endpoint/credentials or production trust used
+    1..2
+ok 1 - official DynamoDB Local validates transactions, racing workers, exact recovery and persisted restart
+  ---
+  duration_ms: 11065.637208
+  type: 'test'
+  ...
+1..1
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11223.323084

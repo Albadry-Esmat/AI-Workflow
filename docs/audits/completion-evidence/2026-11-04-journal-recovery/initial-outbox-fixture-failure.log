@@ -1,0 +1,79 @@
+TAP version 13
+# Subtest: durable exact events survive handle loss and repair after expiry without granting another execution
+not ok 1 - durable exact events survive handle loss and repair after expiry without granting another execution
+  ---
+  duration_ms: 6015.983458
+  type: 'test'
+  location: '/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/journal-outbox.test.js:35:1'
+  failureType: 'testCodeFailure'
+  error: 'protected head advanced but local journal append needs exact-event retry: isolated kernel-lock helper did not complete successfully'
+  code: 'PROTECTED_APPEND_LOCAL_RECOVERY_REQUIRED'
+  stack: |-
+    failure (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:37:17)
+    Object.appendEventProtected (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:723:25)
+    async managedSourceContext (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:82:53)
+    async preparation (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/journal-outbox.test.js:22:13)
+    async TestContext.<anonymous> (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/journal-outbox.test.js:36:13)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: matching torn bytes repair atomically, conflicting bytes and missing consumption never do
+ok 2 - matching torn bytes repair atomically, conflicting bytes and missing consumption never do
+  ---
+  duration_ms: 3622.7775
+  type: 'test'
+  ...
+# Subtest: a protected head without the exact signed candidate cannot invent missing journal data
+ok 3 - a protected head without the exact signed candidate cannot invent missing journal data
+  ---
+  duration_ms: 409.445417
+  type: 'test'
+  ...
+# Subtest: multiple exact missing events and simultaneous repairs reconstruct only the protected chain
+ok 4 - multiple exact missing events and simultaneous repairs reconstruct only the protected chain
+  ---
+  duration_ms: 534.3935
+  type: 'test'
+  ...
+# Subtest: actual killed writers leave recoverable pending events, including a torn append under the kernel lock
+    # Subtest: lost-reply
+    not ok 1 - lost-reply
+      ---
+      duration_ms: 901832.34025
+      type: 'test'
+      location: '/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/journal-outbox.test.js:94:54'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    1..1
+not ok 5 - actual killed writers leave recoverable pending events, including a torn append under the kernel lock
+  ---
+  duration_ms: 901832.532583
+  type: 'test'
+  location: '/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/journal-outbox.test.js:93:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 30000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: torn
+not ok 6 - torn
+  ---
+  duration_ms: 537.568084
+  type: 'test'
+  location: '/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/journal-outbox.test.js:94:54'
+  failureType: 'parentAlreadyFinished'
+  error: 'test could not be started because its parent finished'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/journal-outbox.test.js:94:54)
+  ...
+1..6
+# tests 7
+# suites 0
+# pass 3
+# fail 2
+# cancelled 2
+# skipped 0
+# todo 0
+# duration_ms 920178.456125

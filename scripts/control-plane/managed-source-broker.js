@@ -15,6 +15,7 @@ const { compileWorkflow } = require('./compiler');
 const { createInvocationIntent, digest } = require('./invocation-intent');
 const { createGitSourceReader } = require('./git-source-reader');
 const { createBrokerArtifactStore } = require('./broker-artifact-store');
+const { createProtectedJournalOutbox } = require('./protected-journal-outbox');
 const managedSourceBrokers = new WeakSet();
 function fail(code, message) { throw Object.assign(new Error(message), { code }); }
 function live(evidence) {
@@ -33,6 +34,8 @@ async function openManagedSourceBroker({ journalPath, provider, verifier, reposi
     fail('BROKER_BINDING_INVALID', 'broker session requires exact run/task/grant/adapter/host bindings');
   }
   const context = { provider, verifier, run_id: binding.run_id };
+  const journal = createProtectedJournalOutbox({ journalPath, runId: binding.run_id, provider, verifier });
+  await journal.recover();
   async function state() {
     const current = await reducer.replayEventsProtected(journalPath, context);
     const task = current.tasks[binding.task_id];
@@ -81,12 +84,7 @@ async function openManagedSourceBroker({ journalPath, provider, verifier, reposi
     const event = reducer.createEvent({ run_id: binding.run_id, task_id: binding.task_id, grant_id: binding.grant_id,
       sequence: current.events.length, previous_hash: current.events.at(-1)?.event_hash || null,
       event_type: type, actor_id: 'control-plane-dispatcher', payload });
-    try { return await reducer.appendEventProtected(journalPath, event, context); }
-    catch {
-      // Retain this exact signed event for one bounded lost-acknowledgement
-      // repair. Never reconstruct another event or repeat the source read.
-      return reducer.appendEventProtected(journalPath, event, context);
-    }
+    return journal.append(event);
   }
   function decision(allowed, reason, tool, target) {
     return { contract_type: 'capability-decision', contract_version: '1.0.0', decision_id: `DECISION-${crypto.randomBytes(8).toString('hex')}`,

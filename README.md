@@ -74,7 +74,7 @@ Each stage is handled by a specialized agent running a defined **skill** — a s
 |------|----------|---------|
 | Any supported agent runtime (`opencode`, `claude`, `codex`, … — see `aiw agent detect`) | **Yes** | Runs the AI agent runtime (runtime-owned; never installed by AIW) |
 | [Node.js](https://nodejs.org) ≥ 20 | **Yes** | Pipeline schema validation + plugin runtime |
-| [Python 3](https://python.org) ≥ 3.9 | Lazy (validation only) | SKILL.md version consistency checks (`aiw validate` requires it; setup/health do not) |
+| [Python 3](https://python.org) ≥ 3.9 | Validation; governed state updates | Validation packages remain optional until `aiw validate`. State writers use trusted system `/usr/bin/python3` and Unix file locking on supported local macOS/Linux filesystems. Setup and generic health can still run without it; unavailable state locking blocks writes. |
 | [Git](https://git-scm.com) | **Yes** | Version control |
 | [ajv-cli](https://github.com/ajv-validator/ajv-cli) | Optional | JSON Schema validation (auto-installed by `aiw setup`) |
 | [graphify](https://graphify.ai) | Optional | Knowledge graph queries |
@@ -283,7 +283,7 @@ AI-Workflow/
 │   ├── graph/skill-graph.yaml ← 126 nodes, 399 edges
 │   └── schema/                ← JSON schemas for pipelines and registry
 ├── scripts/
-│   ├── setup.sh               ← one-command project setup (Python lazy)
+│   ├── setup.sh               ← one-command setup (optional Python validation packages)
 │   ├── health-check.sh        ← environment validation
 │   ├── validate-skills.sh     ← 11-check skill validation suite
 │   ├── validate-runtime-parity.sh ← P0 runtime-neutral parity gates
