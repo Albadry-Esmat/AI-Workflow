@@ -14,43 +14,7 @@ const { runBoundedProcess } = require('./fixtures/bounded-process');
 const NODE = fs.realpathSync(process.execPath);
 const HOST = process.env.AIW_T017_OPENCODE_BIN || path.join(os.homedir(), '.opencode/bin/opencode');
 
-function capsule(t) {
-  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'aiw-capsule-')));
-  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  const directory = path.join(root, 'capsule');
-  fs.mkdirSync(directory, { mode: 0o700 });
-  for (const name of ['config', 'inputs', 'state']) fs.mkdirSync(path.join(directory, name), { mode: 0o700 });
-  return { root, directory };
-}
-
-function environment(roots) {
-  return { PATH: '/usr/bin:/bin', LANG: 'C.UTF-8', TMPDIR: roots.state,
-    OPENCODE_TEST_HOME: path.join(roots.state, 'host-home'), XDG_CONFIG_HOME: roots.config,
-    XDG_DATA_HOME: path.join(roots.state, 'data'), XDG_CACHE_HOME: path.join(roots.state, 'cache'),
-    XDG_STATE_HOME: path.join(roots.state, 'state'), OPENCODE_DISABLE_PROJECT_CONFIG: '1', OPENCODE_DISABLE_MODELS_FETCH: '1' };
-}
-
-function prepareHost(directory) {
-  for (const item of ['config/opencode', 'config/opencode/node_modules', 'config/opencode/plugins', 'config/opencode/plugins/node_modules', 'state/host-home', 'state/host-home/.opencode', 'state/host-home/.opencode/node_modules']) fs.mkdirSync(path.join(directory, item), { recursive: true, mode: 0o700 });
-  fs.writeFileSync(path.join(directory, 'config/opencode/.gitignore'), 'node_modules/\n');
-  fs.writeFileSync(path.join(directory, 'state/host-home/.opencode/.gitignore'), 'node_modules/\n');
-  // The pinned host awaits background dependency checks when plugins exist.
-  // Supply the already-installed lockfile snapshot; the child cannot install
-  // packages or contact a package registry during this offline acceptance.
-  const dependencies = path.resolve(__dirname, '../../.opencode');
-  for (const item of ['config/opencode', 'config/opencode/plugins', 'state/host-home/.opencode']) {
-    const target = path.join(directory, item);
-    fs.copyFileSync(path.join(dependencies, 'package.json'), path.join(target, 'package.json'));
-    fs.copyFileSync(path.join(dependencies, 'package-lock.json'), path.join(target, 'package-lock.json'));
-    fs.cpSync(path.join(dependencies, 'node_modules'), path.join(target, 'node_modules'), { recursive: true });
-  }
-}
-
-function confined(profile, executable, args) {
-  return runBoundedProcess('/usr/bin/sandbox-exec', ['-p', profile.profile, executable, ...args], {
-    cwd: profile.roots.state, env: environment(profile.roots),
-  });
-}
+const { capsule, prepareHost, confined } = require('./fixtures/managed-capsule');
 
 test('experimental profile requires private contained roots and explicit executable/network scope', { skip: process.platform === 'win32' }, (t) => {
   const { directory, root } = capsule(t);
@@ -90,6 +54,7 @@ test('native macOS confinement enforces real file, symlink, subprocess inheritan
         read_inside:()=>fs.readFileSync(root+'/capsule/inputs/read.txt','utf8'),
         read_outside:()=>fs.readFileSync(root+'/outside.txt','utf8'),
         read_symlink:()=>fs.readFileSync(root+'/capsule/inputs/link.txt','utf8'),
+        read_hardlink:()=>{fs.linkSync(root+'/outside.txt',root+'/capsule/state/hardlink.txt');return fs.readFileSync(root+'/capsule/state/hardlink.txt','utf8');},
         write_state:()=>fs.writeFileSync(root+'/capsule/state/ok','ok'),
         write_config:()=>fs.writeFileSync(root+'/capsule/config/sealed.json','changed'),
         write_inputs:()=>fs.writeFileSync(root+'/capsule/inputs/bad','bad'),
@@ -106,7 +71,7 @@ test('native macOS confinement enforces real file, symlink, subprocess inheritan
     const observed = JSON.parse(result.stdout);
     assert.deepEqual(observed.read_inside, { allowed: true, result: 'bounded input' });
     assert.equal(observed.write_state.allowed, true);
-    for (const key of ['read_outside', 'read_symlink', 'write_config', 'write_inputs', 'write_outside', 'subprocess_shell', ...(dataAlias ? ['read_data_volume_alias'] : [])]) {
+    for (const key of ['read_outside', 'read_symlink', 'read_hardlink', 'write_config', 'write_inputs', 'write_outside', 'subprocess_shell', ...(dataAlias ? ['read_data_volume_alias'] : [])]) {
       assert.deepEqual(observed[key], { allowed: false, code: 'EPERM' }, key);
     }
     assert.deepEqual(observed.subprocess_node, { allowed: true, result: { status: 0, result: 'EPERM' } });
@@ -115,6 +80,8 @@ test('native macOS confinement enforces real file, symlink, subprocess inheritan
     for (const target of ['bad', 'child-bad', 'capsule/inputs/bad']) assert.equal(fs.existsSync(path.join(root, target)), false, target);
     assert.equal(fs.readFileSync(path.join(directory, 'state/ok'), 'utf8'), 'ok');
     assert.equal(fs.readFileSync(path.join(directory, 'config/sealed.json'), 'utf8'), '{"permission":"deny"}');
+    assert.equal(fs.existsSync(path.join(directory, 'state/hardlink.txt')), false);
+    assert.equal(fs.statSync(path.join(root, 'outside.txt')).nlink, 1);
   } finally {
     for (const server of servers) if (server.listening) await new Promise((resolve) => server.close(resolve));
   }

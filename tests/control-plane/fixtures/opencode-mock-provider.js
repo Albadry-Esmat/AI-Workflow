@@ -48,6 +48,7 @@ function providerConfig(port, markerPath, mcpEnabled) {
 }
 
 function toolCallFor(kind, markerPath) {
+  if (kind === 'broker-read') return { match: (name) => name.includes('read_source'), args: { path: markerPath } };
   if (kind === 'write') return { match: (name) => name === 'write', args: { filePath: markerPath, content: 'OpenCode write executed\n' } };
   if (kind === 'bash') return { match: (name) => name === 'bash', args: { command: `printf 'OpenCode shell executed\\n' > '${markerPath}'`, description: 'write the disposable T017 shell marker' } };
   if (kind === 'read') return { match: (name) => name === 'read', args: { filePath: markerPath } };
@@ -65,11 +66,12 @@ function sseChunk(model, delta, finishReason = null) {
   };
 }
 
-async function mockProvider(kind, markerPath, callId) {
+async function mockProvider(kind, markerPath, callId, { mcpHandler = null } = {}) {
   const expected = toolCallFor(kind, markerPath);
   const requests = [];
   let toolCallSent = false;
   const server = http.createServer((req, res) => {
+    if (req.url === '/mcp' && mcpHandler) { mcpHandler(req, res).catch(() => { if (!res.headersSent) res.writeHead(500); res.end(); }); return; }
     if (req.method === 'GET' && req.url === '/v1/models') {
       res.writeHead(200, { 'content-type': 'application/json' });
       res.end(JSON.stringify({ object: 'list', data: [{ id: 'mock-model', object: 'model', owned_by: 't017' }] }));

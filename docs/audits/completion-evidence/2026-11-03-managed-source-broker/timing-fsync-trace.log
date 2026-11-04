@@ -1,0 +1,483 @@
+TAP version 13
+# 2026-11-04T03:02:14.692Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:14.803Z 76302 END execFileSync 111ms
+# 2026-11-04T03:02:14.803Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:14.895Z 76302 END execFileSync 92ms
+# 2026-11-04T03:02:14.895Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:15.083Z 76302 END execFileSync 188ms
+# 2026-11-04T03:02:15.084Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:15.159Z 76302 END execFileSync 75ms
+# 2026-11-04T03:02:15.218Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:15.223Z 76302 END fsyncSync 5ms
+# 2026-11-04T03:02:15.298Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:15.306Z 76302 END fsyncSync 8ms
+# 2026-11-04T03:02:15.410Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:15.417Z 76302 END fsyncSync 7ms
+# 2026-11-04T03:02:15.508Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:15.599Z 76302 END execFileSync 91ms
+# 2026-11-04T03:02:15.835Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:15.846Z 76302 END fsyncSync 12ms
+# 2026-11-04T03:02:16.001Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:16.018Z 76302 END fsyncSync 17ms
+# 2026-11-04T03:02:16.199Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:16.206Z 76302 END fsyncSync 7ms
+# 2026-11-04T03:02:16.282Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:16.411Z 76302 END execFileSync 129ms
+# 2026-11-04T03:02:16.412Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:16.760Z 76302 END execFileSync 348ms
+# 2026-11-04T03:02:16.762Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:16.856Z 76302 END execFileSync 94ms
+# 2026-11-04T03:02:16.856Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:16.948Z 76302 END execFileSync 92ms
+# 2026-11-04T03:02:16.952Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:16.958Z 76302 END fsyncSync 6ms
+# 2026-11-04T03:02:16.961Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:16.967Z 76302 END fsyncSync 6ms
+# 2026-11-04T03:02:17.040Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:17.047Z 76302 END fsyncSync 7ms
+# 2026-11-04T03:02:17.164Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:17.170Z 76302 END fsyncSync 6ms
+# 2026-11-04T03:02:17.321Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:17.421Z 76302 END execFileSync 100ms
+# 2026-11-04T03:02:17.584Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:17.745Z 76302 END execFileSync 160ms
+# 2026-11-04T03:02:17.745Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:17.849Z 76302 END execFileSync 104ms
+# 2026-11-04T03:02:17.849Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:18.037Z 76302 END execFileSync 188ms
+# 2026-11-04T03:02:18.037Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:18.113Z 76302 END execFileSync 76ms
+# 2026-11-04T03:02:18.128Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:18.133Z 76302 END fsyncSync 5ms
+# 2026-11-04T03:02:18.163Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:18.169Z 76302 END fsyncSync 6ms
+# 2026-11-04T03:02:18.210Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:18.214Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:18.237Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:18.305Z 76302 END execFileSync 68ms
+# 2026-11-04T03:02:18.378Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:18.384Z 76302 END fsyncSync 6ms
+# 2026-11-04T03:02:18.450Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:18.456Z 76302 END fsyncSync 6ms
+# 2026-11-04T03:02:18.573Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:18.578Z 76302 END fsyncSync 5ms
+# 2026-11-04T03:02:18.666Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:18.671Z 76302 END fsyncSync 5ms
+# 2026-11-04T03:02:18.753Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:18.758Z 76302 END fsyncSync 5ms
+# 2026-11-04T03:02:18.851Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:18.958Z 76302 END execFileSync 107ms
+# 2026-11-04T03:02:18.958Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:19.068Z 76302 END execFileSync 110ms
+# 2026-11-04T03:02:19.068Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:19.207Z 76302 END execFileSync 139ms
+# 2026-11-04T03:02:19.207Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:19.289Z 76302 END execFileSync 82ms
+# 2026-11-04T03:02:19.313Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:19.319Z 76302 END fsyncSync 6ms
+# 2026-11-04T03:02:19.338Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:19.344Z 76302 END fsyncSync 6ms
+# 2026-11-04T03:02:19.379Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:19.384Z 76302 END fsyncSync 5ms
+# 2026-11-04T03:02:19.551Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:19.669Z 76302 END execFileSync 118ms
+# 2026-11-04T03:02:19.670Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:19.753Z 76302 END execFileSync 83ms
+# 2026-11-04T03:02:19.753Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:19.891Z 76302 END execFileSync 138ms
+# 2026-11-04T03:02:19.891Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:19.964Z 76302 END execFileSync 73ms
+# 2026-11-04T03:02:19.978Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:19.985Z 76302 END fsyncSync 7ms
+# 2026-11-04T03:02:20.013Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:20.017Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:20.066Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:20.073Z 76302 END fsyncSync 7ms
+# 2026-11-04T03:02:20.114Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:20.202Z 76302 END execFileSync 88ms
+# 2026-11-04T03:02:20.262Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:20.268Z 76302 END fsyncSync 6ms
+# 2026-11-04T03:02:20.328Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:20.431Z 76302 END execFileSync 103ms
+# 2026-11-04T03:02:20.432Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:20.509Z 76302 END execFileSync 77ms
+# 2026-11-04T03:02:20.509Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:20.643Z 76302 END execFileSync 134ms
+# 2026-11-04T03:02:20.644Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:20.711Z 76302 END execFileSync 67ms
+# 2026-11-04T03:02:20.721Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:20.726Z 76302 END fsyncSync 5ms
+# 2026-11-04T03:02:20.743Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:20.748Z 76302 END fsyncSync 5ms
+# 2026-11-04T03:02:20.838Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:20.845Z 76302 END fsyncSync 7ms
+# 2026-11-04T03:02:20.925Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:21.013Z 76302 END execFileSync 88ms
+# 2026-11-04T03:02:21.070Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:21.077Z 76302 END fsyncSync 7ms
+# 2026-11-04T03:02:21.146Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:21.152Z 76302 END fsyncSync 6ms
+# 2026-11-04T03:02:21.224Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:21.229Z 76302 END fsyncSync 5ms
+# 2026-11-04T03:02:21.285Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:21.396Z 76302 END execFileSync 111ms
+# 2026-11-04T03:02:21.398Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:21.490Z 76302 END execFileSync 92ms
+# 2026-11-04T03:02:21.494Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:21.608Z 76302 END execFileSync 114ms
+# 2026-11-04T03:02:21.608Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:21.645Z 76302 END execFileSync 37ms
+# 2026-11-04T03:02:21.646Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:21.652Z 76302 END fsyncSync 6ms
+# 2026-11-04T03:02:21.654Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:21.658Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:21.686Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:21.690Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:21.718Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:21.723Z 76302 END fsyncSync 5ms
+# 2026-11-04T03:02:21.763Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:21.767Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:21.793Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:21.829Z 76302 END execFileSync 36ms
+# 2026-11-04T03:02:21.829Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:21.856Z 76302 END execFileSync 27ms
+# 2026-11-04T03:02:21.856Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:21.899Z 76302 END execFileSync 43ms
+# 2026-11-04T03:02:21.899Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:21.923Z 76302 END execFileSync 24ms
+# 2026-11-04T03:02:21.928Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:21.933Z 76302 END fsyncSync 5ms
+# 2026-11-04T03:02:21.939Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:21.943Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:21.950Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:21.954Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:21.961Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:21.988Z 76302 END execFileSync 27ms
+# 2026-11-04T03:02:21.998Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.002Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.013Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.017Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.031Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.035Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.046Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.070Z 76302 END execFileSync 24ms
+# 2026-11-04T03:02:22.070Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.095Z 76302 END execFileSync 25ms
+# 2026-11-04T03:02:22.096Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.117Z 76302 END execFileSync 21ms
+# 2026-11-04T03:02:22.117Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.136Z 76302 END execFileSync 19ms
+# 2026-11-04T03:02:22.137Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.141Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.142Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.146Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.156Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.159Z 76302 END fsyncSync 3ms
+# 2026-11-04T03:02:22.175Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.179Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.191Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.219Z 76302 END execFileSync 28ms
+# 2026-11-04T03:02:22.219Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.240Z 76302 END execFileSync 21ms
+# 2026-11-04T03:02:22.240Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.269Z 76302 END execFileSync 29ms
+# 2026-11-04T03:02:22.269Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.285Z 76302 END execFileSync 16ms
+# 2026-11-04T03:02:22.288Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.292Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.297Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.301Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.307Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.311Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.316Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.333Z 76302 END execFileSync 17ms
+# 2026-11-04T03:02:22.341Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.345Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.354Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.358Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.368Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.372Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.380Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.397Z 76302 END execFileSync 17ms
+# 2026-11-04T03:02:22.397Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.414Z 76302 END execFileSync 17ms
+# 2026-11-04T03:02:22.414Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.430Z 76302 END execFileSync 16ms
+# 2026-11-04T03:02:22.430Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.447Z 76302 END execFileSync 17ms
+# 2026-11-04T03:02:22.447Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.453Z 76302 END fsyncSync 6ms
+# 2026-11-04T03:02:22.454Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.458Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.467Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.470Z 76302 END fsyncSync 3ms
+# 2026-11-04T03:02:22.482Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.486Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.505Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.527Z 76302 END execFileSync 22ms
+# 2026-11-04T03:02:22.527Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.543Z 76302 END execFileSync 16ms
+# 2026-11-04T03:02:22.543Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.569Z 76302 END execFileSync 26ms
+# 2026-11-04T03:02:22.569Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.583Z 76302 END execFileSync 14ms
+# 2026-11-04T03:02:22.585Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.590Z 76302 END fsyncSync 5ms
+# 2026-11-04T03:02:22.594Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.598Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.602Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.606Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.611Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.625Z 76302 END execFileSync 14ms
+# 2026-11-04T03:02:22.632Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.635Z 76302 END fsyncSync 3ms
+# 2026-11-04T03:02:22.643Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.646Z 76302 END fsyncSync 3ms
+# 2026-11-04T03:02:22.654Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.657Z 76302 END fsyncSync 3ms
+# 2026-11-04T03:02:22.663Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.666Z 76302 END fsyncSync 3ms
+# 2026-11-04T03:02:22.667Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.670Z 76302 END fsyncSync 3ms
+# 2026-11-04T03:02:22.677Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.681Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.692Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.695Z 76302 END fsyncSync 3ms
+# 2026-11-04T03:02:22.712Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.715Z 76302 END fsyncSync 3ms
+# 2026-11-04T03:02:22.733Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.737Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.743Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.764Z 76302 END execFileSync 21ms
+# 2026-11-04T03:02:22.764Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.780Z 76302 END execFileSync 16ms
+# 2026-11-04T03:02:22.780Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.804Z 76302 END execFileSync 24ms
+# 2026-11-04T03:02:22.804Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.816Z 76302 END execFileSync 12ms
+# 2026-11-04T03:02:22.818Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.823Z 76302 END fsyncSync 5ms
+# 2026-11-04T03:02:22.827Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.830Z 76302 END fsyncSync 3ms
+# 2026-11-04T03:02:22.835Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.838Z 76302 END fsyncSync 3ms
+# 2026-11-04T03:02:22.842Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.855Z 76302 END execFileSync 13ms
+# 2026-11-04T03:02:22.860Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.864Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.870Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.874Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.882Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.885Z 76302 END fsyncSync 3ms
+# 2026-11-04T03:02:22.891Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.905Z 76302 END execFileSync 14ms
+# 2026-11-04T03:02:22.905Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.918Z 76302 END execFileSync 13ms
+# 2026-11-04T03:02:22.918Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.931Z 76302 END execFileSync 13ms
+# 2026-11-04T03:02:22.931Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:22.945Z 76302 END execFileSync 14ms
+# 2026-11-04T03:02:22.945Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.949Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.950Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.954Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:22.962Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.965Z 76302 END fsyncSync 3ms
+# 2026-11-04T03:02:22.975Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.978Z 76302 END fsyncSync 3ms
+# 2026-11-04T03:02:22.992Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:22.996Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:23.011Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:23.015Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:23.029Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:23.047Z 76302 END execFileSync 18ms
+# 2026-11-04T03:02:23.047Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:23.062Z 76302 END execFileSync 15ms
+# 2026-11-04T03:02:23.062Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:23.084Z 76302 END execFileSync 22ms
+# 2026-11-04T03:02:23.085Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:23.098Z 76302 END execFileSync 13ms
+# 2026-11-04T03:02:23.101Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:23.109Z 76302 END fsyncSync 8ms
+# 2026-11-04T03:02:23.113Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:23.116Z 76302 END fsyncSync 3ms
+# 2026-11-04T03:02:23.121Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:23.124Z 76302 END fsyncSync 3ms
+# 2026-11-04T03:02:23.127Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:23.141Z 76302 END execFileSync 14ms
+# 2026-11-04T03:02:23.147Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:23.151Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:23.157Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:23.161Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:23.168Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:02:23.172Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:02:23.177Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:23.191Z 76302 END execFileSync 14ms
+# 2026-11-04T03:02:23.191Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:23.204Z 76302 END execFileSync 13ms
+# 2026-11-04T03:02:23.204Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:23.217Z 76302 END execFileSync 13ms
+# 2026-11-04T03:02:23.217Z 76302 BEGIN execFileSync
+# 2026-11-04T03:02:23.229Z 76302 END execFileSync 12ms
+# 2026-11-04T03:02:23.230Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:23.765Z 76302 END fsyncSync 900535ms
+# 2026-11-04T03:17:23.766Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:23.883Z 76302 END fsyncSync 117ms
+# 2026-11-04T03:17:23.890Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:23.894Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:17:23.902Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:23.907Z 76302 END fsyncSync 5ms
+# 2026-11-04T03:17:23.919Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:23.923Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:17:23.934Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:23.952Z 76302 END execFileSync 18ms
+# 2026-11-04T03:17:23.952Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:23.966Z 76302 END execFileSync 14ms
+# 2026-11-04T03:17:23.966Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:23.986Z 76302 END execFileSync 20ms
+# 2026-11-04T03:17:23.986Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:23.998Z 76302 END execFileSync 12ms
+# 2026-11-04T03:17:24.001Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:24.005Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:17:24.008Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:24.012Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:17:24.015Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:24.020Z 76302 END fsyncSync 5ms
+# 2026-11-04T03:17:24.024Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:24.036Z 76302 END execFileSync 12ms
+# 2026-11-04T03:17:24.036Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:24.049Z 76302 END execFileSync 13ms
+# 2026-11-04T03:17:24.058Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:24.062Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:17:24.069Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:24.073Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:17:24.080Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:24.085Z 76302 END fsyncSync 5ms
+# 2026-11-04T03:17:24.089Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:24.102Z 76302 END execFileSync 13ms
+# 2026-11-04T03:17:24.102Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:24.115Z 76302 END execFileSync 13ms
+# 2026-11-04T03:17:24.115Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:24.127Z 76302 END execFileSync 12ms
+# 2026-11-04T03:17:24.127Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:24.141Z 76302 END execFileSync 14ms
+# 2026-11-04T03:17:24.141Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:24.145Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:17:24.145Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:24.149Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:17:24.155Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:24.159Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:17:24.167Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:24.171Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:17:24.183Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:24.200Z 76302 END execFileSync 17ms
+# 2026-11-04T03:17:24.201Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:24.214Z 76302 END execFileSync 13ms
+# 2026-11-04T03:17:24.214Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:24.233Z 76302 END execFileSync 19ms
+# 2026-11-04T03:17:24.233Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:24.244Z 76302 END execFileSync 11ms
+# 2026-11-04T03:17:24.246Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:24.250Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:17:24.253Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:24.257Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:17:24.261Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:24.264Z 76302 END fsyncSync 3ms
+# 2026-11-04T03:17:24.267Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:24.279Z 76302 END execFileSync 12ms
+# 2026-11-04T03:17:24.284Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:24.288Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:17:24.293Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:24.297Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:17:24.304Z 76302 BEGIN fsyncSync
+# 2026-11-04T03:17:24.308Z 76302 END fsyncSync 4ms
+# 2026-11-04T03:17:24.312Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:24.326Z 76302 END execFileSync 14ms
+# 2026-11-04T03:17:24.326Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:24.338Z 76302 END execFileSync 12ms
+# 2026-11-04T03:17:24.338Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:24.350Z 76302 END execFileSync 12ms
+# 2026-11-04T03:17:24.350Z 76302 BEGIN execFileSync
+# 2026-11-04T03:17:24.363Z 76302 END execFileSync 13ms
+# Subtest: managed source broker reads the approved revision and returns only a persisted exact observation/receipt
+ok 1 - managed source broker reads the approved revision and returns only a persisted exact observation/receipt
+  ---
+  duration_ms: 2899.409
+  type: 'test'
+  ...
+# Subtest: malformed tools/arguments and ungranted paths persist denial without output or reservation
+ok 2 - malformed tools/arguments and ungranted paths persist denial without output or reservation
+  ---
+  duration_ms: 1284.217791
+  type: 'test'
+  ...
+# Subtest: signed but wrong host/model/runtime/revision evidence, bad signatures and expired evidence cannot open a broker
+ok 3 - signed but wrong host/model/runtime/revision evidence, bad signatures and expired evidence cannot open a broker
+  ---
+  duration_ms: 698.596167
+  type: 'test'
+  ...
+# Subtest: revoked verifier evidence and an unavailable audit journal fail closed before a read
+ok 4 - revoked verifier evidence and an unavailable audit journal fail closed before a read
+  ---
+  duration_ms: 769.566125
+  type: 'test'
+  ...
+# Subtest: one grant cannot change arguments after settlement and corrupt stored replies never become accepted output
+ok 5 - one grant cannot change arguments after settlement and corrupt stored replies never become accepted output
+  ---
+  duration_ms: 1477.866084
+  type: 'test'
+  ...
+# Subtest: UTF-8 BOM and binary results round-trip to the exact approved source bytes
+ok 6 - UTF-8 BOM and binary results round-trip to the exact approved source bytes
+  ---
+  duration_ms: 713.111667
+  type: 'test'
+  ...
+# Subtest: runtime revocation during dispatch or settlement withholds source bytes and blocks cached replies
+ok 7 - runtime revocation during dispatch or settlement withholds source bytes and blocks cached replies
+  ---
+  duration_ms: 523.242583
+  type: 'test'
+  ...
+# Subtest: one exact-event retry repairs a lost acknowledgement at each invocation boundary
+not ok 8 - one exact-event retry repairs a lost acknowledgement at each invocation boundary
+  ---
+  duration_ms: 900904.318875
+  type: 'test'
+  location: '/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/managed-source-broker.test.js:126:1'
+  failureType: 'testCodeFailure'
+  error: 'managed-host evidence is not current'
+  code: 'BROKER_ATTESTATION_EXPIRED'
+  stack: |-
+    fail (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/managed-source-broker.js:19:52)
+    live (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/managed-source-broker.js:22:87)
+    verifyHost (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/managed-source-broker.js:62:83)
+    async authorize (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/managed-source-broker.js:68:21)
+    async Object.call (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/managed-source-broker.js:174:11)
+    async TestContext.<anonymous> (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/managed-source-broker.test.js:137:22)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: competing broker handles cannot execute or settle the same grant twice
+ok 9 - competing broker handles cannot execute or settle the same grant twice
+  ---
+  duration_ms: 249.53225
+  type: 'test'
+  ...
+# Subtest: failed output persistence returns no content and cannot repeat an unresolved invocation
+ok 10 - failed output persistence returns no content and cannot repeat an unresolved invocation
+  ---
+  duration_ms: 189.047125
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 910944.04375

@@ -1,6 +1,6 @@
 # Host boundary completion design
 
-**Date:** 3 November 2026. **State:** proposed implementation approach; not accepted host evidence or activation authorization. **Tasks:** completion TASK-1030–1036 and Feature 001 T017/T019/T023. **Requirements:** 001 FR-002–FR-006, FR-009, FR-011–FR-012.
+**Date:** 3 November 2026. **State:** selected prototype under implementation; not accepted host evidence or activation authorization. **Tasks:** completion TASK-1030–1036 and Feature 001 T017/T019/T023. **Requirements:** 001 FR-002–FR-006, FR-009, FR-011–FR-012.
 
 ## Diagnosis
 
@@ -44,7 +44,7 @@ Provider authentication is a separate design constraint: preserve runtime-owned 
 
 Flat-file compatibility remains required. Separate file writes are not an atomic external transaction. Select a concrete local protocol with demonstrable concurrency/crash guarantees before registering the adapter; reuse the existing protected-state interfaces rather than claiming a lock alone solves remote effects.
 
-The [invocation journal component protocol](invocation-journal-protocol.md) now implements exact intent binding and prepared/dispatched/aborted/uncertain/observed/settled transitions in the existing reducer. It rejects duplicate reservation/dispatch, unsuccessful task promotion and receipt/output substitution. Actual broker calls, protected monotonic state and independent uncertain-effect reconciliation remain the next integration; the component tests do not register a host.
+The [invocation journal component protocol](invocation-journal-protocol.md) implements exact intent binding and prepared/dispatched/aborted/uncertain/observed/settled transitions in the existing reducer. Protected reservation and replay verification now couple head/event/consumption. The [managed source prototype](managed-source-broker.md) connects one immutable read to actual confined OpenCode MCP calls and persists observation/receipt before returning content. Actual local API and host checks use separate fixtures, not an activated production provider. Durable process-death recovery, independent reconciliation and the complete effect/transport matrix remain open; no host is registered.
 
 ## Acceptance sequence
 

@@ -1,0 +1,8 @@
+Re-extracting code files in . (no LLM needed)...
+  AST extraction: 100/182 uncached files (54%) [16 workers]
+  AST extraction: 1178/1178 files (100%) [16 workers]
+[graphify watch] Skipped graph.html: Graph has 22442 nodes - too large for HTML viz (limit: 5000). Use --no-viz, raise GRAPHIFY_VIZ_NODE_LIMIT, or reduce input size.
+[graphify watch] Rebuilt: 22442 nodes, 23909 edges, 2033 communities
+[graphify watch] graph.json and GRAPH_REPORT.md updated in graphify-out
+Code graph updated. For doc/paper/image changes run /graphify --update in your AI assistant.
+Tip: set GEMINI_API_KEY or GOOGLE_API_KEY to use Gemini for semantic extraction.

@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "explainer",
   "quality": "showcase",
-  "startedAt": "2026-11-03T19:55:50.547Z",
+  "startedAt": "2026-11-04T06:02:48.628Z",
   "specification": {
     "path": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.archify/explainer-project-completion-20261102-235000/candidate.archify.md",
-    "sha256": "31119cc3c08d47deb9be9a071d5c110cdb9cdf470096327bb2a1f1b1a9957e5e",
-    "bytes": 5574
+    "sha256": "f3d9805a0035ba30e49ca1fdd5fdac0f245ed22319a0b1efa0f0abc2c43acb55",
+    "bytes": 5419
   },
   "artifact": {
     "path": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.archify/explainer-project-completion-20261102-235000/project-completion.html",
-    "sha256": "e55cfa1b9ebbf70607ad09fa49d8aa2c9df7557941acf29f4b4a96be3584c7e6",
-    "bytes": 564813
+    "sha256": "f478119aae2bd25aefaeed42cbfc61c529c82eaee3c6a9741279110a2770f18c",
+    "bytes": 563627
   },
   "stages": {
     "browser-check": {
@@ -42,8 +42,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "31119cc3c08d47deb9be9a071d5c110cdb9cdf470096327bb2a1f1b1a9957e5e",
-          "bytes": 5574
+          "sha256": "f3d9805a0035ba30e49ca1fdd5fdac0f245ed22319a0b1efa0f0abc2c43acb55",
+          "bytes": 5419
         },
         "validation": {
           "checksPassed": 4,
@@ -58,7 +58,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 392,
+      "durationMs": 378,
       "command": [
         "/Users/albadryesmat/.hermes/node/bin/node",
         "/Users/albadryesmat/.codex/skills/archify/bin/archify.mjs",
@@ -72,14 +72,14 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "fb716ccc-acfd-4f54-bc39-de55b2df10e3",
+        "receiptId": "34a41d58-c2bd-4c65-8400-669dfc1fb3d7",
         "ok": true,
         "command": "deliver",
         "type": "explainer",
         "input": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.archify/explainer-project-completion-20261102-235000/candidate.archify.md",
         "output": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.archify/explainer-project-completion-20261102-235000/project-completion.html",
         "explainer": {
-          "preparedSha256": "31ad2238b0319ac083ea09fb568cf6f100ee969bab240c1c89f8961c80d21861",
+          "preparedSha256": "0e936b4b269bbbd84ddb508eba664c5da58319b749b040982ebc6828d6f550f4",
           "dependencies": [
             {
               "kind": "diagram-spec",
@@ -91,12 +91,12 @@
           ]
         },
         "specification": {
-          "sha256": "31119cc3c08d47deb9be9a071d5c110cdb9cdf470096327bb2a1f1b1a9957e5e",
-          "bytes": 5574
+          "sha256": "f3d9805a0035ba30e49ca1fdd5fdac0f245ed22319a0b1efa0f0abc2c43acb55",
+          "bytes": 5419
         },
         "artifact": {
-          "sha256": "e55cfa1b9ebbf70607ad09fa49d8aa2c9df7557941acf29f4b4a96be3584c7e6",
-          "bytes": 564813
+          "sha256": "f478119aae2bd25aefaeed42cbfc61c529c82eaee3c6a9741279110a2770f18c",
+          "bytes": 563627
         },
         "validation": {
           "checksPassed": 4,
@@ -122,7 +122,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 188,
+      "durationMs": 175,
       "command": [
         "/Users/albadryesmat/.hermes/node/bin/node",
         "/Users/albadryesmat/.codex/skills/archify/bin/archify.mjs",
@@ -135,15 +135,15 @@
         "file": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.archify/explainer-project-completion-20261102-235000/project-completion.html",
         "family": "explainer",
         "artifact": {
-          "sha256": "e55cfa1b9ebbf70607ad09fa49d8aa2c9df7557941acf29f4b4a96be3584c7e6",
-          "bytes": 564813
+          "sha256": "f478119aae2bd25aefaeed42cbfc61c529c82eaee3c6a9741279110a2770f18c",
+          "bytes": 563627
         },
         "checks": [
           {
             "name": "explainer_structure",
             "ok": true,
             "details": [
-              "59 unique DOM IDs"
+              "58 unique DOM IDs"
             ]
           },
           {
@@ -180,7 +180,7 @@
               "id": "completion-path",
               "receipt": {
                 "ok": true,
-                "file": "/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/archify-explainer-check-3zbfQo/child.html",
+                "file": "/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/archify-explainer-check-Zn8MYq/child.html",
                 "artifact": {
                   "sha256": "9780fc1deb91a31bdbf2ca4315b68376e46a1ff073c207612c5031a11429c5fb",
                   "bytes": 833717
@@ -307,7 +307,7 @@
         },
         "diagnostics": [],
         "provenance": "current",
-        "deliveryReceiptId": "fb716ccc-acfd-4f54-bc39-de55b2df10e3"
+        "deliveryReceiptId": "34a41d58-c2bd-4c65-8400-669dfc1fb3d7"
       }
     }
   },
@@ -321,8 +321,8 @@
     "summaryReceipt": "/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.archify/explainer-project-completion-20261102-235000/project-completion.finalize-summary.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-11-03T19:55:51.263Z",
-  "durationMs": 716,
+  "finishedAt": "2026-11-04T06:02:49.298Z",
+  "durationMs": 669,
   "update": {
     "status": "unavailable",
     "installedVersion": null,

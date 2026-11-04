@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: managed source broker reads the approved revision and returns only a persisted exact observation/receipt
+ok 1 - managed source broker reads the approved revision and returns only a persisted exact observation/receipt
+  ---
+  duration_ms: 340.109083
+  type: 'test'
+  ...
+# Subtest: malformed tools/arguments and ungranted paths persist denial without output or reservation
+ok 2 - malformed tools/arguments and ungranted paths persist denial without output or reservation
+  ---
+  duration_ms: 193.51775
+  type: 'test'
+  ...
+# Subtest: signed but wrong host/model/runtime/revision evidence, bad signatures and expired evidence cannot open a broker
+ok 3 - signed but wrong host/model/runtime/revision evidence, bad signatures and expired evidence cannot open a broker
+  ---
+  duration_ms: 109.031958
+  type: 'test'
+  ...
+# Subtest: revoked verifier evidence and an unavailable audit journal fail closed before a read
+ok 4 - revoked verifier evidence and an unavailable audit journal fail closed before a read
+  ---
+  duration_ms: 130.279959
+  type: 'test'
+  ...
+# Subtest: one grant cannot change arguments after settlement and corrupt stored replies never become accepted output
+ok 5 - one grant cannot change arguments after settlement and corrupt stored replies never become accepted output
+  ---
+  duration_ms: 272.733375
+  type: 'test'
+  ...
+# Subtest: UTF-8 BOM and binary results round-trip to the exact approved source bytes
+ok 6 - UTF-8 BOM and binary results round-trip to the exact approved source bytes
+  ---
+  duration_ms: 515.642208
+  type: 'test'
+  ...
+# Subtest: runtime revocation during dispatch or settlement withholds source bytes and blocks cached replies
+ok 7 - runtime revocation during dispatch or settlement withholds source bytes and blocks cached replies
+  ---
+  duration_ms: 530.6395
+  type: 'test'
+  ...
+# Subtest: one exact-event retry repairs a lost acknowledgement at each invocation boundary
+ok 8 - one exact-event retry repairs a lost acknowledgement at each invocation boundary
+  ---
+  duration_ms: 1475.9255
+  type: 'test'
+  ...
+# Subtest: competing broker handles cannot execute or settle the same grant twice
+ok 9 - competing broker handles cannot execute or settle the same grant twice
+  ---
+  duration_ms: 275.536292
+  type: 'test'
+  ...
+# Subtest: failed output persistence returns no content and cannot repeat an unresolved invocation
+ok 10 - failed output persistence returns no content and cannot repeat an unresolved invocation
+  ---
+  duration_ms: 228.550208
+  type: 'test'
+  ...
+# Subtest: managed MCP accepts only a real broker, authenticated loopback JSON requests and the declared tool
+ok 11 - managed MCP accepts only a real broker, authenticated loopback JSON requests and the declared tool
+  ---
+  duration_ms: 388.632458
+  type: 'test'
+  ...
+# Subtest: immutable source ignores working-tree changes and replacement refs, and rejects traversal/symlinks
+ok 12 - immutable source ignores working-tree changes and replacement refs, and rejects traversal/symlinks
+  ---
+  duration_ms: 337.509458
+  type: 'test'
+  ...
+# Subtest: source reader verifies actual Git object bytes and enforces the blob bound
+ok 13 - source reader verifies actual Git object bytes and enforces the blob bound
+  ---
+  duration_ms: 295.263166
+  type: 'test'
+  ...
+# Subtest: malformed high-bit commit headers and tree modes cannot normalize into authorized Git syntax
+ok 14 - malformed high-bit commit headers and tree modes cannot normalize into authorized Git syntax
+  ---
+  duration_ms: 179.225334
+  type: 'test'
+  ...
+# Subtest: missing promisor objects do not trigger network fetch, with an actual fetch positive control
+ok 15 - missing promisor objects do not trigger network fetch, with an actual fetch positive control
+  ---
+  duration_ms: 287.878125
+  type: 'test'
+  ...
+# Subtest: broker artifacts are private, content-addressed, reusable and reject symlinks/corruption
+ok 16 - broker artifacts are private, content-addressed, reusable and reject symlinks/corruption
+  ---
+  duration_ms: 113.701208
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4220.942583

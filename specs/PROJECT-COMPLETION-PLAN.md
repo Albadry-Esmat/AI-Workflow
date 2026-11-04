@@ -9,6 +9,8 @@
 
 **Live progress:** [completed fixes, evidence and next steps](../docs/audits/PROJECT_COMPLETION_PROGRESS.md). Continue code work in the `AI-Workflow-completion` sibling checkout on `codex/project-completion-20261102`; the original dirty checkouts remain recovery sources.
 
+**4 November verification state:** the unregistered broker now has an actual confined-host approved-read/receipt proof, but current broad checks are **not green**. Final preflight reached 191 passes, four failures and seven skips after long elapsed gaps; a final independent focused run reached 14 passes and two timing failures. [Diagnosis and retained failures](../docs/audits/completion-evidence/2026-11-03-managed-source-broker/timing-diagnosis.md) remain open under TASK-1030/TASK-1033/TASK-1034 and final verification TASK-1063. Earlier green baseline results are historical; no release acceptance or publication is claimed.
+
 ## 1. What “finished” means
 
 The goal is complete only when all of these conditions hold:

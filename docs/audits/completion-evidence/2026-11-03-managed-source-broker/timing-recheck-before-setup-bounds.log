@@ -1,0 +1,131 @@
+TAP version 13
+# Subtest: experimental profile requires private contained roots and explicit executable/network scope
+ok 1 - experimental profile requires private contained roots and explicit executable/network scope
+  ---
+  duration_ms: 10.777542
+  type: 'test'
+  ...
+# Subtest: native macOS confinement enforces real file, symlink, subprocess inheritance and exact loopback effects
+ok 2 - native macOS confinement enforces real file, symlink, subprocess inheritance and exact loopback effects
+  ---
+  duration_ms: 141.652458
+  type: 'test'
+  ...
+# Subtest: pinned installed OpenCode starts inside the experimental confined capsule
+ok 3 - pinned installed OpenCode starts inside the experimental confined capsule # SKIP
+  ---
+  duration_ms: 0.132417
+  type: 'test'
+  ...
+# Subtest: confined Node cannot read a disposable sibling environment through native sysctl
+ok 4 - confined Node cannot read a disposable sibling environment through native sysctl # SKIP
+  ---
+  duration_ms: 0.071375
+  type: 'test'
+  ...
+# Subtest: actual native write stays confined with the OpenCode boundary plugin absent or broken
+ok 5 - actual native write stays confined with the OpenCode boundary plugin absent or broken # SKIP
+  ---
+  duration_ms: 0.169292
+  type: 'test'
+  ...
+# Subtest: managed source broker reads the approved revision and returns only a persisted exact observation/receipt
+ok 6 - managed source broker reads the approved revision and returns only a persisted exact observation/receipt
+  ---
+  duration_ms: 428.201541
+  type: 'test'
+  ...
+# Subtest: malformed tools/arguments and ungranted paths persist denial without output or reservation
+ok 7 - malformed tools/arguments and ungranted paths persist denial without output or reservation
+  ---
+  duration_ms: 207.278667
+  type: 'test'
+  ...
+# Subtest: signed but wrong host/model/runtime/revision evidence, bad signatures and expired evidence cannot open a broker
+ok 8 - signed but wrong host/model/runtime/revision evidence, bad signatures and expired evidence cannot open a broker
+  ---
+  duration_ms: 119.459459
+  type: 'test'
+  ...
+# Subtest: revoked verifier evidence and an unavailable audit journal fail closed before a read
+ok 9 - revoked verifier evidence and an unavailable audit journal fail closed before a read
+  ---
+  duration_ms: 134.193333
+  type: 'test'
+  ...
+# Subtest: one grant cannot change arguments after settlement and corrupt stored replies never become accepted output
+not ok 10 - one grant cannot change arguments after settlement and corrupt stored replies never become accepted output
+  ---
+  duration_ms: 768424.171042
+  type: 'test'
+  location: '/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/managed-source-broker.test.js:80:1'
+  failureType: 'testCodeFailure'
+  error: 'managed-host evidence is not current'
+  code: 'BROKER_ATTESTATION_EXPIRED'
+  stack: |-
+    fail (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/managed-source-broker.js:19:52)
+    live (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/managed-source-broker.js:22:87)
+    verifyHost (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/managed-source-broker.js:62:83)
+    async authorize (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/managed-source-broker.js:68:21)
+    async Object.call (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/managed-source-broker.js:174:11)
+    async TestContext.<anonymous> (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/managed-source-broker.test.js:82:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: UTF-8 BOM and binary results round-trip to the exact approved source bytes
+ok 11 - UTF-8 BOM and binary results round-trip to the exact approved source bytes
+  ---
+  duration_ms: 527.919125
+  type: 'test'
+  ...
+# Subtest: runtime revocation during dispatch or settlement withholds source bytes and blocks cached replies
+ok 12 - runtime revocation during dispatch or settlement withholds source bytes and blocks cached replies
+  ---
+  duration_ms: 644.71925
+  type: 'test'
+  ...
+# Subtest: one exact-event retry repairs a lost acknowledgement at each invocation boundary
+ok 13 - one exact-event retry repairs a lost acknowledgement at each invocation boundary
+  ---
+  duration_ms: 1443.82375
+  type: 'test'
+  ...
+# Subtest: competing broker handles cannot execute or settle the same grant twice
+ok 14 - competing broker handles cannot execute or settle the same grant twice
+  ---
+  duration_ms: 293.258958
+  type: 'test'
+  ...
+# Subtest: failed output persistence returns no content and cannot repeat an unresolved invocation
+ok 15 - failed output persistence returns no content and cannot repeat an unresolved invocation
+  ---
+  duration_ms: 212.607375
+  type: 'test'
+  ...
+# Subtest: managed OpenCode readiness requires the exact version and registered AIW boundary canary
+ok 16 - managed OpenCode readiness requires the exact version and registered AIW boundary canary
+  ---
+  duration_ms: 58.326041
+  type: 'test'
+  ...
+# Subtest: missing canary, unhealthy host, or mismatched version fails readiness using only GET requests
+ok 17 - missing canary, unhealthy host, or mismatched version fails readiness using only GET requests
+  ---
+  duration_ms: 17.416834
+  type: 'test'
+  ...
+# Subtest: readiness probe rejects non-loopback endpoints and missing credentials before network access
+ok 18 - readiness probe rejects non-loopback endpoints and missing credentials before network access
+  ---
+  duration_ms: 0.308208
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 14
+# fail 1
+# cancelled 0
+# skipped 3
+# todo 0
+# duration_ms 772699.553125
