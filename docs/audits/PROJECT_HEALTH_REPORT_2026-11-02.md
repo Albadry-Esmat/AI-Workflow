@@ -318,7 +318,7 @@ rtk bash scripts/preflight-check.sh
 | [Production-Readiness-Action-Plan.md](../../Production-Readiness-Action-Plan.md) | July instructions require GitHub token/push; obsolete “green doctor means production-ready” claim | Archive/supersede as an operational guide. Do not follow its bulk add/push instructions on this dirty workspace. |
 | [Production-Readiness-Checklist.md](../../Production-Readiness-Checklist.md) | July 105/139 score and 187-test/113-skill baseline | Historical assessment only; do not reuse its percentage or security passes. |
 | [phase-9-v3.9.0-review-pipeline-optimization.md](../../phase-9-v3.9.0-review-pipeline-optimization.md) | Ten tasks TASK-0071–0080 still “planned”; reviewer files/schemas and pipeline phases already exist | Reconcile per artifact and runtime proof. Token/latency benefit targets are not fresh measured results. |
-| [artifacts/TASK-0073-0079-implementation-specs.md](../../artifacts/TASK-0073-0079-implementation-specs.md) | Ignored implementation-design artifact for part of phase 9 | Supporting local design, not accepted implementation or a tracked source of current task status. |
+| `artifacts/TASK-0073-0079-implementation-specs.md` (gitignored; not included in clean checkouts) | Ignored implementation-design artifact for part of phase 9 | Supporting local design, not accepted implementation or a tracked source of current task status. |
 
 ### 8.3 Enhancement roadmaps
 
