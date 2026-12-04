@@ -53,6 +53,7 @@ health: ## Check tools, .env, and configuration — prints PASS/WARN/FAIL per it
 validate: ## Run the full skill, contract, Batch 6/7/8/9, evaluation, and operational validation suites
 	@bash scripts/validate-skills.sh
 	@bash scripts/validate-runtime-parity.sh
+	@node scripts/validate-completion-ledger.js
 	@bash tests/test-runtime-selection.sh
 	@bash tests/test-mcp-projections.sh
 	@bash tests/test-aiw-init.sh
@@ -84,7 +85,8 @@ validate: ## Run the full skill, contract, Batch 6/7/8/9, evaluation, and operat
 
 .PHONY: test-components
 test-components: ## Run control-plane, planning, efficiency, operations and discovery contract regressions
-	@node --test tests/skill-inventory.test.js tests/control-plane/*.test.js tests/planning-intelligence/*.test.js tests/efficiency/*.test.js tests/operations/*.test.js
+	@node scripts/validate-completion-ledger.js
+	@node --test tests/completion-ledger.test.js tests/skill-inventory.test.js tests/control-plane/*.test.js tests/planning-intelligence/*.test.js tests/efficiency/*.test.js tests/operations/*.test.js
 	@$(PYTHON) tests/test-slo-measurements.py
 
 preflight: ## Run the local, no-remote preflight checks

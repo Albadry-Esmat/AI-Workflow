@@ -23,13 +23,13 @@ The [inventory](remaining-work-inventory-2026-12-04.md) supplies the detailed so
 |---|---|---|
 | Delivery tasks | 48: 31 pending, 5 in progress, 12 locally verified | 36 unfinished delivery tasks; all 12 local verifications still await final-candidate acceptance |
 | Active feature tasks | 64: 54 checked, 10 unchecked | The ten are mapped below; checked does not prove integration acceptance |
-| Imported obligations | 443, all `needs_verification` | Includes requirements, task mirrors, findings, documents and branches; NOT 443 distinct missing implementations |
+| Imported obligations | 555, all `needs_verification` | Includes the prior 443 plus 43 deferred efficiency rows, 53 historical readiness rows and 16 reviewer-owned criteria; NOT 555 distinct missing implementations |
 | Legacy root tasks | 49: 22 open, 27 marked complete | Reconcile implementation/evidence rather than blindly rebuild |
 | Legacy feature rows | 98: 97 pending, 1 open | Considerable overlap with root tasks and implemented skills |
 | Enhancement roadmap rows | 44: 16 not marked complete, 28 complete | IDs collide with other documents; namespace by source |
-| Efficiency research task rows | 43 | Existing ledger references their document but does not enumerate these rows individually |
-| Historical readiness checklist | 53 failed/needs-review rows | Actual table count differs from its old summary; re-evaluate applicability |
-| Reviewer-owned requirements checklist | 16 unchecked criteria | Reviewer evaluates requirements quality; not 16 implementation tasks |
+| Efficiency research task rows | 43 | Individually imported and explicitly deferred by user until M0–M7 are green; not completed/deleted |
+| Historical readiness checklist | 53 failed/needs-review rows | Individually imported with historical status preserved; re-evaluate applicability |
+| Reviewer-owned requirements checklist | 16 unchecked criteria | Individually imported; reviewer evaluates requirements quality, not implementation completion |
 
 Counts overlap. They must not be added into a claimed total of unique remaining implementations.
 
@@ -107,9 +107,15 @@ alongside later feasibility work; acceptance cannot skip dependencies.
 **Revalidate, do not rebuild:** TASK-1001 preservation and TASK-1004 isolated integration/review targets.
 Current worktrees must be inspected afresh; old paths and old dirty-state descriptions are not proof.
 
-Import the 43 efficiency task rows individually; account for the 53 historical readiness rows and 16
-reviewer criteria. Preserve all 443 existing records. Link duplicate root/feature/roadmap IDs by source
-and meaning. Do not silently approve old GitHub-runtime or database proposals.
+The ledger now preserves all 443 existing records and separately imports the 43 efficiency tasks, 53
+historical readiness rows and 16 reviewer-owned criteria (555 total). It enumerates 23 repeated displayed
+IDs under source-qualified keys and links the 18 master-roadmap TASK-0049–0066 rows to their phase
+records. These controls prevent identifier conflation and unexplained omission; they do **not** settle
+the remaining evidence-backed dispositions. All 555 records remain visibly `needs_verification`; the 43
+R1–R5 items are deferred by the user's explicit current-product-first scope decision. Do not silently
+approve old GitHub-runtime or database proposals. TASK-1003 remains `in_progress`, not accepted; the
+ledger import and validator checks do not complete its outstanding evidence-backed dispositions or
+acceptance gate.
 
 **Exit gate:** complete register and agreed scope; recoverable baseline; no unexplained omissions.
 
