@@ -1,6 +1,21 @@
 # Control-plane protection (C) — the system may never weaken its own controls.
 version: "1.0.0"
 protected_paths:
+  - scripts/control-plane/
+  - scripts/planning/
+  - scripts/efficiency/
+  - scripts/operations/
+  - config/execution-contracts/
+  - config/planning-contracts/
+  - config/operations-contracts/
+  - .opencode/plugins/feature-001-boundary.js
+  - scripts/skill-inventory.js
+  - skills/integrations.json
+  - skills/index.yaml
+  - skills/registry.json
+  - skills/capability-index.json
+  - skills/graph/
+  - config/skill-integrations.schema.json
   - .github/workflows/
   - config/merge-policy.yml
   - config/review-policy.yml
@@ -46,6 +61,7 @@ protected_paths:
   - scripts/resolve-model.js
   - scripts/runtime-models.js
   - scripts/trace-envelope.js
+  - scripts/producer-evidence.js
   - scripts/policy-loader.js
   # Orchestrator, guards, reviewers, and delegation/debate contracts.
   - .agents/skills/orchestrator/

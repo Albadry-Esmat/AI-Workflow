@@ -8,7 +8,7 @@ author: ASE-OS
 
 # CI Pipeline Generator
 
-**Version:** 1.0.0 | **Last updated:** 2026-06-18
+**Version:** 1.1.0 | **Last updated:** 2026-06-18
 
 Closes the deployment artifact gap: `deployment-strategy` produces a strategy document, this skill produces **executable files** for supported non-GitHub CI platforms, local runners, Docker, and environment configuration. GitHub Actions output is prohibited. It runs after `deployment-strategy` and before the final production release gate.
 

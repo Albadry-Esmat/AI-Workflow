@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/execution/recovery-decision.schema.json",
+  "title": "AI-Workflow Recovery Decision",
+  "description": "Deterministic action for a classified run/task failure.",
+  "type": "object", "additionalProperties": false,
+  "required": ["contract_type", "contract_version", "decision_id", "run_id", "task_id", "failure_code", "failure_category", "action", "attempt", "max_attempts", "budget_preserved", "reason", "decided_at"],
+  "properties": {
+    "contract_type": { "const": "recovery-decision", "type": "string" },
+    "contract_version": { "const": "1.0.0", "type": "string" },
+    "decision_id": { "type": "string", "pattern": "^REC-[0-9a-f]{16}$" },
+    "run_id": { "type": "string", "pattern": "^RUN-[0-9a-f]{12}$" },
+    "task_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]{1,99}$" },
+    "failure_code": { "type": "string", "pattern": "^[A-Z0-9_.-]+$" },
+    "failure_category": { "type": "string", "enum": ["validation", "authorization", "dependency", "timeout", "tool", "budget", "cancelled", "stale_evidence", "unknown"] },
+    "action": { "type": "string", "enum": ["retry", "resume", "compensate", "block", "escalate", "cancel"] },
+    "attempt": { "type": "integer", "minimum": 1 },
+    "max_attempts": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "budget_preserved": { "type": "boolean", "const": true },
+    "checkpoint_ref": { "type": ["string", "null"] },
+    "reason": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "decided_at": { "type": "string", "format": "date-time" }
+  }
+}

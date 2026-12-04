@@ -1,0 +1,21 @@
+{
+  "contract_type": "model-runtime-attestation",
+  "contract_version": "1.0.0",
+  "attestation_id": "MRA-0123456789abcdef",
+  "issuer_id": "fixture-runtime-attestor",
+  "issuer_key_id": "fixture-kms-runtime",
+  "run_id": "RUN-0123456789ab",
+  "task_id": "T001",
+  "execution_id": "exec-001",
+  "model_id": "openai/codex",
+  "provider_id": "openai",
+  "runtime_id": "codex",
+  "runtime_instance_id": "runner-001",
+  "runtime_image_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "capabilities": ["read", "plan"],
+  "source_sha": "0123456789abcdef0123456789abcdef01234567",
+  "issued_at": "2030-01-01T00:00:00.000Z",
+  "expires_at": "2030-01-01T00:05:00.000Z",
+  "nonce": "nonce-for-contract-fixture-1234",
+  "signature": "c2lnbmF0dXJl"
+}

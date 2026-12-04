@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/operations/projection.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["contract_type", "contract_version", "run_id", "status", "source_revision", "tasks", "grants", "decisions", "receipts", "routes", "budget", "models", "recovery_outcomes", "evidence"],
+  "properties": {
+    "contract_type": { "const": "operations-projection" }, "contract_version": { "const": "2.0.0" },
+    "run_id": { "type": ["string", "null"] }, "status": { "type": "string" }, "source_revision": { "type": ["string", "null"] },
+    "tasks": { "type": "array", "items": { "type": "object" } }, "grants": { "type": "array", "items": { "type": "object" } },
+    "decisions": { "type": "array", "items": { "type": "object" } }, "receipts": { "type": "array", "items": { "type": "object" } },
+    "routes": { "type": "array", "items": { "type": "object" } },
+    "budget": { "oneOf": [{ "$ref": "#/definitions/budget_snapshot" }, { "type": "null" }] },
+    "models": { "type": "array", "items": { "type": "object" } },
+    "recovery_outcomes": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["task_id", "action", "resulting_status", "attempts"],
+        "properties": {
+          "task_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]{1,99}$" },
+          "action": { "type": "string", "enum": ["retry", "resume", "compensate", "block", "escalate", "cancel"] },
+          "resulting_status": { "type": "string", "enum": ["queued", "failed", "blocked", "cancelled", "running", "succeeded"] },
+          "attempts": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["uri", "sha256", "event_id", "task_id"],
+        "properties": {
+          "uri": { "type": "string", "minLength": 1, "maxLength": 4096 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "event_id": { "type": ["string", "null"], "pattern": "^EVT-[0-9a-f]{16}$" },
+          "task_id": { "type": ["string", "null"], "pattern": "^[A-Z][A-Z0-9_-]{1,99}$" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "dimensions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["input_tokens", "output_tokens", "tool_calls", "estimated_cost_usd"],
+      "properties": {
+        "input_tokens": { "type": "integer", "minimum": 0 },
+        "output_tokens": { "type": "integer", "minimum": 0 },
+        "tool_calls": { "type": "integer", "minimum": 0 },
+        "estimated_cost_usd": { "type": "number", "minimum": 0 }
+      }
+    },
+    "budget_snapshot": {
+      "type": "object", "additionalProperties": false,
+      "required": ["run_id", "limits", "consumed", "reserved", "reservations"],
+      "properties": {
+        "run_id": { "type": "string", "pattern": "^RUN-[0-9a-f]{12}$" },
+        "limits": { "$ref": "#/definitions/dimensions" },
+        "consumed": { "$ref": "#/definitions/dimensions" },
+        "reserved": { "$ref": "#/definitions/dimensions" },
+        "reservations": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "status"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^RES-[A-Za-z0-9-]{1,80}$" },
+              "status": { "type": "string", "enum": ["denied", "reserved", "reconciled", "released", "overrun"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

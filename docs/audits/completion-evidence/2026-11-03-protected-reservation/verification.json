@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-03",
+  "state": "reviewed_protected_reservation_component_and_local_api_not_host_or_release_acceptance",
+  "parent_checkpoint": "69733d01ef74ff79f2de58a5841c99a52a9da3ba",
+  "branch": "codex/project-completion-20261102",
+  "source_manifest_sha256": "25bae4b2b7047f9b9a91cfdb6b5b850cbae3142115ddb87ef5d640784c16cdf2",
+  "source_manifest_changes_after_capture": [],
+  "default_run_source_delta": [
+    "tests/control-plane/dynamodb-local.test.js"
+  ],
+  "delta_disposition": "The opt-in-only harness gained version and ownership-checked missing/empty CID cleanup assertions during default validation. Production source remained unchanged. The final actual opt-in API run passed both scenarios afterward. M6 still requires a frozen final candidate run.",
+  "commands": [
+    {
+      "command": "make validate",
+      "exit_code": 0,
+      "log": "make-validate.log",
+      "component_tests": {
+        "passed": 179,
+        "failed": 0,
+        "skipped": 6,
+        "total": 185
+      },
+      "python_slo_tests": {
+        "passed": 4,
+        "failed": 0
+      },
+      "execution_contract_checks": 54
+    },
+    {
+      "command": "node --test tests/control-plane/protected-invocation.test.js tests/control-plane/dynamodb-protected-state.test.js tests/control-plane/protected-state.integration.test.js tests/control-plane/invocation-lifecycle.test.js",
+      "exit_code": 0,
+      "log": "focused-components.log",
+      "tests": {
+        "passed": 33,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "AIW_DYNAMODB_LOCAL_INTEGRATION=1 node --test tests/control-plane/dynamodb-local.test.js",
+      "exit_code": 0,
+      "log": "dynamodb-local.log",
+      "tests": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "count_scope": "One parent and two actual API/cleanup scenarios; no test count is presented as three different backend matrices."
+    },
+    {
+      "command": "bash scripts/preflight-check.sh",
+      "exit_code": 1,
+      "log": "preflight-before-mirror-sync.log",
+      "disposition": "Changelog mirror drift from an edit while preflight was running. Source and mirror were synchronized; full sequential preflight rerun passed. No failure is waived."
+    },
+    {
+      "command": "bash scripts/preflight-check.sh",
+      "exit_code": 0,
+      "log": "preflight.log"
+    }
+  ],
+  "local_api": {
+    "version": "3.3.2",
+    "image": "amazon/dynamodb-local@sha256:446231fef0b932e294c58f308f83ba8a582eb87837c3d4a45b25a7994c623c93",
+    "architecture": "arm64",
+    "version_observed_in_process": true,
+    "endpoint_scope": "ephemeral explicit 127.0.0.1 port only",
+    "transport": "test-only DynamoDB JSON API; not SDK/authentication conformance",
+    "dummy_credentials_only": true,
+    "cloud_provisioned": false,
+    "production_registry_changed": false,
+    "tests": [
+      "Actual invalid unused-alias request rejects without creating the control row",
+      "Non-initial protected appends and atomic head/event/consumption reservation succeed",
+      "Dropped post-commit acknowledgement repairs only the exact signed intent",
+      "Two separate Node processes consume one resource once",
+      "Database process restart preserves journal head, consumption and exact invocation proof",
+      "Missing and empty creation CID acknowledgements clean up via unique name and verified per-run owner label"
+    ],
+    "cleanup": "Both owned containers removed; post-run label-filter inventory empty; task-owned public-image CLI config removed; cached pinned image retained."
+  },
+  "focused_reviews": {
+    "correctness": "Unused expression alias and two CID-cleanup acknowledgement edges corrected; independent scoped rechecks found no remaining actionable issue. Empty-run replay correction reviewed as sound.",
+    "security": "Unused expression alias and configured head authority/signer ownership gap corrected; independent focused rerun passed 21/21 with no remaining actionable finding in those corrections.",
+    "limits": "Reviews are scoped implementation checks, not Feature 001 T035 independent final-candidate acceptance. Reviewers made no AWS/host/native/system-query probes."
+  },
+  "limits": [
+    "Actual broker-mediated host operations, authenticated effect observations and independent uncertain-effect reconciliation remain open.",
+    "No runtime adapter is registered and v2 workflow starts remain blocked.",
+    "DynamoDB Local is a test process; its consistency, transaction-conflict, durability and account/region behavior do not establish AWS service guarantees.",
+    "The production SDK, AWS credentials, IAM/registry configuration and real provider trust were not activated or tested here.",
+    "An exact signed candidate is still required to repair a missing append; larger missing suffixes and partial killed appends fail closed pending recovery work.",
+    "The raw installed-host plugin-init failure remains a retained acceptance blocker in the earlier feasibility evidence.",
+    "Six default skips are explicitly disclosed; a passing default run is not complete installed-host acceptance."
+  ],
+  "log_provenance": [
+    {
+      "log": "dynamodb-local.log",
+      "original_sha256": "dbcd3c10e02faa0592f00ffbc9306a249966bd78de3443e7a6ea6a0e6c4f890b",
+      "stored_sha256": "dbcd3c10e02faa0592f00ffbc9306a249966bd78de3443e7a6ea6a0e6c4f890b",
+      "normalization": "none"
+    },
+    {
+      "log": "focused-components.log",
+      "original_sha256": "a17cb66842e6cf0d4ac06780f3d7b85ff7f8106235f8dcfb78f387d55f7a96f4",
+      "stored_sha256": "a17cb66842e6cf0d4ac06780f3d7b85ff7f8106235f8dcfb78f387d55f7a96f4",
+      "normalization": "none"
+    },
+    {
+      "log": "make-validate.log",
+      "original_sha256": "fcf9eb027f7d9ee10fab1811c17c328316d2553ddb92f0f16a97249dc009e238",
+      "stored_sha256": "fcf9eb027f7d9ee10fab1811c17c328316d2553ddb92f0f16a97249dc009e238",
+      "normalization": "none"
+    },
+    {
+      "log": "preflight-before-mirror-sync.log",
+      "original_sha256": "d7ce863be0d6072044456741cf55eaee648c8c21261037986c1b3c735c4fe970",
+      "stored_sha256": "d7ce863be0d6072044456741cf55eaee648c8c21261037986c1b3c735c4fe970",
+      "normalization": "none"
+    },
+    {
+      "log": "preflight.log",
+      "original_sha256": "71b27c6fdb94244638e3efe0f725630451e336c8e3b0a6e59e465c402f5fb741",
+      "stored_sha256": "71b27c6fdb94244638e3efe0f725630451e336c8e3b0a6e59e465c402f5fb741",
+      "normalization": "none"
+    }
+  ]
+}

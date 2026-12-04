@@ -72,7 +72,9 @@ AI-assisted delivery workflows.
 
 <!-- Things this project explicitly does not do. Prevents scope creep on every run. -->
 
-- This system does NOT execute code — it generates plans, specs, and skeletons only.
+- This system does NOT execute arbitrary generated project code. It may dispatch explicitly
+  authorized, capability-scoped task tools only through one runtime-enforced control plane.
+  If the host boundary, grant, or effect limits are not verified, dispatch remains blocked.
 - This system does NOT manage live infrastructure — use the deployment-strategy output
   to drive your own IaC tooling.
 - This system does NOT store user data — all state is session-scoped and ephemeral
@@ -119,6 +121,7 @@ AI-assisted delivery workflows.
 |------|--------|--------|
 | 2026-07-09 | Initial constitution created | AI Workflow Pipeline |
 | 2026-10-11 | Require GitHub-independent operation and locally verifiable mandatory checks | User-directed |
+| 2026-10-17 | Permit explicitly authorized, capability-scoped local task-tool dispatch through one runtime-enforced control plane; retain the arbitrary-code and external-action prohibitions | User-directed |
 
 ---
 

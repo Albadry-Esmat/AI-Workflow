@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/operations/skill-lifecycle.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["contract_type", "contract_version", "skill_id", "content_sha256", "status", "source", "submitter_id", "history"],
+  "properties": {
+    "contract_type": { "const": "skill-lifecycle" }, "contract_version": { "const": "1.0.0" },
+    "skill_id": { "type": "string", "minLength": 1 }, "content_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "status": { "type": "string", "enum": ["discovered", "quarantined", "inspected", "approved", "active", "revoked"] },
+    "source": { "type": "string", "minLength": 1 }, "submitter_id": { "type": "string", "minLength": 1 },
+    "scan_evidence_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "approval": { "type": "object", "additionalProperties": false, "required": ["decision_id", "reviewer_id", "subject_sha256"], "properties": { "decision_id": { "type": "string" }, "reviewer_id": { "type": "string" }, "subject_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" } } },
+    "history": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["type", "at"], "properties": { "type": { "type": "string" }, "at": { "type": "string", "format": "date-time" }, "reason": { "type": "string" } } } }
+  }
+}

@@ -1,0 +1,15 @@
+# Kernel mutex and pending-event recovery review
+
+**Date:** 4 November 2026. **Parent:** `9ed13d3a12ac638e7ddcaa211fb12fffd684a666`. The source manifest identifies this implementation checkpoint; this is not T035.
+
+Security reviewed the lock design before implementation. A private descriptor-transfer proof confirmed that the helper can exit while the parent retains the same kernel lock. The implementation preserves the existing shared lock API, uses only administrator-controlled system Python with isolated imports and an inherited descriptor, bounds attempts by a monotonic deadline, checks the stable private inode and never deletes an active lock by age. Legacy lock directories deny until old writers are quiescent and explicitly migrated.
+
+The correctness reviewer inspected kernel ownership, exact staging, protected replay/consumption verification, matching prefix/tail restoration, concurrent replacement exclusion and broker integration. Its single focused run passed **11/11**, with no actionable finding in that initial slice. Root's initial outbox run had a setup-helper timeout and a timer-based child-fixture cancellation; those failed logs are retained. Helper timeout retries now remain inside the same total budget, and crash fixtures kill themselves at explicit persistence boundaries.
+
+Security found a publication window: death after the staging inode was linked to its published name but before unlinking the stage left two links, which the initial reader rejected. A private fault injection reproduced the problem before provider contact. The correction permits only the exact same-inode staging alias inside the private outbox; external or additional aliases remain invalid. Actual death at that boundary records zero provider requests and no effect. Cleanup of an accepted internal alias is tested separately.
+
+Security independently rechecked the correction and ran **13/13**, zero failures. Root's final acknowledgement version also passed13/13. A further security static review accepted acknowledgement under the shared mutex and Python's minimum-version check: each event must still be represented, journal/name durability completes before cleanup, and unsupported Python cannot authorize a callback. No new actionable finding remained in those corrections.
+
+Reviewers made no source edits, installed-host/profile, system-query, process-environment, Docker or AWS probes. Safe component fixtures use only private files and test-owned Node writers. Root separately ran the actual pinned installed-host and local database fixtures. These prove different boundaries; they are not combined into a production deployment claim.
+
+Independent uncertain-effect reconciliation, complete host/model transport/resource coverage, Normal/Flow integration, usage/budgets and final acceptance remain open. An API limitation is retained in the recovery guide: a returned Promise keeps its descriptor, but synchronous contention can still block a same-process Promise until timeout; this API is not a general asynchronous mutex.

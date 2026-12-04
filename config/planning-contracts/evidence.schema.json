@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/planning/evidence.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["contract_type", "contract_version", "evidence_id", "source_type", "source", "content_sha256", "observed_at", "fresh_until"],
+  "properties": {
+    "contract_type": { "const": "planning-evidence" },
+    "contract_version": { "const": "1.0.0" },
+    "evidence_id": { "type": "string", "pattern": "^EVID-[0-9a-f]{16}$" },
+    "source_type": { "type": "string", "enum": ["repository", "research", "user"] },
+    "source": { "type": "string", "minLength": 1, "maxLength": 2048 },
+    "source_revision": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40,64}$" },
+    "path": { "type": ["string", "null"], "maxLength": 1024 },
+    "line_start": { "type": ["integer", "null"], "minimum": 1 },
+    "line_end": { "type": ["integer", "null"], "minimum": 1 },
+    "content_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "fresh_until": { "type": "string", "format": "date-time" },
+    "query_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+  }
+}

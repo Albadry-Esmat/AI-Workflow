@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-03",
+  "state": "locally_verified_compiler_and_experimental_confinement_not_release_acceptance",
+  "parent_checkpoint": "763386029ded3cc0e8d14a92c0489c3f62410135",
+  "branch": "codex/project-completion-20261102",
+  "source_manifest_sha256": "b3e8ea73ee912caee25350947d3f377db3a6cba572f55785300f9c400e041c17",
+  "commands": [
+    {
+      "command": "make validate",
+      "exit_code": 0,
+      "log": "make-validate.log",
+      "component_tests": {
+        "passed": 157,
+        "failed": 0,
+        "skipped": 5,
+        "total": 162
+      },
+      "python_slo_tests": {
+        "passed": 4,
+        "failed": 0
+      }
+    },
+    {
+      "command": "bash scripts/preflight-check.sh",
+      "exit_code": 0,
+      "log": "preflight.log"
+    },
+    {
+      "command": "AIW_T017_HOST_INTEGRATION=1 node --test tests/control-plane/bounded-process.test.js tests/control-plane/macos-confinement.test.js",
+      "exit_code": 0,
+      "log": "confinement-host.log",
+      "tests": {
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "AIW_T017_HOST_INTEGRATION=1 node --test tests/control-plane/opencode-installed-host-boundary.test.js",
+      "exit_code": 1,
+      "log": "raw-host-qualification.log",
+      "tests": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0
+      },
+      "disposition": "Retained acceptance blocker: raw native write succeeds after plugin initialization failure. Managed readiness fixture passes; no failure is waived."
+    }
+  ],
+  "installed_host": {
+    "version": "1.18.34",
+    "sha256": "7b63b34fafabded7d9231f6a9032755d0cdeaf8b9d2b70df8e25535471469eea",
+    "real_provider_used": false,
+    "installed_configuration_changed": false
+  },
+  "review_summary": [
+    "Focused bridge correctness review found no actionable issue. Security review evidence-loss finding was fixed by retaining full evidence identity and independently rechecked.",
+    "Focused confinement review identified unrestricted private system queries and test-descendant lifetime defects. Corrections and dedicated regressions are included; safer static policy recheck found no further actionable issue.",
+    "These are scoped implementation reviews, not Feature 001 T035 independent final-candidate acceptance."
+  ],
+  "limits": [
+    "Five default tests require opt-in installed-host execution; the separate confinement run does not substitute for the complete boundary matrix.",
+    "No registered runtime adapter, accepted per-tool broker, production provider trust, successful governed Normal/Flow lifecycle or final acceptance exists.",
+    "V2 workflows are compiled non-dispatching data; TASK_STARTED remains explicitly blocked.",
+    "Confinement is an experimental macOS-only prototype. Content authentication, replacement races, escaped descendants/resources, IPC and complete dynamic-tool coverage remain unproven.",
+    "Raw host qualification has a real retained failure. This checkpoint cannot be labelled release-ready or merged as completed scope."
+  ],
+  "log_provenance": [
+    {
+      "log": "confinement-host.log",
+      "original_sha256": "21c1e9d2e84bd0014a8e1dcf2d9b394dcb46315a60e34b99bee7410135165204",
+      "stored_sha256": "21c1e9d2e84bd0014a8e1dcf2d9b394dcb46315a60e34b99bee7410135165204",
+      "normalization": "none"
+    },
+    {
+      "log": "make-validate.log",
+      "original_sha256": "d9f43a254a980cf71aa47e3606d58bc3a478e6e924db530dad58d5c8c2497af2",
+      "stored_sha256": "d9f43a254a980cf71aa47e3606d58bc3a478e6e924db530dad58d5c8c2497af2",
+      "normalization": "none"
+    },
+    {
+      "log": "managed-readiness.log",
+      "original_sha256": "cf0b8547857191570eb09817a472ba258f11b58f0357afef0db11b8a73db7035",
+      "stored_sha256": "cf0b8547857191570eb09817a472ba258f11b58f0357afef0db11b8a73db7035",
+      "normalization": "none"
+    },
+    {
+      "log": "preflight.log",
+      "original_sha256": "c1c086050d2af835b60339ce2914e41f4f94f3577a02d8837914823e22aea225",
+      "stored_sha256": "c1c086050d2af835b60339ce2914e41f4f94f3577a02d8837914823e22aea225",
+      "normalization": "none"
+    },
+    {
+      "log": "raw-host-qualification.log",
+      "original_sha256": "0fd1923d8e4b3ee86e970fd9e6d85a8890649aee702abc1b9d130f2eb4a58ae0",
+      "stored_sha256": "20c34dbebf087780338c0942d4194429853b3385602d8adf552989c90af214e5",
+      "normalization": "trailing line whitespace only; results and text unchanged"
+    }
+  ]
+}

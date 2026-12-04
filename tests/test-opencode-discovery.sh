@@ -34,11 +34,19 @@ echo "=== OpenCode discovery compatibility (P0 Case B) ==="
 
 # 1. Canonical count parity
 INDEX_COUNT=$(grep -c "^- id:" skills/index.yaml || echo 0)
-DIR_COUNT=$(find .agents/skills -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')
+DIR_COUNT=$(find .agents/skills -mindepth 1 -maxdepth 1 \( -type d -o -type l \) 2>/dev/null | wc -l | tr -d ' ')
+INTEGRATION_COUNT=0
+if INTEGRATION_COUNT=$(node scripts/skill-inventory.js --integration-count); then
+  _ok "canonical and integration inventory validates"
+else
+  _fail "canonical and integration inventory is invalid"
+  INTEGRATION_COUNT=0
+fi
 echo "  index.yaml entries : $INDEX_COUNT"
+echo "  integration workflows : $INTEGRATION_COUNT"
 echo "  .agents/skills/    : $DIR_COUNT"
-if [[ "$INDEX_COUNT" -gt 0 && "$INDEX_COUNT" -eq "$DIR_COUNT" ]]; then
-  _ok "canonical count parity ($INDEX_COUNT)"
+if [[ "$INDEX_COUNT" -gt 0 && "$((INDEX_COUNT+INTEGRATION_COUNT))" -eq "$DIR_COUNT" ]]; then
+  _ok "canonical count parity ($INDEX_COUNT portable + $INTEGRATION_COUNT integration workflows)"
 else
   _fail "count mismatch — index.yaml ($INDEX_COUNT) vs .agents/skills/ ($DIR_COUNT)"
 fi

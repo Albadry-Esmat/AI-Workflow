@@ -55,8 +55,8 @@ _fail() { fail "$1"; FAILURES=$((FAILURES+1)); }
 banner "Health Check"
 
 # ── 1. Required tools ─────────────────────────────────────────────────────────
-# P0: python3 is LAZY (validation-only). Core health must pass without it;
-# validation invoked explicitly still fails closed (validate-skills.sh).
+# Validation packages remain optional for generic health. Governed state writes
+# separately require trusted system Python/fcntl at the actual lock boundary.
 header "Required tools"
 
 for tool in git node npm; do
@@ -74,7 +74,12 @@ done
 if command -v python3 &>/dev/null; then
   _ok "python3  →  $(command -v python3) (validation utilities)"
 else
-  _warn "python3 not found — core workflows available; aiw validate requires Python (https://python.org)"
+  _warn "python3 not found — aiw validate requires Python; no-secret planning/demo remain available (https://python.org)"
+fi
+if [[ -x /usr/bin/python3 ]]; then
+  _ok "system Python present for state locking (the write boundary verifies trust and lock support)"
+else
+  _warn "system Python missing — governed state updates unavailable; see docs/protected-journal-recovery.md"
 fi
 
 # ── 2. Project-local tools ─────────────────────────────────────────────────────
@@ -165,9 +170,14 @@ header "Skill count consistency"
 
 if command -v grep &>/dev/null; then
   INDEX_COUNT=$(grep -c "^- id:" "$ROOT/skills/index.yaml" 2>/dev/null || echo 0)
-  DIR_COUNT=$(find "$ROOT/.agents/skills" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')
-  if [[ "$INDEX_COUNT" -eq "$DIR_COUNT" ]] && [[ "$INDEX_COUNT" -gt 0 ]]; then
-    _ok "index.yaml ($INDEX_COUNT) matches .agents/skills/ ($DIR_COUNT)"
+  DIR_COUNT=$(find "$ROOT/.agents/skills" -mindepth 1 -maxdepth 1 \( -type d -o -type l \) 2>/dev/null | wc -l | tr -d ' ')
+  INTEGRATION_COUNT=0
+  if ! INTEGRATION_COUNT=$(node "$ROOT/scripts/skill-inventory.js" --integration-count); then
+    _fail "Canonical skill/integration inventory is invalid"
+    INTEGRATION_COUNT=0
+  fi
+  if [[ "$((INDEX_COUNT+INTEGRATION_COUNT))" -eq "$DIR_COUNT" ]] && [[ "$INDEX_COUNT" -gt 0 ]]; then
+    _ok "$INDEX_COUNT portable skills + $INTEGRATION_COUNT validated integrations match .agents/skills/ ($DIR_COUNT)"
   else
     _fail "Skill count mismatch — index.yaml: $INDEX_COUNT, .agents/skills/: $DIR_COUNT"
     echo "       Run: make validate — for a full diagnostic"

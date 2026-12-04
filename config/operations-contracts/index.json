@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "contract_family": "ai-workflow-operations",
+  "family_version": "2.0.0",
+  "compatibility_policy": {
+    "major_version": "breaking",
+    "minor_version": "additive",
+    "patch_version": "non-semantic-fix",
+    "unknown_contract_type": "reject",
+    "unknown_contract_version": "reject"
+  },
+  "contracts": [
+    {
+      "contract_type": "skill-catalog",
+      "contract_version": "2.0.0",
+      "schema": "skill-catalog.schema.json"
+    },
+    {
+      "contract_type": "skill-lifecycle",
+      "contract_version": "1.0.0",
+      "schema": "skill-lifecycle.schema.json"
+    },
+    {
+      "contract_type": "operations-projection",
+      "contract_version": "2.0.0",
+      "schema": "operations-projection.schema.json"
+    },
+    {
+      "contract_type": "improvement-proposal",
+      "contract_version": "2.0.0",
+      "schema": "improvement-proposal.schema.json"
+    }
+  ]
+}

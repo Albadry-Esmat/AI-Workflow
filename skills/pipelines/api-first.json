@@ -93,7 +93,7 @@
         },
         {
           "name": "test-generator",
-          "version": "^1.0.0",
+          "version": "^2.1.0",
           "max_retries": 2
         }
       ]

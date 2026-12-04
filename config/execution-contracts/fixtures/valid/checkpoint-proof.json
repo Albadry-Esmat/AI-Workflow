@@ -1,0 +1,18 @@
+{
+  "contract_type": "checkpoint-proof",
+  "contract_version": "1.0.0",
+  "checkpoint_id": "CKP-0123456789abcdef",
+  "issuer_id": "fixture-checkpoint-authority",
+  "issuer_key_id": "fixture-kms-checkpoint",
+  "run_id": "RUN-0123456789ab",
+  "task_id": "T001",
+  "source_sha": "0123456789abcdef0123456789abcdef01234567",
+  "journal_sequence": 2,
+  "journal_head_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "remaining_budget": { "attempts_remaining": 2, "token_limit_remaining": 1000 },
+  "evidence_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "issued_at": "2030-01-01T00:00:00.000Z",
+  "expires_at": "2030-01-01T00:05:00.000Z",
+  "nonce": "nonce-for-contract-fixture-1234",
+  "signature": "c2lnbmF0dXJl"
+}

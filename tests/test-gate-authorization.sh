@@ -33,12 +33,12 @@ trap 'clean_phase_markers; rm -f "$AIW_GATE_REGISTRY"' EXIT
 MINT='const gd = require(process.env.AIWX_ROOT + "/scripts/gate-decisions");'
 export AIWX_ROOT="$ROOT"
 mint() {
-  # mint <gate_id> <gate_class> <decision> <subject_kind> <subject_hash> <ptype> <pid> <auth> <exec> [reason]
-  node -e "$MINT const rec = gd.record({ gate_id: '$1', gate_class: '$2', decision: '$3', subject_kind: '$4', subject_hash: '$5', principal: { type: '$6', id: '$7', authenticated: $8, source: 'test-fixture' }, scope: {}, reason: '${10:-phase-b fixture decision}', execution_id: '$9', policy_version: '1.0.0' }); console.log(rec.decision_id);"
+  # mint <gate_id> <gate_class> <decision> <subject_kind> <subject_hash> <ptype> <pid> <auth> <exec> [reason] [expires]
+  node -e "$MINT const fixture=require(process.env.AIWX_ROOT + '/tests/control-plane/verified-approval-fixture'); const input={gate_id:'$1',gate_class:'$2',decision:'$3',subject_kind:'$4',subject_hash_algorithm:'$5'.length===40?'sha1':'sha256',subject_hash:'$5',principal:{type:'$6',id:'$7',authenticated:$8,source:'test-fixture'},scope:{},reason:'${10:-phase-b fixture decision}',execution_id:'$9',policy_version:'1.0.0',expires_at:'${11:-}' || undefined}; (async()=>{const high=['release','governance-change'].includes(input.gate_class); const rec=high && input.decision==='approve' ? await fixture.recordVerified(gd,input) : gd.record(input); console.log(rec.decision_id);})().catch((error)=>{console.error(error.stack || error.message);process.exit(1);});"
 }
 consume() {
   # consume <decision-id> <gate-id> <gate-class> <action> <subject> <exec>
-  node -e "const g = require('$ROOT/scripts/require-gate-decision'); const r = g.requireGateDecision({ decisionId: '$1', gateId: '$2', gateClass: '$3', action: '$4', subjectHash: '$5', subjectKind: 'repo_head', executionId: '$6' }); console.log(JSON.stringify({ ok: true, consumed: r.consumption.consumed_at }));"
+  node -e "const g = require('$ROOT/scripts/require-gate-decision'); const r = g.requireGateDecision({ decisionId: '$1', gateId: '$2', gateClass: '$3', action: '$4', subjectHash: '$5', subjectKind: 'repo_head', subjectHashAlgorithm: '$5'.length===40?'sha1':'sha256', executionId: '$6' }); console.log(JSON.stringify({ ok: true, consumed: r.consumption.consumed_at }));"
 }
 
 HEAD_SHA=$(git -C "$ROOT" rev-parse HEAD)
@@ -51,7 +51,7 @@ node -e "const g=require('$ROOT/scripts/require-gate-decision'); try{g.requireGa
   && ok "missing decision fails" || bad "missing decision"
 node -e "const g=require('$ROOT/scripts/require-gate-decision'); try{g.requireGateDecision({decisionId:'gd_0000000000000000',gateId:'release',gateClass:'release',action:'a',subjectHash:'$HEAD_SHA',subjectKind:'repo_head',executionId:'e'});process.exit(1);}catch(e){if(!/unknown decision_id/.test(e.message))process.exit(1);}" \
   && ok "unknown decision fails" || bad "unknown decision"
-D_EXP=$(node -e "$MINT const rec = gd.record({ gate_id: 'release', gate_class: 'release', decision: 'approve', subject_kind: 'repo_head', subject_hash: '$HEAD_SHA', principal: { type: 'human', id: 'alice', authenticated: true, source: 'test-fixture' }, scope: {}, reason: 'expired fixture decision', execution_id: 'exec-exp', policy_version: '1.0.0', expires_at: '2000-01-01T00:00:00.000Z' }); console.log(rec.decision_id);")
+D_EXP=$(mint release release approve repo_head "$HEAD_SHA" human alice true exec-exp "expired fixture decision" "2000-01-01T00:00:00.000Z")
 consume "$D_EXP" release release release-attest "$HEAD_SHA" exec-exp > /dev/null 2>&1 \
   && bad "expired decision authorized" || ok "expired decision fails"
 
@@ -69,9 +69,8 @@ consume "$D_EXE" release release release-attest "$HEAD_SHA" exec-b > /dev/null 2
   && bad "different execution authorized" || ok "different execution fails"
 
 # ── Authority ───────────────────────────────────────────────────────────
-D_UNAUTH=$(mint release release approve repo_head "$HEAD_SHA" human mallory false exec-unauth)
-consume "$D_UNAUTH" release release release-attest "$HEAD_SHA" exec-unauth > /dev/null 2>&1 \
-  && bad "unauthenticated human authorized release" || ok "unauthenticated human fails release gate"
+node -e "$MINT try{gd.record({gate_id:'release',gate_class:'release',decision:'approve',subject_kind:'repo_head',subject_hash:'$HEAD_SHA',principal:{type:'human',id:'mallory',authenticated:false,source:'test-fixture'},scope:{},reason:'unverified fixture decision',execution_id:'exec-unauth',policy_version:'1.0.0'});process.exit(1)}catch(error){if(error.code!=='UNVERIFIED_HIGH_STAKES_APPROVAL')throw error}" \
+  && ok "unverified human cannot mint release approval" || bad "unverified human release mint"
 D_CLAIM=$(mint general general approve repo_head "$HEAD_SHA" human mallory false exec-claim)
 consume "$D_CLAIM" general general general-action "$HEAD_SHA" exec-claim > /dev/null \
   && ok "non-high-stakes class allows claimed principal (audit-recorded)" || bad "general class"
@@ -86,8 +85,8 @@ if(e.role!==null)process.exit(1);
 D_CLS=$(mint general general approve repo_head "$HEAD_SHA" human alice true exec-cls)
 consume "$D_CLS" release release release-attest "$HEAD_SHA" exec-cls > /dev/null 2>&1 \
   && bad "wrong decision class authorized" || ok "wrong decision class fails"
-D_REJ=$(mint release release reject repo_head "$HEAD_SHA" human alice true exec-rej)
-consume "$D_REJ" release release release-attest "$HEAD_SHA" exec-rej > /dev/null 2>&1 \
+D_REJ=$(mint general general reject repo_head "$HEAD_SHA" human alice true exec-rej)
+consume "$D_REJ" general general general-action "$HEAD_SHA" exec-rej > /dev/null 2>&1 \
   && bad "reject decision authorized" || ok "non-approve decision fails"
 
 # ── Replay / consumption ────────────────────────────────────────────────
@@ -101,14 +100,15 @@ consume "$D_RPL" release release release-attest "$HEAD_SHA" exec-rpl > /dev/null
 # Raw resolveOverride is the read-only/audit API (principal authority only).
 # Override ACCEPTANCE goes through requireGateDecision, which additionally
 # enforces class match + single-use consumption.
-D_OVR=$(mint governance-change governance-change approve policy ab12cd34ef56ab78 human alice true exec-ovr)
+POLICY_HASH="ab12cd34ef56ab78ab12cd34ef56ab78ab12cd34ef56ab78ab12cd34ef56ab78"
+D_OVR=$(mint governance-change governance-change approve policy "$POLICY_HASH" human alice true exec-ovr)
 AIW_GATE_REGISTRY="$AIW_GATE_REGISTRY" node scripts/resolve-override.js --decision-id "$D_OVR" --gate-id governance-change --gate-class governance-change > /dev/null 2>&1 \
   && ok "valid override resolves (audit API)" || bad "override resolve"
 node -e "
 const g=require('$ROOT/scripts/require-gate-decision');
-const r=g.requireGateDecision({decisionId:'$D_OVR',gateId:'governance-change',gateClass:'governance-change',action:'override:scope',subjectHash:'ab12cd34ef56ab78',subjectKind:'policy',executionId:'exec-ovr'});
+const r=g.requireGateDecision({decisionId:'$D_OVR',gateId:'governance-change',gateClass:'governance-change',action:'override:scope',subjectHash:'$POLICY_HASH',subjectKind:'policy',executionId:'exec-ovr'});
 if(!r.record||!r.consumption)process.exit(1);
-try{g.requireGateDecision({decisionId:'$D_OVR',gateId:'governance-change',gateClass:'governance-change',action:'override:scope',subjectHash:'ab12cd34ef56ab78',subjectKind:'policy',executionId:'exec-ovr'});process.exit(1);}catch(e){if(e.reason!=='already-consumed')process.exit(1);}
+try{g.requireGateDecision({decisionId:'$D_OVR',gateId:'governance-change',gateClass:'governance-change',action:'override:scope',subjectHash:'$POLICY_HASH',subjectKind:'policy',executionId:'exec-ovr'});process.exit(1);}catch(e){if(e.reason!=='already-consumed')process.exit(1);}
 " && ok "override acceptance consumes (no replay)" || bad "override acceptance"
 D_ORD=$(mint general general approve repo_head "$HEAD_SHA" human alice true exec-ord)
 node -e "
@@ -125,9 +125,9 @@ const g=require('$ROOT/scripts/require-gate-decision');
 if(g.consumptionsPath()!=='$AIW_GATE_REGISTRY'.replace(/\.jsonl$/,'')+'.consumptions.jsonl')process.exit(1);
 " && ok "consumption path scoped to registry file" || bad "consumption scoping"
 RA="/tmp/gd-scope-a-$$-$(date +%s).jsonl"; RB="/tmp/gd-scope-b-$$-$(date +%s).jsonl"
-DA=$(AIW_GATE_REGISTRY="$RA" node -e "const gd=require('$ROOT/scripts/gate-decisions'); console.log(gd.record({gate_id:'release',gate_class:'release',decision:'approve',subject_kind:'repo_head',subject_hash:'$HEAD_SHA',principal:{type:'human',id:'alice',authenticated:true,source:'test-fixture'},scope:{},reason:'scope fixture A',execution_id:'ex-a',policy_version:'1.0.0'}).decision_id);")
+DA=$(AIW_GATE_REGISTRY="$RA" mint release release approve repo_head "$HEAD_SHA" human alice true ex-a "scope fixture A")
 AIW_GATE_REGISTRY="$RA" node -e "require('$ROOT/scripts/require-gate-decision').requireGateDecision({decisionId:'$DA',gateId:'release',gateClass:'release',action:'release-attest',subjectHash:'$HEAD_SHA',subjectKind:'repo_head',executionId:'ex-a'})" > /dev/null \
-&& DB=$(AIW_GATE_REGISTRY="$RB" node -e "const gd=require('$ROOT/scripts/gate-decisions'); console.log(gd.record({gate_id:'release',gate_class:'release',decision:'approve',subject_kind:'repo_head',subject_hash:'$HEAD_SHA',principal:{type:'human',id:'alice',authenticated:true,source:'test-fixture'},scope:{},reason:'scope fixture B',execution_id:'ex-b',policy_version:'1.0.0'}).decision_id);") \
+&& DB=$(AIW_GATE_REGISTRY="$RB" mint release release approve repo_head "$HEAD_SHA" human alice true ex-b "scope fixture B") \
 && AIW_GATE_REGISTRY="$RB" node -e "require('$ROOT/scripts/require-gate-decision').requireGateDecision({decisionId:'$DB',gateId:'release',gateClass:'release',action:'release-attest',subjectHash:'$HEAD_SHA',subjectKind:'repo_head',executionId:'ex-b'})" > /dev/null \
 && ok "sibling registries do not share consumption" || bad "consumption isolation"
 rm -f "$RA" "$RB" "${RA%.jsonl}.consumptions.jsonl" "${RB%.jsonl}.consumptions.jsonl"

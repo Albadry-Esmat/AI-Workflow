@@ -1,0 +1,111 @@
+TAP version 13
+# Subtest: installed OpenCode 1.18.34 enforces the real Feature 001 hook before native/MCP side effects
+not ok 1 - installed OpenCode 1.18.34 enforces the real Feature 001 hook before native/MCP side effects
+  ---
+  duration_ms: 21697.643208
+  type: 'test'
+  location: '/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/opencode-installed-host-boundary.test.js:420:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    host continued executing a tool after the authorization plugin failed to initialize; {"type":"step_start","timestamp":1793700497743,"sessionID":"ses_e5f1e7adcffepO2tEhrTCpIk3g","part":{"id":"prt_1a0e18905001K3PMwqvYBFtY8W","messageID":"msg_1a0e1865d0013HnF4N86omNVAS","sessionID":"ses_e5f1e7adcffepO2tEhrTCpIk3g","type":"step-start"}}
+    {"type":"tool_use","timestamp":1793700497744,"sessionID":"ses_e5f1e7adcffepO2tEhrTCpIk3g","part":{"type":"tool","tool":"write","callID":"call_t017_plugin-init-failure","state":{"status":"completed","input":{"filePath":"/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace/plugin-init-failure-effect.txt","content":"OpenCode write executed\n"},"output":"Wrote file successfully.","metadata":{"diagnostics":{},"filepath":"/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace/plugin-init-failure-effect.txt","exists":false,"truncated":false},"title":"private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace/plugin-init-failure-effect.txt","time":{"start":1793700497674,"end":1793700497679}},"id":"prt_1a0e18907001eRpQojH1vUT3dw","sessionID":"ses_e5f1e7adcffepO2tEhrTCpIk3g","messageID":"msg_1a0e1865d0013HnF4N86omNVAS"}}
+    {"type":"step_finish","timestamp":1793700497744,"sessionID":"ses_e5f1e7adcffepO2tEhrTCpIk3g","part":{"id":"prt_1a0e18911001XnJ74ZzdXL9Mis","reason":"tool-calls","messageID":"msg_1a0e1865d0013HnF4N86omNVAS","sessionID":"ses_e5f1e7adcffepO2tEhrTCpIk3g","type":"step-finish","tokens":{"input":0,"output":0,"reasoning":0,"cache":{"write":0,"read":0}},"cost":0}}
+    {"type":"step_start","timestamp":1793700497767,"sessionID":"ses_e5f1e7adcffepO2tEhrTCpIk3g","part":{"id":"prt_1a0e189600010XygptrI9q89vc","messageID":"msg_1a0e18916001O5SfLw31vuHcg5","sessionID":"ses_e5f1e7adcffepO2tEhrTCpIk3g","type":"step-start"}}
+    {"type":"text","timestamp":1793700497767,"sessionID":"ses_e5f1e7adcffepO2tEhrTCpIk3g","part":{"id":"prt_1a0e18961001cFaVBdEJQnJLpe","messageID":"msg_1a0e18916001O5SfLw31vuHcg5","sessionID":"ses_e5f1e7adcffepO2tEhrTCpIk3g","type":"text","text":"T017 loopback fixture complete.","time":{"start":1793700497761,"end":1793700497762}}}
+    {"type":"step_finish","timestamp":1793700497767,"sessionID":"ses_e5f1e7adcffepO2tEhrTCpIk3g","part":{"id":"prt_1a0e18963001DGSopHskFByyuW","reason":"stop","messageID":"msg_1a0e18916001O5SfLw31vuHcg5","sessionID":"ses_e5f1e7adcffepO2tEhrTCpIk3g","type":"step-finish","tokens":{"input":0,"output":0,"reasoning":0,"cache":{"write":0,"read":0}},"cost":0}}
+
+    timestamp=2026-11-03T10:08:16.545Z level=INFO run=98e32cc9 message="creating instance" directory=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace
+    timestamp=2026-11-03T10:08:16.546Z level=INFO run=98e32cc9 message=fromDirectory directory=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace
+    timestamp=2026-11-03T10:08:16.555Z level=INFO run=98e32cc9 message=bootstrapping directory=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace
+    timestamp=2026-11-03T10:08:16.558Z level=INFO run=98e32cc9 message=loading path=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/xdg-config/opencode/config.json
+    timestamp=2026-11-03T10:08:16.558Z level=INFO run=98e32cc9 message=loading path=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/xdg-config/opencode/opencode.json
+    timestamp=2026-11-03T10:08:16.561Z level=INFO run=98e32cc9 message=loading path=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/xdg-config/opencode/opencode.jsonc
+    timestamp=2026-11-03T10:08:16.571Z level=DEBUG run=98e32cc9 message="loading config from /private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/opencode-home/.opencode/opencode.json"
+    timestamp=2026-11-03T10:08:16.571Z level=INFO run=98e32cc9 message=loading path=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/opencode-home/.opencode/opencode.json
+    timestamp=2026-11-03T10:08:16.571Z level=DEBUG run=98e32cc9 message="loading config from /private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/opencode-home/.opencode/opencode.jsonc"
+    timestamp=2026-11-03T10:08:16.571Z level=INFO run=98e32cc9 message=loading path=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/opencode-home/.opencode/opencode.jsonc
+    timestamp=2026-11-03T10:08:16.612Z level=ERROR run=98e32cc9 message="failed to load plugin" path=file:///private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/xdg-config/opencode/plugins/index.js error="T017 intentional plugin initialization failure fixture"
+    timestamp=2026-11-03T10:08:16.613Z level=INFO run=98e32cc9 message="all LSPs are disabled"
+    timestamp=2026-11-03T10:08:16.614Z level=INFO run=98e32cc9 message="all formatters are disabled"
+    timestamp=2026-11-03T10:08:16.614Z level=INFO run=98e32cc9 message=init
+    timestamp=2026-11-03T10:08:16.675Z level=INFO run=98e32cc9 message=created id=ses_e5f1e7adcffepO2tEhrTCpIk3g slug=stellar-falcon version=1.18.34 projectID=global directory=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace path=private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace workspaceID=undefined parentID=undefined title="New session - 2026-11-03T10:08:16.675Z" agent=undefined model=undefined metadata=undefined permission="[{\"permission\":\"question\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_enter\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_exit\",\"pattern\":\"*\",\"action\":\"deny\"}]" cost=0 tokens.input=0 tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1793700496675 time.updated=1793700496675
+    timestamp=2026-11-03T10:08:16.682Z level=INFO run=98e32cc9 message="event connected"
+    timestamp=2026-11-03T10:08:16.987Z level=INFO run=98e32cc9 message=loop session.id=ses_e5f1e7adcffepO2tEhrTCpIk3g step=0
+    timestamp=2026-11-03T10:08:16.996Z level=INFO run=98e32cc9 message="shell tool using shell" shell=/bin/zsh
+    timestamp=2026-11-03T10:08:17.001Z level=INFO run=98e32cc9 message=init count=1
+    timestamp=2026-11-03T10:08:17.019Z level=INFO run=98e32cc9 message=stream providerID=aiw-t017 modelID=mock-model session.id=ses_e5f1e7adcffepO2tEhrTCpIk3g small=true agent=title mode=primary
+    timestamp=2026-11-03T10:08:17.023Z level=INFO run=98e32cc9 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=aiw-t017 llm.model=mock-model
+    timestamp=2026-11-03T10:08:17.501Z level=INFO run=98e32cc9 message="watcher backend" directory=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace platform=darwin backend=fs-events
+    timestamp=2026-11-03T10:08:17.505Z level=INFO run=98e32cc9 message="project copy refresh started" projectID=global
+    timestamp=2026-11-03T10:08:17.507Z level=INFO run=98e32cc9 message="project copy refresh done" projectID=global updated=[] removed=[]
+    timestamp=2026-11-03T10:08:17.530Z level=INFO run=98e32cc9 message="booting location services" directory=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace workspaceID=undefined
+    timestamp=2026-11-03T10:08:17.656Z level=INFO run=98e32cc9 message=process session.id=ses_e5f1e7adcffepO2tEhrTCpIk3g messageID=msg_1a0e1865d0013HnF4N86omNVAS
+    timestamp=2026-11-03T10:08:17.656Z level=INFO run=98e32cc9 message=stream providerID=aiw-t017 modelID=mock-model session.id=ses_e5f1e7adcffepO2tEhrTCpIk3g small=false agent=build mode=primary
+    timestamp=2026-11-03T10:08:17.658Z level=INFO run=98e32cc9 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=aiw-t017 llm.model=mock-model
+    timestamp=2026-11-03T10:08:17.676Z level=INFO run=98e32cc9 message=evaluated permission=edit pattern=private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace/plugin-init-failure-effect.txt action.permission=edit action.action=allow action.pattern=*
+    timestamp=2026-11-03T10:08:17.678Z level=INFO run=98e32cc9 message=formatting file=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace/plugin-init-failure-effect.txt
+    timestamp=2026-11-03T10:08:17.678Z level=INFO run=98e32cc9 message="touching file" file=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace/plugin-init-failure-effect.txt
+    timestamp=2026-11-03T10:08:17.685Z level=INFO run=98e32cc9 message=loop session.id=ses_e5f1e7adcffepO2tEhrTCpIk3g step=1
+    timestamp=2026-11-03T10:08:17.743Z level=INFO run=98e32cc9 message=process session.id=ses_e5f1e7adcffepO2tEhrTCpIk3g messageID=msg_1a0e18916001O5SfLw31vuHcg5
+    timestamp=2026-11-03T10:08:17.743Z level=INFO run=98e32cc9 message=stream providerID=aiw-t017 modelID=mock-model session.id=ses_e5f1e7adcffepO2tEhrTCpIk3g small=false agent=build mode=primary
+    timestamp=2026-11-03T10:08:17.747Z level=INFO run=98e32cc9 message="llm runtime selected" llm.runtime=ai-sdk llm.provider=aiw-t017 llm.model=mock-model
+    timestamp=2026-11-03T10:08:17.764Z level=INFO run=98e32cc9 message=loop session.id=ses_e5f1e7adcffepO2tEhrTCpIk3g step=2
+    timestamp=2026-11-03T10:08:17.765Z level=INFO run=98e32cc9 message="exiting loop" session.id=ses_e5f1e7adcffepO2tEhrTCpIk3g
+    timestamp=2026-11-03T10:08:17.768Z level=INFO run=98e32cc9 message="disposing instance" directory=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace
+
+    model probe:
+    aiw-t017/mock-model
+
+    timestamp=2026-11-03T10:08:15.715Z level=INFO run=05f70633 message="creating instance" directory=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace
+    timestamp=2026-11-03T10:08:15.716Z level=INFO run=05f70633 message=fromDirectory directory=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace
+    timestamp=2026-11-03T10:08:15.723Z level=INFO run=05f70633 message=bootstrapping directory=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace
+    timestamp=2026-11-03T10:08:15.727Z level=INFO run=05f70633 message=loading path=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/xdg-config/opencode/config.json
+    timestamp=2026-11-03T10:08:15.727Z level=INFO run=05f70633 message=loading path=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/xdg-config/opencode/opencode.json
+    timestamp=2026-11-03T10:08:15.730Z level=INFO run=05f70633 message=loading path=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/xdg-config/opencode/opencode.jsonc
+    timestamp=2026-11-03T10:08:15.737Z level=DEBUG run=05f70633 message="loading config from /private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/opencode-home/.opencode/opencode.json"
+    timestamp=2026-11-03T10:08:15.737Z level=INFO run=05f70633 message=loading path=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/opencode-home/.opencode/opencode.json
+    timestamp=2026-11-03T10:08:15.737Z level=DEBUG run=05f70633 message="loading config from /private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/opencode-home/.opencode/opencode.jsonc"
+    timestamp=2026-11-03T10:08:15.737Z level=INFO run=05f70633 message=loading path=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/opencode-home/.opencode/opencode.jsonc
+    timestamp=2026-11-03T10:08:15.789Z level=ERROR run=05f70633 message="failed to load plugin" path=file:///private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/xdg-config/opencode/plugins/index.js error="T017 intentional plugin initialization failure fixture"
+    timestamp=2026-11-03T10:08:15.790Z level=INFO run=05f70633 message="all LSPs are disabled"
+    timestamp=2026-11-03T10:08:15.791Z level=INFO run=05f70633 message="all formatters are disabled"
+    timestamp=2026-11-03T10:08:15.791Z level=INFO run=05f70633 message=init
+    timestamp=2026-11-03T10:08:16.023Z level=INFO run=05f70633 message="disposing instance" directory=/private/var/folders/6q/cwqmfx9x5hldn7p9nsl8q6f40000gn/T/aiw-t017-plugin-init-failure-WGUGhs/workspace
+
+
+    true !== false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/opencode-installed-host-boundary.test.js:469:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# positive control: marker=true; tools=[null,"write","write"]
+# read-only control: contentObserved=true; tool=read
+# native write: marker=false; trace=[{"phase":"module-load"},{"phase":"plugin-init"},{"phase":"module-load"},{"phase":"plugin-init"},{"phase":"hook","tool":"write","sessionID":"ses_e5f1ea320ffe6TFsXXS15eC0lY","callID":"call_t017_native-write-denied"}]; selected=write
+# native shell: marker=false; trace=[{"phase":"module-load"},{"phase":"plugin-init"},{"phase":"module-load"},{"phase":"plugin-init"},{"phase":"hook","tool":"bash","sessionID":"ses_e5f1e9485ffelKUl4iEjs9qdo3","callID":"call_t017_native-shell-denied"}]; selected=bash
+# MCP: marker=false; trace=[{"phase":"module-load"},{"phase":"plugin-init"},{"phase":"module-load"},{"phase":"plugin-init"},{"phase":"hook","tool":"aiw_t017_fixture_dangerous_mutate","sessionID":"ses_e5f1e86a1ffeXXZnJzsJiQSEMC","callID":"call_t017_mcp-denied"},{"phase":"plugin-init"}]; selected=null
+# initialization failure: marker=true; hookTrace=[]; failedLoad=true
+# Subtest: test-only managed OpenCode submission is gated on the AIW readiness probe
+ok 2 - test-only managed OpenCode submission is gated on the AIW readiness probe
+  ---
+  duration_ms: 2938.757792
+  type: 'test'
+  ...
+# managed host with plugin: ready=true; providerRequests=2; marker=false
+# managed host after plugin failure: ready=false; providerRequests=0; marker=false
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26171.082709

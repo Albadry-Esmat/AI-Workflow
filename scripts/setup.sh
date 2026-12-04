@@ -70,7 +70,7 @@ if [[ "$FAIL" -gt 0 ]]; then
 fi
 
 # ── 2. Project-local Python toolchain (LAZY) ───────────────────────────────────
-header "Setting up project-local Python environment (lazy — validation only)"
+header "Setting up project-local Python environment (optional validation packages)"
 
 VENV="$ROOT/.venv"
 if ! command -v python3 &>/dev/null; then

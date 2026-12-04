@@ -1,0 +1,77 @@
+TAP version 13
+# Subtest: kernel mutex keeps one private inode and releases on callback success, throw and promise settlement
+ok 1 - kernel mutex keeps one private inode and releases on callback success, throw and promise settlement
+  ---
+  duration_ms: 146.139
+  type: 'test'
+  ...
+# Subtest: a live old lock is never stolen and killing its actual owner releases it without deleting the inode
+ok 2 - a live old lock is never stolen and killing its actual owner releases it without deleting the inode
+  ---
+  duration_ms: 584.974959
+  type: 'test'
+  ...
+# Subtest: separate writers serialize actual state updates through the same kernel inode
+ok 3 - separate writers serialize actual state updates through the same kernel inode
+  ---
+  duration_ms: 368.902916
+  type: 'test'
+  ...
+# Subtest: malformed locks, legacy directories and invalid waits never execute a critical section
+ok 4 - malformed locks, legacy directories and invalid waits never execute a critical section
+  ---
+  duration_ms: 6.621167
+  type: 'test'
+  ...
+# Subtest: durable exact events survive handle loss and repair after expiry without granting another execution
+ok 5 - durable exact events survive handle loss and repair after expiry without granting another execution
+  ---
+  duration_ms: 310.913625
+  type: 'test'
+  ...
+# Subtest: matching torn bytes repair atomically, conflicting bytes and missing consumption never do
+ok 6 - matching torn bytes repair atomically, conflicting bytes and missing consumption never do
+  ---
+  duration_ms: 300.761667
+  type: 'test'
+  ...
+# Subtest: a protected head without the exact signed candidate cannot invent missing journal data
+ok 7 - a protected head without the exact signed candidate cannot invent missing journal data
+  ---
+  duration_ms: 233.089667
+  type: 'test'
+  ...
+# Subtest: multiple exact missing events and simultaneous repairs reconstruct only the protected chain
+ok 8 - multiple exact missing events and simultaneous repairs reconstruct only the protected chain
+  ---
+  duration_ms: 377.048916
+  type: 'test'
+  ...
+# Subtest: actual killed writers leave recoverable pending events, including a torn append under the kernel lock
+    # Subtest: after-commit
+    ok 1 - after-commit
+      ---
+      duration_ms: 556.3775
+      type: 'test'
+      ...
+    # Subtest: torn
+    ok 2 - torn
+      ---
+      duration_ms: 485.172208
+      type: 'test'
+      ...
+    1..2
+ok 9 - actual killed writers leave recoverable pending events, including a torn append under the kernel lock
+  ---
+  duration_ms: 1042.025583
+  type: 'test'
+  ...
+1..9
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2438.877417

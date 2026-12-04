@@ -1,0 +1,16 @@
+{
+  "contract_type": "adapter-registration",
+  "contract_version": "1.0.0",
+  "registration_id": "ADR-0123456789abcdef",
+  "adapter_id": "fixture-codex-container",
+  "adapter_version": "1.0.0",
+  "publisher_id": "fixture-runtime",
+  "image_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "tools": ["read", "plan"],
+  "sandbox_profile": "docker-locked-down-v1",
+  "workspace_policy": "canonical-no-follow-v1",
+  "issuer_key_id": "fixture-kms-adapter",
+  "issued_at": "2030-01-01T00:00:00.000Z",
+  "expires_at": "2030-01-01T00:05:00.000Z",
+  "signature": "c2lnbmF0dXJl"
+}

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 'use strict';
 // Native runtime review commands (P3 matrix) — the runtime's own reviewer with its
-// own auth. Read-only by construction (reviews, never edits). Gateway-wrapped,
-// trace-recorded with latency. Fail-closed on unauthenticated runtimes.
+// own auth. Routes remain blocked until their actual tool boundaries are
+// verified; a review command alone does not establish read-only behavior.
 // Supported: codex (`codex review --base/--uncommitted`), claude (`ultrareview`).
 const { spawnSync } = require('node:child_process');
 const checkpointer = require('./checkpointer');
@@ -24,6 +24,8 @@ const RUNNERS = {
 };
 
 function nativeReview(threadId, { adapter = 'codex', target = 'uncommitted', cwd = null } = {}) {
+  try { require('./control-plane/route-policy').assertRouteInvocable(`native-review-${adapter}`, { tool: 'read' }); }
+  catch (error) { return { denied: true, code: error.code, reason: error.message }; }
   if (!RUNNERS[adapter]) return { failed: true, reason: `native review not implemented for: ${adapter}` };
   const auth = checkAuth(adapter);
   if (!auth.installed || !auth.authenticated) {

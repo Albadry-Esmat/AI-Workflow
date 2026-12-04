@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/execution/launcher-attestation.schema.json",
+  "title": "AI-Workflow Launcher Attestation",
+  "description": "Signed provenance from a trusted launcher. Schema validity alone never establishes trust.",
+  "type": "object", "additionalProperties": false,
+  "required": ["contract_type", "contract_version", "attestation_id", "issuer_id", "issuer_key_id", "run_id", "task_id", "execution_id", "agent_id", "agent_role", "source_sha", "workflow_hash", "issued_at", "expires_at", "nonce", "signature"],
+  "properties": {
+    "contract_type": { "const": "launcher-attestation", "type": "string" },
+    "contract_version": { "const": "1.0.0", "type": "string" },
+    "attestation_id": { "type": "string", "pattern": "^LAT-[0-9a-f]{16}$" },
+    "issuer_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "issuer_key_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "run_id": { "type": "string", "pattern": "^RUN-[0-9a-f]{12}$" },
+    "task_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]{1,99}$" },
+    "execution_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "agent_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "agent_role": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "source_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "workflow_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "nonce": { "type": "string", "pattern": "^[A-Za-z0-9_-]{16,256}$" },
+    "signature": { "type": "string", "pattern": "^[A-Za-z0-9+/]+={0,2}$", "maxLength": 4096 }
+  }
+}

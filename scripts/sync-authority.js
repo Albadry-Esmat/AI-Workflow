@@ -13,7 +13,7 @@ const yaml = require('js-yaml');
 const ROOT = path.resolve(__dirname, '..');
 const SRC = path.join(ROOT, 'skills', 'registry.authority.yaml');
 
-const REQUIRED_AGENTS = ['primary','analyzer','architect','planner','reviewer','gatekeeper','builder','tester','deployer','impact-analyzer','test-generator','recovery','documenter','doc-maintainer','data-engineer','api-designer','distributed-systems','cloud-platform','security-specialist','sre','github-reviewer','merge-gatekeeper','investigation','issue-manager'];
+const REQUIRED_AGENTS = ['primary','analyzer','architect','planner','reviewer','gatekeeper','builder','tester','deployer','impact-analyzer','test-generator','recovery','documenter','doc-maintainer','data-engineer','api-designer','distributed-systems','cloud-platform','security-specialist','sre','investigation'];
 
 function load() {
   if (!fs.existsSync(SRC)) {
@@ -42,7 +42,6 @@ function validate(doc) {
   if (!sod('reviewer').includes('never-gatekeeper')) errors.push('reviewer must declare never-gatekeeper');
   if (!sod('gatekeeper').includes('never-builder')) errors.push('gatekeeper must declare never-builder');
   if (!sod('security-specialist').includes('never-builder')) errors.push('security-specialist must declare never-builder (cannot gate own implementation)');
-  if (!sod('github-reviewer').includes('never-merger')) errors.push('github-reviewer must declare never-merger');
   if (doc.defaults?.routing_eligible !== false) errors.push('defaults.routing_eligible must be false (default deny for missing metadata)');
   return errors;
 }

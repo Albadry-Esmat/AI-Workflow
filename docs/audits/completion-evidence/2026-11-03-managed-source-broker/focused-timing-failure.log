@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: managed source broker reads the approved revision and returns only a persisted exact observation/receipt
+ok 1 - managed source broker reads the approved revision and returns only a persisted exact observation/receipt
+  ---
+  duration_ms: 3151.027084
+  type: 'test'
+  ...
+# Subtest: malformed tools/arguments and ungranted paths persist denial without output or reservation
+ok 2 - malformed tools/arguments and ungranted paths persist denial without output or reservation
+  ---
+  duration_ms: 1029.48775
+  type: 'test'
+  ...
+# Subtest: signed but wrong host/model/runtime/revision evidence, bad signatures and expired evidence cannot open a broker
+ok 3 - signed but wrong host/model/runtime/revision evidence, bad signatures and expired evidence cannot open a broker
+  ---
+  duration_ms: 579.078958
+  type: 'test'
+  ...
+# Subtest: revoked verifier evidence and an unavailable audit journal fail closed before a read
+ok 4 - revoked verifier evidence and an unavailable audit journal fail closed before a read
+  ---
+  duration_ms: 861.711
+  type: 'test'
+  ...
+# Subtest: one grant cannot change arguments after settlement and corrupt stored replies never become accepted output
+ok 5 - one grant cannot change arguments after settlement and corrupt stored replies never become accepted output
+  ---
+  duration_ms: 1085.019459
+  type: 'test'
+  ...
+# Subtest: UTF-8 BOM and binary results round-trip to the exact approved source bytes
+ok 6 - UTF-8 BOM and binary results round-trip to the exact approved source bytes
+  ---
+  duration_ms: 674.061875
+  type: 'test'
+  ...
+# Subtest: runtime revocation during dispatch or settlement withholds source bytes and blocks cached replies
+ok 7 - runtime revocation during dispatch or settlement withholds source bytes and blocks cached replies
+  ---
+  duration_ms: 495.603417
+  type: 'test'
+  ...
+# Subtest: one exact-event retry repairs a lost acknowledgement at each invocation boundary
+not ok 8 - one exact-event retry repairs a lost acknowledgement at each invocation boundary
+  ---
+  duration_ms: 901653.795333
+  type: 'test'
+  location: '/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/managed-source-broker.test.js:126:1'
+  failureType: 'testCodeFailure'
+  error: 'task grant is not valid at the task-start acceptance time'
+  code: 'TASK_GRANT_EXPIRED'
+  stack: |-
+    failure (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:37:17)
+    reduceEvent (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:343:15)
+    Object.appendEventProtected (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:705:3)
+    async managedSourceContext (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:81:53)
+    async TestContext.<anonymous> (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/managed-source-broker.test.js:128:15)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: competing broker handles cannot execute or settle the same grant twice
+ok 9 - competing broker handles cannot execute or settle the same grant twice
+  ---
+  duration_ms: 241.664875
+  type: 'test'
+  ...
+# Subtest: failed output persistence returns no content and cannot repeat an unresolved invocation
+ok 10 - failed output persistence returns no content and cannot repeat an unresolved invocation
+  ---
+  duration_ms: 192.920917
+  type: 'test'
+  ...
+# Subtest: managed MCP accepts only a real broker, authenticated loopback JSON requests and the declared tool
+ok 11 - managed MCP accepts only a real broker, authenticated loopback JSON requests and the declared tool
+  ---
+  duration_ms: 3367.889458
+  type: 'test'
+  ...
+# Subtest: immutable source ignores working-tree changes and replacement refs, and rejects traversal/symlinks
+ok 12 - immutable source ignores working-tree changes and replacement refs, and rejects traversal/symlinks
+  ---
+  duration_ms: 3362.26025
+  type: 'test'
+  ...
+# Subtest: source reader verifies actual Git object bytes and enforces the blob bound
+ok 13 - source reader verifies actual Git object bytes and enforces the blob bound
+  ---
+  duration_ms: 1615.62175
+  type: 'test'
+  ...
+# Subtest: malformed high-bit commit headers and tree modes cannot normalize into authorized Git syntax
+ok 14 - malformed high-bit commit headers and tree modes cannot normalize into authorized Git syntax
+  ---
+  duration_ms: 1128.749917
+  type: 'test'
+  ...
+# Subtest: missing promisor objects do not trigger network fetch, with an actual fetch positive control
+ok 15 - missing promisor objects do not trigger network fetch, with an actual fetch positive control
+  ---
+  duration_ms: 1066.213292
+  type: 'test'
+  ...
+# Subtest: broker artifacts are private, content-addressed, reusable and reject symlinks/corruption
+ok 16 - broker artifacts are private, content-addressed, reusable and reject symlinks/corruption
+  ---
+  duration_ms: 167.947791
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 15
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 911392.269208

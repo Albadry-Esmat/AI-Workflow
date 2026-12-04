@@ -1,0 +1,1391 @@
+
+== Canonical JSON ==
+canonical: all files byte-stable
+
+== Component regressions ==
+TAP version 13
+# Subtest: test-owned process groups do not survive a parent exit while retaining output handles
+ok 1 - test-owned process groups do not survive a parent exit while retaining output handles
+  ---
+  duration_ms: 1581.052958
+  type: 'test'
+  ...
+# Subtest: test runner timeout and output bounds stop execution and return a typed failure
+ok 2 - test runner timeout and output bounds stop execution and return a typed failure
+  ---
+  duration_ms: 130.563
+  type: 'test'
+  ...
+# Subtest: read-only grants derive authority only from verified reducer state and bind exact model, runtime, identity, SHA, tool and path
+ok 3 - read-only grants derive authority only from verified reducer state and bind exact model, runtime, identity, SHA, tool and path
+  ---
+  duration_ms: 47.165209
+  type: 'test'
+  ...
+# Subtest: grant signatures reject forged claims, identity substitution, and missing trust configuration
+ok 4 - grant signatures reject forged claims, identity substitution, and missing trust configuration
+  ---
+  duration_ms: 1.815958
+  type: 'test'
+  ...
+# Subtest: grants are single-use under a persistent consumption ledger
+ok 5 - grants are single-use under a persistent consumption ledger
+  ---
+  duration_ms: 43.572209
+  type: 'test'
+  ...
+# Subtest: mutating grants remain denied even when callers supply approval, workflow, identity, model, and runtime claims
+ok 6 - mutating grants remain denied even when callers supply approval, workflow, identity, model, and runtime claims
+  ---
+  duration_ms: 0.888833
+  type: 'test'
+  ...
+# Subtest: Cognito ID token and exact signed approval envelope verify through the R1 provider contract
+ok 7 - Cognito ID token and exact signed approval envelope verify through the R1 provider contract
+  ---
+  duration_ms: 6.757041
+  type: 'test'
+  ...
+# Subtest: Cognito verifier fails closed when token, JWKS, or signed approval verifier is unavailable
+ok 8 - Cognito verifier fails closed when token, JWKS, or signed approval verifier is unavailable
+  ---
+  duration_ms: 3.9715
+  type: 'test'
+  ...
+# Subtest: Cognito verifier rejects malformed, forged, wrong-algorithm, and unknown-key tokens
+    # Subtest: malformed token
+    ok 1 - malformed token
+      ---
+      duration_ms: 0.394792
+      type: 'test'
+      ...
+    # Subtest: forged signature
+    ok 2 - forged signature
+      ---
+      duration_ms: 0.430083
+      type: 'test'
+      ...
+    # Subtest: wrong algorithm
+    ok 3 - wrong algorithm
+      ---
+      duration_ms: 0.448959
+      type: 'test'
+      ...
+    # Subtest: unknown key
+    ok 4 - unknown key
+      ---
+      duration_ms: 0.185625
+      type: 'test'
+      ...
+    1..4
+ok 9 - Cognito verifier rejects malformed, forged, wrong-algorithm, and unknown-key tokens
+  ---
+  duration_ms: 4.417458
+  type: 'test'
+  ...
+# Subtest: Cognito verifier enforces issuer, audience, token use, token age, authentication age, groups, and auth context
+    # Subtest: issuer
+    ok 1 - issuer
+      ---
+      duration_ms: 0.666958
+      type: 'test'
+      ...
+    # Subtest: audience
+    ok 2 - audience
+      ---
+      duration_ms: 0.827542
+      type: 'test'
+      ...
+    # Subtest: token use
+    ok 3 - token use
+      ---
+      duration_ms: 0.638333
+      type: 'test'
+      ...
+    # Subtest: expiry
+    ok 4 - expiry
+      ---
+      duration_ms: 0.554542
+      type: 'test'
+      ...
+    # Subtest: future issuance
+    ok 5 - future issuance
+      ---
+      duration_ms: 0.507875
+      type: 'test'
+      ...
+    # Subtest: stale token
+    ok 6 - stale token
+      ---
+      duration_ms: 0.60875
+      type: 'test'
+      ...
+    # Subtest: stale authentication
+    ok 7 - stale authentication
+      ---
+      duration_ms: 0.458791
+      type: 'test'
+      ...
+    # Subtest: ineligible group
+    ok 8 - ineligible group
+      ---
+      duration_ms: 9.802708
+      type: 'test'
+      ...
+    # Subtest: missing required auth context
+    ok 9 - missing required auth context
+      ---
+      duration_ms: 0.552791
+      type: 'test'
+      ...
+    1..9
+ok 10 - Cognito verifier enforces issuer, audience, token use, token age, authentication age, groups, and auth context
+  ---
+  duration_ms: 15.228458
+  type: 'test'
+  ...
+# Subtest: Cognito verifier binds token subject, jti, groups, authentication context, and evidence lifetime
+    # Subtest: subject
+    ok 1 - subject
+      ---
+      duration_ms: 0.303375
+      type: 'test'
+      ...
+    # Subtest: assertion id
+    ok 2 - assertion id
+      ---
+      duration_ms: 0.134292
+      type: 'test'
+      ...
+    # Subtest: groups
+    ok 3 - groups
+      ---
+      duration_ms: 0.118292
+      type: 'test'
+      ...
+    # Subtest: authentication context
+    ok 4 - authentication context
+      ---
+      duration_ms: 0.113875
+      type: 'test'
+      ...
+    # Subtest: approval expiry beyond token
+    ok 5 - approval expiry beyond token
+      ---
+      duration_ms: 0.105125
+      type: 'test'
+      ...
+    1..5
+ok 11 - Cognito verifier binds token subject, jti, groups, authentication context, and evidence lifetime
+  ---
+  duration_ms: 9.543667
+  type: 'test'
+  ...
+# Subtest: Cognito verifier rejects mismatched evidence bindings before external signature verification
+ok 12 - Cognito verifier rejects mismatched evidence bindings before external signature verification
+  ---
+  duration_ms: 0.113375
+  type: 'test'
+  ...
+# Subtest: every registered execution contract has a valid schema and fixture
+ok 13 - every registered execution contract has a valid schema and fixture
+  ---
+  duration_ms: 414.505416
+  type: 'test'
+  ...
+# Subtest: every invalid execution fixture is rejected by its registered schema
+ok 14 - every invalid execution fixture is rejected by its registered schema
+  ---
+  duration_ms: 16.27
+  type: 'test'
+  ...
+# Subtest: control-plane contracts reject unknown fields and unsafe grants
+ok 15 - control-plane contracts reject unknown fields and unsafe grants
+  ---
+  duration_ms: 0.800167
+  type: 'test'
+  ...
+# Subtest: route registry validates and covers configured runtime, dispatcher, and MCP routes
+ok 16 - route registry validates and covers configured runtime, dispatcher, and MCP routes
+  ---
+  duration_ms: 11.022375
+  type: 'test'
+  ...
+# Subtest: DynamoDB adapter is opt-in and rejects incomplete/untrusted configuration
+ok 17 - DynamoDB adapter is opt-in and rejects incomplete/untrusted configuration
+  ---
+  duration_ms: 0.698292
+  type: 'test'
+  ...
+# Subtest: atomic head transaction supports concurrency, exact retry, and rejects rollback/conflicting append
+ok 18 - atomic head transaction supports concurrency, exact retry, and rejects rollback/conflicting append
+  ---
+  duration_ms: 2.478625
+  type: 'test'
+  ...
+# Subtest: lost append response is resolved by strong read only when exact signed head was committed
+ok 19 - lost append response is resolved by strong read only when exact signed head was committed
+  ---
+  duration_ms: 0.34775
+  type: 'test'
+  ...
+# Subtest: single-use consumption is atomic under concurrency and lost response fails closed
+ok 20 - single-use consumption is atomic under concurrency and lost response fails closed
+  ---
+  duration_ms: 0.632334
+  type: 'test'
+  ...
+# Subtest: nonce consumption hashes the nonce and rejects replay, malformed input, and provider failure
+ok 21 - nonce consumption hashes the nonce and rejects replay, malformed input, and provider failure
+  ---
+  duration_ms: 0.480667
+  type: 'test'
+  ...
+# Subtest: malformed protected-state reads and signer binding failures are rejected
+ok 22 - malformed protected-state reads and signer binding failures are rejected
+  ---
+  duration_ms: 1.724375
+  type: 'test'
+  ...
+# Subtest: evidence references require exact subject, unexpired freshness, and matching immutable bytes
+ok 23 - evidence references require exact subject, unexpired freshness, and matching immutable bytes
+  ---
+  duration_ms: 3.203333
+  type: 'test'
+  ...
+# Subtest: stale, future-dated, and malformed freshness intervals fail closed
+ok 24 - stale, future-dated, and malformed freshness intervals fail closed
+  ---
+  duration_ms: 0.481125
+  type: 'test'
+  ...
+# Subtest: intent identity binds exact arguments, grant and decision without conferring execution authority
+ok 25 - intent identity binds exact arguments, grant and decision without conferring execution authority
+  ---
+  duration_ms: 6.987625
+  type: 'test'
+  ...
+# Subtest: signed historical v1 events replay explicitly but cannot introduce lifecycle events or unknown versions
+ok 26 - signed historical v1 events replay explicitly but cannot introduce lifecycle events or unknown versions
+  ---
+  duration_ms: 45.613125
+  type: 'test'
+  ...
+# Subtest: journal settles an exact observed invocation and rejects receipt substitutions or a second effect
+ok 27 - journal settles an exact observed invocation and rejects receipt substitutions or a second effect
+  ---
+  duration_ms: 250.782708
+  type: 'test'
+  ...
+# Subtest: before-dispatch abort is terminal and cannot release the consumed grant for another operation
+ok 28 - before-dispatch abort is terminal and cannot release the consumed grant for another operation
+  ---
+  duration_ms: 131.095959
+  type: 'test'
+  ...
+# Subtest: settled failed invocation cannot become task success
+ok 29 - settled failed invocation cannot become task success
+  ---
+  duration_ms: 111.962125
+  type: 'test'
+  ...
+# Subtest: settled timed_out invocation cannot become task success
+ok 30 - settled timed_out invocation cannot become task success
+  ---
+  duration_ms: 130.735083
+  type: 'test'
+  ...
+# Subtest: settled cancelled invocation cannot become task success
+ok 31 - settled cancelled invocation cannot become task success
+  ---
+  duration_ms: 180.9975
+  type: 'test'
+  ...
+# Subtest: output digest is content-addressed in the exact receipt evidence and malformed objects cannot poison replay
+ok 32 - output digest is content-addressed in the exact receipt evidence and malformed objects cannot poison replay
+  ---
+  duration_ms: 112.29975
+  type: 'test'
+  ...
+# Subtest: producer interruption after a disposable effect requires reconciliation and blocks blind retry
+ok 33 - producer interruption after a disposable effect requires reconciliation and blocks blind retry
+  ---
+  duration_ms: 107.764292
+  type: 'test'
+  ...
+# Subtest: journal rejects wrong actors, substituted grants/decisions, expired leases and malformed observations
+ok 34 - journal rejects wrong actors, substituted grants/decisions, expired leases and malformed observations
+  ---
+  duration_ms: 69.054
+  type: 'test'
+  ...
+# Subtest: separate processes cannot prepare two invocation identities for one consumed grant
+ok 35 - separate processes cannot prepare two invocation identities for one consumed grant
+  ---
+  duration_ms: 189.487084
+  type: 'test'
+  ...
+# Subtest: experimental profile requires private contained roots and explicit executable/network scope
+ok 36 - experimental profile requires private contained roots and explicit executable/network scope
+  ---
+  duration_ms: 8.390208
+  type: 'test'
+  ...
+# Subtest: native macOS confinement enforces real file, symlink, subprocess inheritance and exact loopback effects
+ok 37 - native macOS confinement enforces real file, symlink, subprocess inheritance and exact loopback effects
+  ---
+  duration_ms: 128.482333
+  type: 'test'
+  ...
+# Subtest: pinned installed OpenCode starts inside the experimental confined capsule
+ok 38 - pinned installed OpenCode starts inside the experimental confined capsule # SKIP
+  ---
+  duration_ms: 0.341333
+  type: 'test'
+  ...
+# Subtest: confined Node cannot read a disposable sibling environment through native sysctl
+ok 39 - confined Node cannot read a disposable sibling environment through native sysctl # SKIP
+  ---
+  duration_ms: 0.10225
+  type: 'test'
+  ...
+# Subtest: actual native write stays confined with the OpenCode boundary plugin absent or broken
+ok 40 - actual native write stays confined with the OpenCode boundary plugin absent or broken # SKIP
+  ---
+  duration_ms: 0.217125
+  type: 'test'
+  ...
+# (node:2650) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.opencode/plugins/feature-001-boundary.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.opencode/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Normal Task classification creates only a single-task correlation, never a compiled DAG
+ok 41 - Normal Task classification creates only a single-task correlation, never a compiled DAG
+  ---
+  duration_ms: 1.093208
+  type: 'test'
+  ...
+# Subtest: Normal Task privileged invocation produces a correlated denial without calling a runtime
+ok 42 - Normal Task privileged invocation produces a correlated denial without calling a runtime
+  ---
+  duration_ms: 0.189541
+  type: 'test'
+  ...
+# Subtest: Normal Task dispatch records its route, decision, and correlation through the shared runtime boundary
+ok 43 - Normal Task dispatch records its route, decision, and correlation through the shared runtime boundary
+  ---
+  duration_ms: 105.121583
+  type: 'test'
+  ...
+# Subtest: unclassified Normal Task invocation persists its submission and correlated denial without inventing a route disposition
+ok 44 - unclassified Normal Task invocation persists its submission and correlated denial without inventing a route disposition
+  ---
+  duration_ms: 26.350375
+  type: 'test'
+  ...
+# Subtest: unclassified Normal Task routes are returned as correlated denials and native tool calls are denied at the route boundary
+ok 45 - unclassified Normal Task routes are returned as correlated denials and native tool calls are denied at the route boundary
+  ---
+  duration_ms: 4.186417
+  type: 'test'
+  ...
+# Subtest: managed OpenCode readiness requires the exact version and registered AIW boundary canary
+ok 46 - managed OpenCode readiness requires the exact version and registered AIW boundary canary
+  ---
+  duration_ms: 51.331458
+  type: 'test'
+  ...
+# Subtest: missing canary, unhealthy host, or mismatched version fails readiness using only GET requests
+ok 47 - missing canary, unhealthy host, or mismatched version fails readiness using only GET requests
+  ---
+  duration_ms: 11.96725
+  type: 'test'
+  ...
+# Subtest: readiness probe rejects non-loopback endpoints and missing credentials before network access
+ok 48 - readiness probe rejects non-loopback endpoints and missing credentials before network access
+  ---
+  duration_ms: 0.188458
+  type: 'test'
+  ...
+# Subtest: installed OpenCode 1.18.34 enforces the real Feature 001 hook before native/MCP side effects
+ok 49 - installed OpenCode 1.18.34 enforces the real Feature 001 hook before native/MCP side effects # SKIP
+  ---
+  duration_ms: 0.473417
+  type: 'test'
+  ...
+# Subtest: test-only managed OpenCode submission is gated on the AIW readiness probe
+ok 50 - test-only managed OpenCode submission is gated on the AIW readiness probe # SKIP
+  ---
+  duration_ms: 0.079584
+  type: 'test'
+  ...
+# Subtest: producer attribution requires an exact journal receipt, identity and current revision
+ok 51 - producer attribution requires an exact journal receipt, identity and current revision
+  ---
+  duration_ms: 280.220959
+  type: 'test'
+  ...
+# Subtest: R4 atomically advances a protected head, recovers an interrupted retry, and rejects a conflicting writer
+ok 52 - R4 atomically advances a protected head, recovers an interrupted retry, and rejects a conflicting writer
+  ---
+  duration_ms: 17.353875
+  type: 'test'
+  ...
+# Subtest: R4 reducer append recovers a lost provider response and concurrent exact-event retry
+ok 53 - R4 reducer append recovers a lost provider response and concurrent exact-event retry
+  ---
+  duration_ms: 50.252667
+  type: 'test'
+  ...
+# Subtest: R4 rejects a rolled-back journal prefix during protected replay and preserves canonical replay
+ok 54 - R4 rejects a rolled-back journal prefix during protected replay and preserves canonical replay
+  ---
+  duration_ms: 3.04275
+  type: 'test'
+  ...
+# Subtest: R4 reducer protected append rejects local suffix deletion and replays exact signed events
+ok 55 - R4 reducer protected append rejects local suffix deletion and replays exact signed events
+  ---
+  duration_ms: 35.514041
+  type: 'test'
+  ...
+# Subtest: R4 atomically consumes protected grants and verified decisions exactly once
+ok 56 - R4 atomically consumes protected grants and verified decisions exactly once
+  ---
+  duration_ms: 1.659583
+  type: 'test'
+  ...
+# Subtest: GitHub OIDC verifies signature and binds exact repository, workflow, environment, audience, and execution
+ok 57 - GitHub OIDC verifies signature and binds exact repository, workflow, environment, audience, and execution
+  ---
+  duration_ms: 7.456208
+  type: 'test'
+  ...
+# Subtest: OIDC supports an exact immutable GitHub repository subject without weakening repository bindings
+ok 58 - OIDC supports an exact immutable GitHub repository subject without weakening repository bindings
+  ---
+  duration_ms: 2.253125
+  type: 'test'
+  ...
+# Subtest: OIDC rejects wrong issuer, audience, subject, repository, workflow, environment, expiry, and signature
+ok 59 - OIDC rejects wrong issuer, audience, subject, repository, workflow, environment, expiry, and signature
+  ---
+  duration_ms: 5.67025
+  type: 'test'
+  ...
+# Subtest: OIDC fails closed when disabled, unconfigured, JWKS unavailable, or configuration is ambiguous
+ok 60 - OIDC fails closed when disabled, unconfigured, JWKS unavailable, or configuration is ambiguous
+  ---
+  duration_ms: 0.610917
+  type: 'test'
+  ...
+# Subtest: KMS adapter signs canonical raw bytes with Ed25519 and verifies evidence against the pinned registry
+ok 61 - KMS adapter signs canonical raw bytes with Ed25519 and verifies evidence against the pinned registry
+  ---
+  duration_ms: 4.58475
+  type: 'test'
+  ...
+# Subtest: KMS signer composes with protected journal-head anchor contract
+ok 62 - KMS signer composes with protected journal-head anchor contract
+  ---
+  duration_ms: 0.907542
+  type: 'test'
+  ...
+# Subtest: KMS provider rejects tampered registry, revoked keys, unavailable signer, and invalid signatures
+ok 63 - KMS provider rejects tampered registry, revoked keys, unavailable signer, and invalid signatures
+  ---
+  duration_ms: 0.723917
+  type: 'test'
+  ...
+# Subtest: production provider has no implicit SDK or credential discovery dependency
+ok 64 - production provider has no implicit SDK or credential discovery dependency
+  ---
+  duration_ms: 0.11725
+  type: 'test'
+  ...
+# Subtest: recovery is bounded, fails closed, preserves budget, and resumes only from a checkpoint reference
+ok 65 - recovery is bounded, fails closed, preserves budget, and resumes only from a checkpoint reference
+  ---
+  duration_ms: 1.486584
+  type: 'test'
+  ...
+# Subtest: a matching local checkpoint is only a compatibility candidate and cannot authorize resume
+ok 66 - a matching local checkpoint is only a compatibility candidate and cannot authorize resume
+  ---
+  duration_ms: 7.518541
+  type: 'test'
+  ...
+# Subtest: checkpoint resume requires a fresh protected proof bound to the verified journal head and remaining budget
+ok 67 - checkpoint resume requires a fresh protected proof bound to the verified journal head and remaining budget
+  ---
+  duration_ms: 33.850916
+  type: 'test'
+  ...
+# Subtest: read projections expose state summaries and validated evidence refs without mutating replay state
+ok 68 - read projections expose state summaries and validated evidence refs without mutating replay state
+  ---
+  duration_ms: 0.529542
+  type: 'test'
+  ...
+# (node:2665) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.opencode/plugins/feature-001-boundary.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/.opencode/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: unknown and blocked runtime routes fail closed before tool execution
+ok 69 - unknown and blocked runtime routes fail closed before tool execution
+  ---
+  duration_ms: 3.915083
+  type: 'test'
+  ...
+# Subtest: legacy dispatchers reject work before adapter or worker launch
+ok 70 - legacy dispatchers reject work before adapter or worker launch
+  ---
+  duration_ms: 57.954375
+  type: 'test'
+  ...
+# Subtest: read-only live-dispatch launch arguments explicitly constrain runtime tools
+ok 71 - read-only live-dispatch launch arguments explicitly constrain runtime tools
+  ---
+  duration_ms: 0.793166
+  type: 'test'
+  ...
+# Subtest: aiw start and aiw run stop before runtime resolution or adapter contact
+ok 72 - aiw start and aiw run stop before runtime resolution or adapter contact
+  ---
+  duration_ms: 120.73425
+  type: 'test'
+  ...
+# Subtest: OpenCode host hook denies built-in, dynamic MCP, and unknown tools before execution
+ok 73 - OpenCode host hook denies built-in, dynamic MCP, and unknown tools before execution
+  ---
+  duration_ms: 3.803833
+  type: 'test'
+  ...
+# Subtest: runtime entrypoint rejects caller-supplied executable adapters before any tool call
+ok 74 - runtime entrypoint rejects caller-supplied executable adapters before any tool call
+  ---
+  duration_ms: 29.350208
+  type: 'test'
+  ...
+# Subtest: reducer persists normalized denial decisions, receipt usage, and refuses unauthorized recovery budget increases
+ok 75 - reducer persists normalized denial decisions, receipt usage, and refuses unauthorized recovery budget increases
+  ---
+  duration_ms: 326.520375
+  type: 'test'
+  ...
+# Subtest: concurrent runtime decision appends re-read the journal and preserve every denial event
+ok 76 - concurrent runtime decision appends re-read the journal and preserve every denial event
+  ---
+  duration_ms: 627.908791
+  type: 'test'
+  ...
+# Subtest: runtime receipts bind route, decision, normalized input hash, and verified immutable evidence
+ok 77 - runtime receipts bind route, decision, normalized input hash, and verified immutable evidence
+  ---
+  duration_ms: 5.437875
+  type: 'test'
+  ...
+# Subtest: malformed runtime receipts return typed contract diagnostics
+ok 78 - malformed runtime receipts return typed contract diagnostics
+  ---
+  duration_ms: 0.38825
+  type: 'test'
+  ...
+# Subtest: runtime receipts reject mismatched or stale evidence and success without an allow decision
+ok 79 - runtime receipts reject mismatched or stale evidence and success without an allow decision
+  ---
+  duration_ms: 0.36975
+  type: 'test'
+  ...
+# Subtest: runtime rejects caller-supplied adapters before they can execute
+ok 80 - runtime rejects caller-supplied adapters before they can execute
+  ---
+  duration_ms: 38.813583
+  type: 'test'
+  ...
+# Subtest: runtime never treats a caller-supplied policy-denied request as authority
+ok 81 - runtime never treats a caller-supplied policy-denied request as authority
+  ---
+  duration_ms: 1.798458
+  type: 'test'
+  ...
+# Subtest: runtime rejects a caller-selected authorization clock before adapter execution
+ok 82 - runtime rejects a caller-selected authorization clock before adapter execution
+  ---
+  duration_ms: 0.999875
+  type: 'test'
+  ...
+# Subtest: SoD fixtures reject producer self-review and allow independent reviewer and gatekeeper
+ok 83 - SoD fixtures reject producer self-review and allow independent reviewer and gatekeeper
+  ---
+  duration_ms: 0.262209
+  type: 'test'
+  ...
+# Subtest: every R1 trust contract accepts its complete provider-neutral fixture
+ok 84 - every R1 trust contract accepts its complete provider-neutral fixture
+  ---
+  duration_ms: 7.064625
+  type: 'test'
+  ...
+# Subtest: approval evidence binds either exact Git SHA-1 or SHA-256 subject digests
+ok 85 - approval evidence binds either exact Git SHA-1 or SHA-256 subject digests
+  ---
+  duration_ms: 1.558083
+  type: 'test'
+  ...
+# Subtest: schema and time failures fail closed before a verifier is called
+ok 86 - schema and time failures fail closed before a verifier is called
+  ---
+  duration_ms: 0.560166
+  type: 'test'
+  ...
+# Subtest: verification requires an adapter decision and exact expected bindings
+ok 87 - verification requires an adapter decision and exact expected bindings
+  ---
+  duration_ms: 0.810875
+  type: 'test'
+  ...
+# Subtest: R2 issues grants only from verified evidence and reducer-owned facts, and consumes attestation nonces
+ok 88 - R2 issues grants only from verified evidence and reducer-owned facts, and consumes attestation nonces
+  ---
+  duration_ms: 10.256334
+  type: 'test'
+  ...
+# Subtest: R3 refuses caller-authentication claims and records only verified exact approvals
+ok 89 - R3 refuses caller-authentication claims and records only verified exact approvals
+  ---
+  duration_ms: 37.930041
+  type: 'test'
+  ...
+# Subtest: R4 rejects missing, mismatched, and duplicate protected-state evidence
+ok 90 - R4 rejects missing, mismatched, and duplicate protected-state evidence
+  ---
+  duration_ms: 0.721
+  type: 'test'
+  ...
+# Subtest: compiler returns a deterministic topological order and workflow hash
+ok 91 - compiler returns a deterministic topological order and workflow hash
+  ---
+  duration_ms: 3.839625
+  type: 'test'
+  ...
+# Subtest: compiler rejects cycles, unknown dependencies, and ungated mutations
+ok 92 - compiler rejects cycles, unknown dependencies, and ungated mutations
+  ---
+  duration_ms: 1.259917
+  type: 'test'
+  ...
+# Subtest: event journal replays task transitions and rejects tampered history
+ok 93 - event journal replays task transitions and rejects tampered history
+  ---
+  duration_ms: 181.679041
+  type: 'test'
+  ...
+# Subtest: event authorship rejects an unauthorized producer and replayed sequence
+ok 94 - event authorship rejects an unauthorized producer and replayed sequence
+  ---
+  duration_ms: 16.576417
+  type: 'test'
+  ...
+# Subtest: control transitions reject a validly signed event from a non-dispatcher role
+ok 95 - control transitions reject a validly signed event from a non-dispatcher role
+  ---
+  duration_ms: 14.925209
+  type: 'test'
+  ...
+# Subtest: gate decision consumption can recover the exact approval when journal append is retried
+ok 96 - gate decision consumption can recover the exact approval when journal append is retried
+  ---
+  duration_ms: 52.789125
+  type: 'test'
+  ...
+# Subtest: task lifecycle events must be signed by the agent assigned in the compiled workflow
+ok 97 - task lifecycle events must be signed by the agent assigned in the compiled workflow
+  ---
+  duration_ms: 46.355958
+  type: 'test'
+  ...
+# Subtest: historical replay validates grants at signed task-start time after expiry
+ok 98 - historical replay validates grants at signed task-start time after expiry
+  ---
+  duration_ms: 29.847875
+  type: 'test'
+  ...
+# Subtest: live append rejects caller-controlled backdated and future event acceptance times
+ok 99 - live append rejects caller-controlled backdated and future event acceptance times
+  ---
+  duration_ms: 16.153167
+  type: 'test'
+  ...
+# Subtest: local reducer cannot detect deletion of a valid journal suffix without a protected head anchor
+ok 100 - local reducer cannot detect deletion of a valid journal suffix without a protected head anchor
+  ---
+  duration_ms: 33.275208
+  type: 'test'
+  ...
+# Subtest: replay fails closed on a torn trailing event record
+ok 101 - replay fails closed on a torn trailing event record
+  ---
+  duration_ms: 15.66825
+  type: 'test'
+  ...
+# Subtest: event signing fails closed without trust and enforces the producer event-type allowlist
+ok 102 - event signing fails closed without trust and enforces the producer event-type allowlist
+  ---
+  duration_ms: 0.742584
+  type: 'test'
+  ...
+# Subtest: reducer refuses caller-supplied mutation grant approval references
+ok 103 - reducer refuses caller-supplied mutation grant approval references
+  ---
+  duration_ms: 42.366333
+  type: 'test'
+  ...
+# Subtest: reducer rejects signed grants from a non-broker issuer even if the key registry trusts it
+ok 104 - reducer rejects signed grants from a non-broker issuer even if the key registry trusts it
+  ---
+  duration_ms: 17.856291
+  type: 'test'
+  ...
+# Subtest: task execution blocks until dependencies and required gates pass
+ok 105 - task execution blocks until dependencies and required gates pass
+  ---
+  duration_ms: 22.2725
+  type: 'test'
+  ...
+# Subtest: retryable failures requeue within the attempt limit and preserve run scope
+ok 106 - retryable failures requeue within the attempt limit and preserve run scope
+  ---
+  duration_ms: 111.578042
+  type: 'test'
+  ...
+# Subtest: reducer rejects direct non-retryable requeue, exhausted starts, and unverified resume
+ok 107 - reducer rejects direct non-retryable requeue, exhausted starts, and unverified resume
+  ---
+  duration_ms: 0.936791
+  type: 'test'
+  ...
+# Subtest: usage meter preserves provenance and never invents billed cost
+ok 108 - usage meter preserves provenance and never invents billed cost
+  ---
+  duration_ms: 4.796083
+  type: 'test'
+  ...
+# Subtest: budget reservations are atomic, idempotent, reconciled, and fail closed on overrun
+ok 109 - budget reservations are atomic, idempotent, reconciled, and fail closed on overrun
+  ---
+  duration_ms: 1.122291
+  type: 'test'
+  ...
+# Subtest: budget manager reports soft warning/compression and structured hard-limit escalation
+ok 110 - budget manager reports soft warning/compression and structured hard-limit escalation
+  ---
+  duration_ms: 0.265792
+  type: 'test'
+  ...
+# Subtest: budget reconciliation escalates actual usage that exceeds a hard limit
+ok 111 - budget reconciliation escalates actual usage that exceeds a hard limit
+  ---
+  duration_ms: 0.092416
+  type: 'test'
+  ...
+# Subtest: context package ranks deterministically, pins protected context, and blocks if pins exceed budget
+ok 112 - context package ranks deterministically, pins protected context, and blocks if pins exceed budget
+  ---
+  duration_ms: 7.021083
+  type: 'test'
+  ...
+# Subtest: cache policy separates purposes and prevents cache evidence from authorizing a gate
+ok 113 - cache policy separates purposes and prevents cache evidence from authorizing a gate
+  ---
+  duration_ms: 1.724375
+  type: 'test'
+  ...
+# Subtest: exact agent model precedence remains authoritative and unavailable explicit models fail closed
+ok 114 - exact agent model precedence remains authoritative and unavailable explicit models fail closed
+  ---
+  duration_ms: 0.335917
+  type: 'test'
+  ...
+# Subtest: efficiency contract schemas are registered and fixture files are present
+ok 115 - efficiency contract schemas are registered and fixture files are present
+  ---
+  duration_ms: 42.178834
+  type: 'test'
+  ...
+# Subtest: local efficiency components compose without activating a runtime route
+ok 116 - local efficiency components compose without activating a runtime route
+  ---
+  duration_ms: 0.501541
+  type: 'test'
+  ...
+# Subtest: catalog generator is deterministic, sourced from local metadata, and detects registry divergence
+ok 117 - catalog generator is deterministic, sourced from local metadata, and detects registry divergence
+  ---
+  duration_ms: 29.0145
+  type: 'test'
+  ...
+# Subtest: catalog marks symlink escapes missing and never preserves an unsafe active status
+ok 118 - catalog marks symlink escapes missing and never preserves an unsafe active status
+  ---
+  duration_ms: 34.554417
+  type: 'test'
+  ...
+# Subtest: skill lifecycle quarantines by default and requires a consumed authenticated gate decision before immutable activation
+ok 119 - skill lifecycle quarantines by default and requires a consumed authenticated gate decision before immutable activation
+  ---
+  duration_ms: 36.886375
+  type: 'test'
+  ...
+# Subtest: operations projections expose read-only summaries and cannot mutate reducer state
+ok 120 - operations projections expose read-only summaries and cannot mutate reducer state
+  ---
+  duration_ms: 12.765542
+  type: 'test'
+  ...
+# Subtest: improvement proposals are bounded recommendations that expire and always require approval
+ok 121 - improvement proposals are bounded recommendations that expire and always require approval
+  ---
+  duration_ms: 1.08175
+  type: 'test'
+  ...
+# Subtest: projection integration creates deterministic, run-bound aggregate proposals with evidence only
+ok 122 - projection integration creates deterministic, run-bound aggregate proposals with evidence only
+  ---
+  duration_ms: 2.105042
+  type: 'test'
+  ...
+# Subtest: operations contract schemas and quarantine fixture are available
+ok 123 - operations contract schemas and quarantine fixture are available
+  ---
+  duration_ms: 0.339083
+  type: 'test'
+  ...
+# Subtest: planning schema registry validates contracts and graph compiler rejects the cyclic fixture
+ok 124 - planning schema registry validates contracts and graph compiler rejects the cyclic fixture
+  ---
+  duration_ms: 33.234291
+  type: 'test'
+  ...
+# Subtest: requirement validation preserves traceability and reports duplicate and missing acceptance links
+ok 125 - requirement validation preserves traceability and reports duplicate and missing acceptance links
+  ---
+  duration_ms: 2.095125
+  type: 'test'
+  ...
+# Subtest: planning fixtures diagnose duplicate requirements, missing acceptance, and stale evidence
+ok 126 - planning fixtures diagnose duplicate requirements, missing acceptance, and stale evidence
+  ---
+  duration_ms: 2.708709
+  type: 'test'
+  ...
+# Subtest: plan readiness rejects malformed nested records without throwing
+ok 127 - plan readiness rejects malformed nested records without throwing
+  ---
+  duration_ms: 0.411625
+  type: 'test'
+  ...
+# Subtest: repository evidence must match the plan revision, unique identity and valid observation window
+ok 128 - repository evidence must match the plan revision, unique identity and valid observation window
+  ---
+  duration_ms: 1.002459
+  type: 'test'
+  ...
+# Subtest: public plan readiness includes dependency, accountable owner and single-authority checks
+ok 129 - public plan readiness includes dependency, accountable owner and single-authority checks
+  ---
+  duration_ms: 0.224084
+  type: 'test'
+  ...
+# Subtest: task graph compiles deterministically and rejects missing dependencies and cycles
+ok 130 - task graph compiles deterministically and rejects missing dependencies and cycles
+  ---
+  duration_ms: 9.412375
+  type: 'test'
+  ...
+# Subtest: graph identity binds source revision and complete source-plan meaning
+ok 131 - graph identity binds source revision and complete source-plan meaning
+  ---
+  duration_ms: 0.682625
+  type: 'test'
+  ...
+# Subtest: pipeline compiler validates existing definitions without becoming a runtime router
+ok 132 - pipeline compiler validates existing definitions without becoming a runtime router
+  ---
+  duration_ms: 51.300084
+  type: 'test'
+  ...
+# Subtest: pipeline compiler rejects skill symlinks that escape the local catalog root
+ok 133 - pipeline compiler rejects skill symlinks that escape the local catalog root
+  ---
+  duration_ms: 29.417959
+  type: 'test'
+  ...
+# Subtest: all supported pipelines compile with content-bound roles and non-dispatching placeholders
+ok 134 - all supported pipelines compile with content-bound roles and non-dispatching placeholders
+  ---
+  duration_ms: 491.565583
+  type: 'test'
+  ...
+# Subtest: pipeline resolution rejects undeclared workflows and unsafe placeholder or role metadata
+ok 135 - pipeline resolution rejects undeclared workflows and unsafe placeholder or role metadata
+  ---
+  duration_ms: 65.816875
+  type: 'test'
+  ...
+# Subtest: skill selectors preserve exact and caret semver boundaries including zero major versions
+ok 136 - skill selectors preserve exact and caret semver boundaries including zero major versions
+  ---
+  duration_ms: 0.097333
+  type: 'test'
+  ...
+# Subtest: repository evidence is deterministic, bounded, content-addressed, and omits matched source text
+ok 137 - repository evidence is deterministic, bounded, content-addressed, and omits matched source text
+  ---
+  duration_ms: 53.482875
+  type: 'test'
+  ...
+# Subtest: workflow-binding contract has reproducible valid and invalid artifacts
+ok 138 - workflow-binding contract has reproducible valid and invalid artifacts
+  ---
+  duration_ms: 18.590667
+  type: 'test'
+  ...
+# Subtest: workflow export retains typed dataflow, conditions, ownership and exact provenance without authorizing dispatch
+ok 139 - workflow export retains typed dataflow, conditions, ownership and exact provenance without authorizing dispatch
+  ---
+  duration_ms: 6.920541
+  type: 'test'
+  ...
+# Subtest: v2 readiness rejects missing, mistyped, duplicate and non-predecessor producers
+ok 140 - v2 readiness rejects missing, mistyped, duplicate and non-predecessor producers
+  ---
+  duration_ms: 4.122583
+  type: 'test'
+  ...
+# Subtest: workflow export rejects substituted source, graph, binding or evidence
+ok 141 - workflow export rejects substituted source, graph, binding or evidence
+  ---
+  duration_ms: 6.110917
+  type: 'test'
+  ...
+# Subtest: the exported identity retains evidence contents and rejects a modified evidence-set digest
+ok 142 - the exported identity retains evidence contents and rejects a modified evidence-set digest
+  ---
+  duration_ms: 3.05325
+  type: 'test'
+  ...
+# Subtest: runtime bindings cannot omit tasks, widen paths, infer a model or bypass mutation gates
+ok 143 - runtime bindings cannot omit tasks, widen paths, infer a model or bypass mutation gates
+  ---
+  duration_ms: 4.297042
+  type: 'test'
+  ...
+# Subtest: typed inputs resolve by producer and reject missing, incompatible or undeclared runtime values
+ok 144 - typed inputs resolve by producer and reject missing, incompatible or undeclared runtime values
+  ---
+  duration_ms: 1.554208
+  type: 'test'
+  ...
+# Subtest: condition language is bounded, typed data and cannot execute JavaScript or access global objects
+ok 145 - condition language is bounded, typed data and cannot execute JavaScript or access global objects
+  ---
+  duration_ms: 0.412042
+  type: 'test'
+  ...
+# Subtest: runtime task data rejects accessors, reserved keys, non-finite numbers, sparse arrays and oversized values
+ok 146 - runtime task data rejects accessors, reserved keys, non-finite numbers, sparse arrays and oversized values
+  ---
+  duration_ms: 1.018833
+  type: 'test'
+  ...
+# Subtest: legacy versions remain explicit and cannot silently acquire typed bindings or execution readiness
+ok 147 - legacy versions remain explicit and cannot silently acquire typed bindings or execution readiness
+  ---
+  duration_ms: 2.635208
+  type: 'test'
+  ...
+# Subtest: a bound workflow can be journaled but its dataflow runtime cannot start before receipt integration
+ok 148 - a bound workflow can be journaled but its dataflow runtime cannot start before receipt integration
+  ---
+  duration_ms: 64.960833
+  type: 'test'
+  ...
+# Subtest: portable skills and exact declared workflows have distinct validated identities
+ok 149 - portable skills and exact declared workflows have distinct validated identities
+  ---
+  duration_ms: 27.467333
+  type: 'test'
+  ...
+# Subtest: an imported-looking directory cannot exempt itself from registration
+ok 150 - an imported-looking directory cannot exempt itself from registration
+  ---
+  duration_ms: 14.805333
+  type: 'test'
+  ...
+# Subtest: integration content changes, invalid format and attempted dispatch fail closed
+ok 151 - integration content changes, invalid format and attempted dispatch fail closed
+  ---
+  duration_ms: 20.422541
+  type: 'test'
+  ...
+# Subtest: integration paths cannot escape by traversal or symlink
+ok 152 - integration paths cannot escape by traversal or symlink
+  ---
+  duration_ms: 18.055583
+  type: 'test'
+  ...
+# Subtest: a workflow cannot shadow an indexed portable skill
+ok 153 - a workflow cannot shadow an indexed portable skill
+  ---
+  duration_ms: 16.018125
+  type: 'test'
+  ...
+# Subtest: catalog exposes the workflow namespace and rejects changed integration content
+ok 154 - catalog exposes the workflow namespace and rejects changed integration content
+  ---
+  duration_ms: 39.414208
+  type: 'test'
+  ...
+# Subtest: adapter sync retains contained canonical symlinks and rejects invalid inventory before mutation
+ok 155 - adapter sync retains contained canonical symlinks and rejects invalid inventory before mutation
+  ---
+  duration_ms: 567.76625
+  type: 'test'
+  ...
+1..155
+# tests 173
+# suites 0
+# pass 168
+# fail 0
+# cancelled 0
+# skipped 5
+# todo 0
+# duration_ms 1765.218375
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+
+== Governance policies ==
+  PASS: policy discovery loads 10 policies
+  PASS: governance path classification
+  PASS: budget policy values
+  PASS: merge policy fail-closed
+  PASS: risk policy deterministic
+  PASS: no hosted workflow dependency; local validator available
+  PASS: GitHub-bound skills, agents, and exporter API are retired
+
+governance: 7 passed, 0 failed
+
+== Workflow state ==
+  PASS: state transitions + forbidden
+  PASS: fix-cycle cap at 3
+  PASS: work locks
+  PASS: PR event routing
+  PASS: case store + audit chain
+  PASS: rollout tracker hold
+  PASS: shadow gate fail-closed
+  PASS: backlog selection limits
+  PASS: native review route denial
+  PASS: stage metrics hold
+
+workflow-p2: 10 passed, 0 failed
+
+== Execution kernel ==
+  PASS: js-yaml resolvable
+  PASS: policy-gateway.yaml parses
+  PASS: task-router.yaml parses
+  PASS: gateway denies write without approval
+  PASS: gateway denies .env
+  PASS: gateway allows read docs/
+  PASS: router quick-fix->inherit
+  PASS: router release-review->inherit
+  PASS: router release-producer->builder/pre-deploy
+  PASS: failed/denied producer component cannot satisfy completion
+  PASS: checkpointer resume + idempotent task
+  PASS: trace envelope validates
+  PASS: aiw run blocked before effects
+  PASS: aiw plan --json
+  PASS: benchmark 8/8 det
+  PASS: approval single-use + scope
+  PASS: codex adapter allow path
+  PASS: retrieval vector-trial flag
+  PASS: store put/get
+  PASS: workers blocked before fan-out
+  PASS: release-review fail-closed without --yes
+  PASS: release-review decision authorized
+  PASS: --yes alone rejected
+  PASS: cost-dashboard
+  PASS: no provider keys in kernel surface
+  PASS: runtime-auth attestation
+  PASS: live-dispatch fail-closed
+  PASS: claude-code fixture (detect + deny)
+  PASS: live dispatch rejects context claims before runtime contact
+  PASS: CLI matrix allow/deny (6 adapters)
+
+kernel: 30 passed, 0 failed
+
+== MCP projections ==
+=== manifest schema ===
+  PASS: valid manifest validates
+  PASS: invalid manifest rejected
+  PASS: literal secret value rejected
+=== determinism ===
+  PASS: second generation = zero diff
+  PASS: --check clean
+=== deletion / edit detected ===
+  PASS: deleted projection detected
+  PASS: edited projection detected
+  PASS: restored to clean
+=== GitHub integration is absent from all runtime projections ===
+  PASS: GitHub MCP is absent from manifest and runtime projections
+=== unrelated disabled integrations remain disabled ===
+  PASS: Slack and Vercel remain excluded from active projections
+=== S2-B .vscode/mcp.json projection ===
+  PASS: .vscode projection has no GitHub server
+  PASS: edited .vscode projection detected
+  PASS: .vscode restored to clean
+=== no secret values emitted ===
+  PASS: no secret values in projections
+  PASS: env values are references only
+=== optional vs required env (hermetic manifest) ===
+  PASS: optional missing env warns (exit 0)
+  PASS: required missing env fails strict
+=== unsupported required projection ===
+  PASS: unsupported required transport fails
+=== S2-B start gates (stale blocks, IDE strict runs) ===
+  PASS: stale projection blocks start
+  PASS: cursor-ide strict gate passes, opener argv captured
+  PASS: projections clean after start-gate tests
+=== S2-D sync-runtimes MCP phase default-on ===
+  PASS: sync --check detects missing vscode projection
+  PASS: --skills-only skips MCP phase
+  PASS: default sync regenerates vscode projection
+  PASS: projections clean after default sync
+
+MCP projections: 25 passed, 0 failed
+
+== Local website mirror ==
+
+╔══════════════════════════════════════╗
+║        AI Workflow — Sync Website Data
+╚══════════════════════════════════════╝
+
+  INFO Check mode — will exit 1 if any file is out of sync
+
+=== Auto-patch site-content.json (live counts) ===
+  ✓ site-content.json is already up to date
+
+=== Skills registry files ===
+  INFO Up to date: skills/index.yaml
+  INFO Up to date: skills/integrations.json
+  INFO Up to date: skills/registry.json
+  INFO Up to date: skills/graph/skill-graph.yaml
+
+=== Pipeline templates ===
+  INFO Up to date: skills/pipelines/api-first.json
+  INFO Up to date: skills/pipelines/saas-platform.json
+  INFO Up to date: skills/pipelines/serverless-edge.json
+  INFO Up to date: skills/pipelines/ml-platform.json
+  INFO Up to date: skills/pipelines/iot-embedded.json
+  INFO Up to date: skills/pipelines/gap-to-skill.json
+  INFO Up to date: skills/pipelines/architecture-only.json
+  INFO Up to date: skills/pipelines/data-ml-pipeline.json
+  INFO Up to date: skills/pipelines/developer-portal.json
+  INFO Up to date: skills/pipelines/microservices-platform.json
+  INFO Up to date: skills/pipelines/defect-lifecycle.json
+  INFO Up to date: skills/pipelines/mobile-app.json
+  INFO Up to date: skills/pipelines/insights-adaptation-pipeline.json
+  INFO Up to date: skills/pipelines/pre-deploy.json
+  INFO Up to date: skills/pipelines/quick-review.json
+  INFO Up to date: skills/pipelines/compliance-first.json
+  INFO Up to date: skills/pipelines/data-engineering.json
+  INFO Up to date: skills/pipelines/full-pipeline.json
+  INFO Up to date: skills/pipelines/microservices.json
+  INFO Up to date: skills/pipelines/ai-agent-system.json
+  INFO Up to date: skills/pipelines/requirements-only.json
+  INFO Up to date: skills/pipelines/admin-panel.json
+  INFO Up to date: skills/pipelines/cloud-migration.json
+  INFO Up to date: skills/pipelines/change-request.json
+  INFO Up to date: skills/pipelines/consumer-website.json
+
+=== Documentation ===
+  INFO Up to date: docs/changelog.md
+
+=== opencode.json ===
+  INFO Up to date: opencode.json
+
+=== Agent runtime and onboarding contracts ===
+  INFO Up to date: config/agent-runtime-catalog.json
+  INFO Up to date: config/onboarding-o0-contract.json
+  INFO Up to date: config/onboarding-o2-contract.json
+  INFO Up to date: config/onboarding-o2-policy.json
+  INFO Up to date: config/onboarding-o3-contract.json
+  INFO Up to date: config/onboarding-o3-policy.json
+  INFO Up to date: config/onboarding-o4-contract.json
+  INFO Up to date: config/onboarding-o4-policy.json
+  INFO Up to date: config/onboarding-o5-contract.json
+  INFO Up to date: config/onboarding-o5-policy.json
+  INFO Up to date: config/onboarding-o5-state-schema.json
+  INFO Up to date: config/onboarding-o6-contract.json
+  INFO Up to date: config/onboarding-o6-policy.json
+  INFO Up to date: config/onboarding-o6-state-schema.json
+  INFO Up to date: config/onboarding-o6-trust-root-schema.json
+  INFO Up to date: config/runtime-attestation-o6-catalog.json
+  INFO Up to date: config/runtime-attestation-o6-catalog-schema.json
+  INFO Up to date: config/onboarding-o7-contract.json
+  INFO Up to date: config/onboarding-o7-policy.json
+  INFO Up to date: config/onboarding-o7-state-schema.json
+  INFO Up to date: config/verifier-adapter-o7-catalog.json
+  INFO Up to date: config/verifier-adapter-o7-catalog-schema.json
+  INFO Up to date: config/runtime-installer-o5-catalog.json
+  INFO Up to date: config/runtime-installer-o5-catalog-schema.json
+  INFO Up to date: config/runtime-installer-catalog.json
+  INFO Up to date: config/runtime-installer-catalog-schema.json
+  INFO Up to date: config/toolchain-manifest.json
+  INFO Up to date: config/toolchain-policy.json
+
+=== Skill files (.agents/skills/) ===
+  INFO Up to date: .agents/skills/environment-config-manager/SKILL.md
+  INFO Up to date: .agents/skills/compliance-mapper/SKILL.md
+  INFO Up to date: .agents/skills/state-manager/SKILL.md
+  INFO Up to date: .agents/skills/semantic-diff-analyzer/SKILL.md
+  INFO Up to date: .agents/skills/speckit-checklist/SKILL.md
+  INFO Up to date: .agents/skills/behavioral-telemetry-collector/SKILL.md
+  INFO Up to date: .agents/skills/design-system-generator/SKILL.md
+  INFO Up to date: .agents/skills/skill-lifecycle/SKILL.md
+  INFO Up to date: .agents/skills/debate-synthesizer/SKILL.md
+  INFO Up to date: .agents/skills/api-deprecation-manager/SKILL.md
+  INFO Up to date: .agents/skills/confidence-scorer/SKILL.md
+  INFO Up to date: .agents/skills/compliance-profiler/SKILL.md
+  INFO Up to date: .agents/skills/saas-enterprise-architect/SKILL.md
+  INFO Up to date: .agents/skills/code-repair/SKILL.md
+  INFO Up to date: .agents/skills/work-item-lifecycle-guard/SKILL.md
+  INFO Up to date: .agents/skills/product-analytics-designer/SKILL.md
+  INFO Up to date: .agents/skills/cost-estimator/SKILL.md
+  INFO Up to date: .agents/skills/analytics-schema-designer/SKILL.md
+  INFO Up to date: .agents/skills/finding-aggregator/SKILL.md
+  INFO Up to date: .agents/skills/cross-artifact-consistency/SKILL.md
+  INFO Up to date: .agents/skills/rollback-manager/SKILL.md
+  INFO Up to date: .agents/skills/context-memory/SKILL.md
+  INFO Up to date: .agents/skills/release-notes-generator/SKILL.md
+  INFO Up to date: .agents/skills/database-guard/SKILL.md
+  INFO Up to date: .agents/skills/container-orchestration-architect/SKILL.md
+  INFO Up to date: .agents/skills/web-performance-optimizer/SKILL.md
+  INFO Up to date: .agents/skills/pipeline-branching/SKILL.md
+  INFO Up to date: .agents/skills/microservices-architect/SKILL.md
+  INFO Up to date: .agents/skills/plan-debate/SKILL.md
+  INFO Up to date: .agents/skills/test-generator/SKILL.md
+  INFO Up to date: .agents/skills/research-artifact/SKILL.md
+  INFO Up to date: .agents/skills/adaptive-proposal-generator/SKILL.md
+  INFO Up to date: .agents/skills/multi-repo-coordinator/SKILL.md
+  INFO Up to date: .agents/skills/threat-model-designer/SKILL.md
+  INFO Up to date: .agents/skills/systems-specialist/SKILL.md
+  INFO Up to date: .agents/skills/validation-checklist-engine/SKILL.md
+  INFO Up to date: .agents/skills/session-insights/SKILL.md
+  INFO Up to date: .agents/skills/speckit-constitution/SKILL.md
+  INFO Up to date: .agents/skills/ddd-architect/SKILL.md
+  INFO Up to date: .agents/skills/event-schema-designer/SKILL.md
+  INFO Up to date: .agents/skills/enhancement-dashboard/SKILL.md
+  INFO Up to date: .agents/skills/architecture-design/SKILL.md
+  INFO Up to date: .agents/skills/clarify/SKILL.md
+  INFO Up to date: .agents/skills/speckit-implement/SKILL.md
+  INFO Up to date: .agents/skills/defect-manager/SKILL.md
+  INFO Up to date: .agents/skills/schema-validator/SKILL.md
+  INFO Up to date: .agents/skills/deployment-strategy/SKILL.md
+  INFO Up to date: .agents/skills/mobile-platform-specialist/SKILL.md
+  INFO Up to date: .agents/skills/api-design-architect/SKILL.md
+  INFO Up to date: .agents/skills/creative-experience-architect/SKILL.md
+  INFO Up to date: .agents/skills/multi-agent-debate/SKILL.md
+  INFO Up to date: .agents/skills/frontend-ux-architect/SKILL.md
+  INFO Up to date: .agents/skills/infrastructure-cost-estimator/SKILL.md
+  INFO Up to date: .agents/skills/documentation-generator/SKILL.md
+  INFO Up to date: .agents/skills/work-item-exporter/SKILL.md
+  INFO Up to date: .agents/skills/requirement-analyzer/SKILL.md
+  INFO Up to date: .agents/skills/speckit-converge/SKILL.md
+  INFO Up to date: .agents/skills/event-router/SKILL.md
+  INFO Up to date: .agents/skills/devsecops-pipeline-designer/SKILL.md
+  INFO Up to date: .agents/skills/distributed-resilience-architect/SKILL.md
+  INFO Up to date: .agents/skills/drift-detector/SKILL.md
+  INFO Up to date: .agents/skills/change-request-manager/SKILL.md
+  INFO Up to date: .agents/skills/caching-strategy-designer/SKILL.md
+  INFO Up to date: .agents/skills/prompt-normalizer/SKILL.md
+  INFO Up to date: .agents/skills/acceptance-criteria-generator/SKILL.md
+  INFO Up to date: .agents/skills/dependency-analyzer/SKILL.md
+  INFO Up to date: .agents/skills/speckit-taskstoissues/SKILL.md
+  INFO Up to date: .agents/skills/delegate/SKILL.md
+  INFO Up to date: .agents/skills/localization-architect/SKILL.md
+  INFO Up to date: .agents/skills/validation-rules/SKILL.md
+  INFO Up to date: .agents/skills/chaos-engineering-designer/SKILL.md
+  INFO Up to date: .agents/skills/state-management-architect/SKILL.md
+  INFO Up to date: .agents/skills/speckit-clarify/SKILL.md
+  INFO Up to date: .agents/skills/observability/SKILL.md
+  INFO Up to date: .agents/skills/load-test-designer/SKILL.md
+  INFO Up to date: .agents/skills/speckit-plan/SKILL.md
+  INFO Up to date: .agents/skills/data-quality-validator/SKILL.md
+  INFO Up to date: .agents/skills/speckit-analyze/SKILL.md
+  INFO Up to date: .agents/skills/security-guard/SKILL.md
+  INFO Up to date: .agents/skills/ci-pipeline-generator/SKILL.md
+  INFO Up to date: .agents/skills/context-compressor/SKILL.md
+  INFO Up to date: .agents/skills/ml-pipeline-architect/SKILL.md
+  INFO Up to date: .agents/skills/adr-generator/SKILL.md
+  INFO Up to date: .agents/skills/architecture-evolution-planner/SKILL.md
+  INFO Up to date: .agents/skills/serverless-architect/SKILL.md
+  INFO Up to date: .agents/skills/database-architect/SKILL.md
+  INFO Up to date: .agents/skills/traceability-matrix/SKILL.md
+  INFO Up to date: .agents/skills/i18n-compliance-guard/SKILL.md
+  INFO Up to date: .agents/skills/trigger-engineering/SKILL.md
+  INFO Up to date: .agents/skills/implementation-completeness-guard/SKILL.md
+  INFO Up to date: .agents/skills/domain-knowledge-extractor/SKILL.md
+  INFO Up to date: .agents/skills/task-dag/SKILL.md
+  INFO Up to date: .agents/skills/micro-frontend-architect/SKILL.md
+  INFO Up to date: .agents/skills/ux-research-synthesizer/SKILL.md
+  INFO Up to date: .agents/skills/cloud-architecture-reviewer/SKILL.md
+  INFO Up to date: .agents/skills/testing-strategy/SKILL.md
+  INFO Up to date: .agents/skills/mutation-test-generator/SKILL.md
+  INFO Up to date: .agents/skills/graphql-architect/SKILL.md
+  INFO Up to date: .agents/skills/quality-scoring/SKILL.md
+  INFO Up to date: .agents/skills/slo-sla-designer/SKILL.md
+  INFO Up to date: .agents/skills/realtime-system-architect/SKILL.md
+  INFO Up to date: .agents/skills/clean-code-review/SKILL.md
+  INFO Up to date: .agents/skills/technical-debt-tracker/SKILL.md
+  INFO Up to date: .agents/skills/api-contract-guard/SKILL.md
+  INFO Up to date: .agents/skills/adaptation-applicator/SKILL.md
+  INFO Up to date: .agents/skills/implementation-completeness-auditor/SKILL.md
+  INFO Up to date: .agents/skills/doc-maintainer/SKILL.md
+  INFO Up to date: .agents/skills/performance-guard/SKILL.md
+  INFO Up to date: .agents/skills/speckit-specify/SKILL.md
+  INFO Up to date: .agents/skills/feature-planning/SKILL.md
+  INFO Up to date: .agents/skills/gap-to-skill-pipeline/SKILL.md
+  INFO Up to date: .agents/skills/versioning/SKILL.md
+  INFO Up to date: .agents/skills/secrets-management-architect/SKILL.md
+  INFO Up to date: .agents/skills/event-sourcing-designer/SKILL.md
+  INFO Up to date: .agents/skills/create-sub-agent/SKILL.md
+  INFO Up to date: .agents/skills/bundle-size-guard/SKILL.md
+  INFO Up to date: .agents/skills/seo-optimizer/SKILL.md
+  INFO Up to date: .agents/skills/data-pipeline-architect/SKILL.md
+  INFO Up to date: .agents/skills/code-generator/SKILL.md
+  INFO Up to date: .agents/skills/compliance-gate/SKILL.md
+  INFO Up to date: .agents/skills/ui-ux-compliance-guard/SKILL.md
+  INFO Up to date: .agents/skills/runbook-generator/SKILL.md
+  INFO Up to date: .agents/skills/data-contract-enforcer/SKILL.md
+  INFO Up to date: .agents/skills/contract-freezer/SKILL.md
+  INFO Up to date: .agents/skills/orchestrator/SKILL.md
+  INFO Up to date: .agents/skills/speckit-tasks/SKILL.md
+  INFO Up to date: .agents/skills/security-review/SKILL.md
+  INFO Up to date: .agents/skills/skill-authoring/SKILL.md
+  INFO Up to date: .agents/skills/profiling-advisor/SKILL.md
+  INFO Up to date: .agents/skills/motion-design-architect/SKILL.md
+  INFO Up to date: .agents/skills/skill-simulator/SKILL.md
+  INFO Up to date: .agents/skills/ai-agent-specialist/SKILL.md
+  INFO Up to date: .agents/skills/change-impact-analyzer/SKILL.md
+
+════════════════════════════════════════
+  Sync check PASSED — all 192 file(s) are up to date
+════════════════════════════════════════
+
+
+== Diff integrity ==
+LOCAL PREFLIGHT: all checks passed. No remote operations were performed.

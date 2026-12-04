@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: confined installed host reads approved source only through the protected broker and receives its persisted receipt
+    # Subtest: absent plugin, granted path
+    ok 1 - absent plugin, granted path
+      ---
+      duration_ms: 5653.479416
+      type: 'test'
+      ...
+    # actual pinned host: plugin=absent; path=granted; source and protected journal outside capsule; fixture trust/provider only; no production route registration
+    # Subtest: absent plugin, ungranted path
+    not ok 2 - absent plugin, ungranted path
+      ---
+      duration_ms: 4425.534417
+      type: 'test'
+      location: '/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/managed-source-host.test.js:22:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+
+        + 'error'
+        - 'completed'
+
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'completed'
+      actual: 'error'
+      operator: 'strictEqual'
+      stack: |-
+        runCase (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/managed-source-host.test.js:65:12)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/managed-source-host.test.js:22:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: broken plugin, granted path
+    ok 3 - broken plugin, granted path
+      ---
+      duration_ms: 4460.669667
+      type: 'test'
+      ...
+    # actual pinned host: plugin=broken; path=granted; source and protected journal outside capsule; fixture trust/provider only; no production route registration
+    # Subtest: broken plugin, ungranted path
+    not ok 4 - broken plugin, ungranted path
+      ---
+      duration_ms: 4358.71675
+      type: 'test'
+      location: '/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/managed-source-host.test.js:22:13'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+
+        + 'error'
+        - 'completed'
+
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 'completed'
+      actual: 'error'
+      operator: 'strictEqual'
+      stack: |-
+        runCase (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/managed-source-host.test.js:65:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/managed-source-host.test.js:22:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    1..4
+not ok 1 - confined installed host reads approved source only through the protected broker and receives its persisted receipt
+  ---
+  duration_ms: 18899.543833
+  type: 'test'
+  location: '/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/managed-source-host.test.js:17:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 5
+# suites 0
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19050.253042

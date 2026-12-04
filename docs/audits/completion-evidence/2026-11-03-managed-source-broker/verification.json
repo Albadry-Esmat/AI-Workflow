@@ -1,0 +1,352 @@
+{
+  "started_date": "2026-11-03",
+  "updated_date": "2026-11-04",
+  "timezone": "Africa/Cairo",
+  "state": "prototype_checkpoint_current_broad_and_final_focused_checks_failed_not_release_ready",
+  "parent_checkpoint": "79b8506389e6399576dc172713213f06521b27a5",
+  "branch": "codex/project-completion-20261102",
+  "source_manifest_sha256": "a24fa08c8aeda18ff6725db80df37228b1cc78734b29a98b2a5bdc9d1e619af1",
+  "source_manifest_entries": 731,
+  "source_manifest_changes_after_capture": [],
+  "earlier_success_source_manifest": "source-manifest-before-bounded-setup.json",
+  "delta_after_earlier_success": [
+    "tests/control-plane/fixtures/managed-source-context.js",
+    "tests/control-plane/source-read-integrity.test.js"
+  ],
+  "delta_disposition": "Only fixture Git helper timeout/SIGKILL/output bounds changed after initial16-test and installed-host successes. Production source unchanged. Final bounded fixture preflight and independent focused run are not green; historical passes do not establish current broad acceptance.",
+  "commands": [
+    {
+      "command": "node --test managed-source-broker, managed-source-mcp, source-read-integrity",
+      "exit_code": 0,
+      "log": "focused-components.log",
+      "source_scope": "before_bounded_fixture_helpers",
+      "counts": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "AIW_T017_HOST_INTEGRATION=1 node --test tests/control-plane/managed-source-host.test.js",
+      "exit_code": 0,
+      "log": "installed-host.log",
+      "source_scope": "before_bounded_fixture_helpers",
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "node --test tests/control-plane/macos-confinement.test.js",
+      "exit_code": 0,
+      "log": "native-hardlink.log",
+      "source_scope": "historical_hardlink_component",
+      "counts": {
+        "tests": 5,
+        "pass": 2,
+        "fail": 0,
+        "skipped": 3
+      }
+    },
+    {
+      "command": "initial expanded installed-host matrix",
+      "exit_code": 1,
+      "log": "installed-host-before-denial-assertion-correction.log",
+      "source_scope": "historical_incorrect_denial_status_assertion",
+      "counts": {
+        "tests": 5,
+        "pass": 2,
+        "fail": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "make validate with Node and system-only PATH (rg omitted)",
+      "exit_code": 2,
+      "log": "make-validate-restricted-path-failure.log",
+      "source_scope": "before_bounded_fixture_helpers",
+      "counts": {
+        "tests": 202,
+        "pass": 194,
+        "fail": 1,
+        "skipped": 7
+      }
+    },
+    {
+      "command": "make validate with inherited PATH and pinned Node prepended",
+      "exit_code": 2,
+      "log": "make-validate-timing-failure.log",
+      "source_scope": "before_bounded_fixture_helpers",
+      "counts": {
+        "tests": 202,
+        "pass": 192,
+        "fail": 3,
+        "skipped": 7
+      }
+    },
+    {
+      "command": "node --test macos-confinement, opencode-host-readiness, managed-source-broker",
+      "exit_code": 1,
+      "log": "timing-recheck-before-setup-bounds.log",
+      "source_scope": "before_bounded_fixture_helpers",
+      "counts": {
+        "tests": 18,
+        "pass": 14,
+        "fail": 1,
+        "skipped": 3
+      }
+    },
+    {
+      "command": "caffeinate -i node --test macos-confinement, opencode-host-readiness, managed-source-broker",
+      "exit_code": 1,
+      "log": "timing-recheck-keep-awake.log",
+      "source_scope": "before_bounded_fixture_helpers",
+      "counts": {
+        "tests": 18,
+        "pass": 14,
+        "fail": 1,
+        "skipped": 3
+      }
+    },
+    {
+      "command": "caffeinate -i node --test managed-source-broker, managed-source-mcp, source-read-integrity",
+      "exit_code": 1,
+      "log": "focused-timing-failure.log",
+      "source_scope": "before_bounded_fixture_helpers",
+      "counts": {
+        "tests": 16,
+        "pass": 15,
+        "fail": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "private timing preload, node --test managed-source-broker",
+      "exit_code": 1,
+      "log": "timing-fsync-trace.log",
+      "source_scope": "before_bounded_fixture_helpers",
+      "counts": {
+        "tests": 10,
+        "pass": 9,
+        "fail": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "private timing/location preload, node --test managed-source-broker",
+      "exit_code": 1,
+      "log": "timing-git-trace.log",
+      "source_scope": "before_bounded_fixture_helpers",
+      "counts": {
+        "tests": 10,
+        "pass": 9,
+        "fail": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "node --test --test-name-pattern=\"one grant cannot change\" managed-source-broker",
+      "exit_code": 0,
+      "log": "exact-case-recheck.log",
+      "source_scope": "before_bounded_fixture_helpers",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "bash scripts/preflight-check.sh",
+      "exit_code": 2,
+      "log": "preflight.log",
+      "source_scope": "final_bounded_fixture_helpers",
+      "counts": {
+        "tests": 202,
+        "pass": 191,
+        "fail": 4,
+        "skipped": 7
+      }
+    }
+  ],
+  "current_verification": {
+    "make_validate": {
+      "pass": 192,
+      "fail": 3,
+      "skipped": 7,
+      "tests": 202,
+      "source_scope": "before_bounded_fixture_helpers"
+    },
+    "preflight": {
+      "pass": 191,
+      "fail": 4,
+      "skipped": 7,
+      "tests": 202,
+      "source_scope": "final_bounded_fixture_helpers",
+      "later_stages": "not_run_after_component_failure"
+    },
+    "independent_focused": {
+      "pass": 14,
+      "fail": 2,
+      "skipped": 0,
+      "tests": 16
+    },
+    "python_slo_suite": "not reached in current failed broad runs; previous4-pass baseline remains historical"
+  },
+  "actual_host": {
+    "version": "1.18.34",
+    "sha256": "7b63b34fafabded7d9231f6a9032755d0cdeaf8b9d2b70df8e25535471469eea",
+    "scenario_count": 4,
+    "reported_tests_with_parent": 5,
+    "plugins": [
+      "absent",
+      "intentionally_broken"
+    ],
+    "paths": [
+      "granted",
+      "ungranted"
+    ],
+    "source_and_protected_material": "outside invocation capsule",
+    "trust": "ephemeral cryptographic fixture",
+    "protected_backend": "memory command fixture; separate actual local database evidence is not combined into production acceptance",
+    "provider": "disposable explicit loopback fixture",
+    "production_registry_changed": false
+  },
+  "focused_reviews": {
+    "record": "focused-review.md",
+    "correctness_initial": "15/15 passed after authorization/BOM/ack fixes; no remaining scoped finding",
+    "security_initial": "16/16 passed including high-bit syntax correction; no remaining scoped finding",
+    "final_fixture_limits": "Static correction accepted; single independent final run14 passed/two failed after~902sec intervals; no rerun",
+    "limits": "No reviewer host/native/system/process-environment/Docker/AWS probes; not T035."
+  },
+  "open_findings": [
+    {
+      "id": "CMP-VERIFY-TIMING-001",
+      "record": "timing-diagnosis.md",
+      "status": "open",
+      "cause": "unconfirmed",
+      "observed_intervals_ms": [
+        900535,
+        710313
+      ],
+      "production_deadlines_weakened": false,
+      "temporary_keep_awake_resolved": false,
+      "user_environment_question": "pending; no answer inferred"
+    }
+  ],
+  "limits": [
+    "Current broad/preflight and final independent focused checks failed; no release acceptance.",
+    "No route/adapter registered; v2 workflow starts remain blocked.",
+    "Durable pending-event recovery after process death, partial append recovery and independent uncertain-effect reconciliation remain unfinished.",
+    "Actual host proof covers one immutable-source read with fixture trust, not full effect/transport/model/usage/budget enforcement.",
+    "Normal mode and sole Flow scheduler integration remain open.",
+    "Raw unmanaged installed-host plugin-init native-write failure remains retained.",
+    "No production provider/authentication/credential/global permission changed; no source push or merge."
+  ],
+  "log_provenance": [
+    {
+      "log": "focused-components.log",
+      "original_sha256": "fed79dede0156309ceecb4f097b4aa863aef9cfa353eb14d5525b60de6d6f31c",
+      "stored_sha256": "fed79dede0156309ceecb4f097b4aa863aef9cfa353eb14d5525b60de6d6f31c",
+      "normalization": "none"
+    },
+    {
+      "log": "installed-host.log",
+      "original_sha256": "7f00de9a5286c79cb9a5212de9c992c0d9cb911807f798d3bbb3cde0466be05c",
+      "stored_sha256": "7f00de9a5286c79cb9a5212de9c992c0d9cb911807f798d3bbb3cde0466be05c",
+      "normalization": "none"
+    },
+    {
+      "log": "native-hardlink.log",
+      "original_sha256": "1a825739df3240ba1b6b5cabf6715e0285240d996d3b14f3f779f96b8b288b37",
+      "stored_sha256": "1a825739df3240ba1b6b5cabf6715e0285240d996d3b14f3f779f96b8b288b37",
+      "normalization": "none"
+    },
+    {
+      "log": "installed-host-before-denial-assertion-correction.log",
+      "original_sha256": "f8a11baab552f7aecfd51be3d61d99a6ec866f0326e20300578088c826d1672f",
+      "stored_sha256": "9c44cbcea509c6f674502ce98af617cd4e33b52767e6f51c6f931cd5daab32f1",
+      "normalization": "trailing whitespace removed only; original hash retained and raw /tmp source unchanged"
+    },
+    {
+      "log": "make-validate-restricted-path-failure.log",
+      "original_sha256": "4dba56e09871cf4dac82b0880bd0cc69191b7503e58c08a1d18015c4a5accccb",
+      "stored_sha256": "4dba56e09871cf4dac82b0880bd0cc69191b7503e58c08a1d18015c4a5accccb",
+      "normalization": "none"
+    },
+    {
+      "log": "make-validate-timing-failure.log",
+      "original_sha256": "423e1e8ecfda2a2526cc6c75862079f8b4771347deb272e3d3ff0a107a0444c9",
+      "stored_sha256": "423e1e8ecfda2a2526cc6c75862079f8b4771347deb272e3d3ff0a107a0444c9",
+      "normalization": "none"
+    },
+    {
+      "log": "timing-recheck-before-setup-bounds.log",
+      "original_sha256": "f6348da4a483f74129eb1acb86871c3683bacf8a6f2ace21384e865eaa35401c",
+      "stored_sha256": "f6348da4a483f74129eb1acb86871c3683bacf8a6f2ace21384e865eaa35401c",
+      "normalization": "none"
+    },
+    {
+      "log": "timing-recheck-keep-awake.log",
+      "original_sha256": "1a3195b4eca18e6b5098080de10c2acc6195c815ac96b7ed9c7fa802e6bf7058",
+      "stored_sha256": "1a3195b4eca18e6b5098080de10c2acc6195c815ac96b7ed9c7fa802e6bf7058",
+      "normalization": "none"
+    },
+    {
+      "log": "focused-timing-failure.log",
+      "original_sha256": "771e5560005e92ba04c0d4fb924f4b6c07fbbff615d16a96196643a9e5609dcc",
+      "stored_sha256": "771e5560005e92ba04c0d4fb924f4b6c07fbbff615d16a96196643a9e5609dcc",
+      "normalization": "none"
+    },
+    {
+      "log": "timing-fsync-trace.log",
+      "original_sha256": "aa1c232393859ca3790032ce5c0d6012b363666f30a2bebb2f28f03f5e953d25",
+      "stored_sha256": "aa1c232393859ca3790032ce5c0d6012b363666f30a2bebb2f28f03f5e953d25",
+      "normalization": "none"
+    },
+    {
+      "log": "timing-git-trace.log",
+      "original_sha256": "9f080911449687b30067f08cfe83f4dac77ba707dab04c6ab2c37d07449288de",
+      "stored_sha256": "9f080911449687b30067f08cfe83f4dac77ba707dab04c6ab2c37d07449288de",
+      "normalization": "none"
+    },
+    {
+      "log": "exact-case-recheck.log",
+      "original_sha256": "9af2c5141c5a8a15fa3134f295a9c7e1fb57f7fc64a2f300ebcdd692a5f02f75",
+      "stored_sha256": "9af2c5141c5a8a15fa3134f295a9c7e1fb57f7fc64a2f300ebcdd692a5f02f75",
+      "normalization": "none"
+    },
+    {
+      "log": "preflight.log",
+      "original_sha256": "08b6c786c87990b5fdc88df14c470a0d9bc9f3ec51823ebd097a4c73a4665b05",
+      "stored_sha256": "909b1a9bc5a1fc7ff104a03c0732deccf29aea64ffb34183a4e754027461cff6",
+      "normalization": "trailing whitespace removed only; original hash retained and raw /tmp source unchanged"
+    }
+  ],
+  "supplemental_artifact_checks": [
+    {
+      "command": "python3 scripts/canonical-json.py --check",
+      "exit_code": 0,
+      "result": "all configured files byte-stable"
+    },
+    {
+      "command": "bash scripts/sync-website-data.sh --check",
+      "exit_code": 0,
+      "result": "192 mirrored files current"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "scope": "tracked diff before staging"
+    },
+    {
+      "command": "git diff --cached --check",
+      "initial_exit_code": 2,
+      "disposition": "Whitespace-only padding in two stored failure logs normalized with original/stored hashes; source unaffected.",
+      "final_exit_code": 0
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # specs/ — Authoritative execution / specification history
 
-> Proposal status: template + README only. Nothing reads `specs/` yet. No writer wired.
+> Current status: `TEMPLATE/` remains the proposed authoritative execution-history format; no runtime writer or cutover is wired. Spec Kit artifacts under `001-*` through `004-*` are under user-authorized local implementation as of 2026-10-17. They do not alter this template, create runtime authorization, or waive Feature 001's host-bound security and independent-review gates. See `PLANNING-INDEX.md`, `FEATURE-CATALOG-EVALUATION.md`, `PLANNING-READINESS.md`, and the current [Feature 001 consolidation audit](../docs/audits/FEATURE_001_CONSOLIDATION_PLAN.md).
 > Frozen window unchanged. `G0: OPEN`, `P2+: BLOCKED`.
 
 ## Responsibility separation (validated against existing architecture)

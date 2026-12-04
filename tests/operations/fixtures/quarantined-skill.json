@@ -1,0 +1,10 @@
+{
+  "contract_type": "skill-lifecycle",
+  "contract_version": "1.0.0",
+  "skill_id": "external-example",
+  "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "status": "quarantined",
+  "source": "external://candidate",
+  "submitter_id": "human:submitter",
+  "history": []
+}

@@ -1,0 +1,606 @@
+TAP version 13
+# 2026-11-04T03:18:06.757Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:06.901Z 76799 END execFileSync 150ms
+# 2026-11-04T03:18:06.901Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:07.006Z 76799 END execFileSync 105ms
+# 2026-11-04T03:18:07.008Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:07.150Z 76799 END execFileSync 143ms
+# 2026-11-04T03:18:07.151Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:07.226Z 76799 END execFileSync 76ms
+# 2026-11-04T03:18:07.286Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:07.297Z 76799 END fsyncSync 11ms
+# 2026-11-04T03:18:07.353Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:07.358Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:07.399Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:07.404Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:07.460Z 76799 BEGIN execFileSync git at createGitSourceReader (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:32:9)
+# 2026-11-04T03:18:07.571Z 76799 END execFileSync 113ms
+# 2026-11-04T03:18:07.657Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:07.663Z 76799 END fsyncSync 6ms
+# 2026-11-04T03:18:07.756Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:07.762Z 76799 END fsyncSync 7ms
+# 2026-11-04T03:18:07.865Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:07.884Z 76799 END fsyncSync 19ms
+# 2026-11-04T03:18:07.980Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:18:08.064Z 76799 END execFileSync 84ms
+# 2026-11-04T03:18:08.066Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:18:08.131Z 76799 END execFileSync 66ms
+# 2026-11-04T03:18:08.132Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:18:08.202Z 76799 END execFileSync 70ms
+# 2026-11-04T03:18:08.203Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:18:08.262Z 76799 END execFileSync 59ms
+# 2026-11-04T03:18:08.264Z 76799 BEGIN fsyncSync file at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:42:45)
+# 2026-11-04T03:18:08.269Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:08.272Z 76799 BEGIN fsyncSync directory at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:50:14)
+# 2026-11-04T03:18:08.277Z 76799 END fsyncSync 6ms
+# 2026-11-04T03:18:08.325Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:08.331Z 76799 END fsyncSync 6ms
+# 2026-11-04T03:18:08.399Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:08.404Z 76799 END fsyncSync 6ms
+# 2026-11-04T03:18:08.496Z 76799 BEGIN execFileSync git at createGitSourceReader (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:32:9)
+# 2026-11-04T03:18:08.566Z 76799 END execFileSync 71ms
+# 2026-11-04T03:18:08.656Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:08.747Z 76799 END execFileSync 91ms
+# 2026-11-04T03:18:08.748Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:08.865Z 76799 END execFileSync 118ms
+# 2026-11-04T03:18:08.866Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:08.967Z 76799 END execFileSync 102ms
+# 2026-11-04T03:18:08.968Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:09.005Z 76799 END execFileSync 37ms
+# 2026-11-04T03:18:09.012Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.018Z 76799 END fsyncSync 6ms
+# 2026-11-04T03:18:09.036Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.041Z 76799 END fsyncSync 6ms
+# 2026-11-04T03:18:09.063Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.067Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:18:09.079Z 76799 BEGIN execFileSync git at createGitSourceReader (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:32:9)
+# 2026-11-04T03:18:09.106Z 76799 END execFileSync 27ms
+# 2026-11-04T03:18:09.123Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.128Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:09.153Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.157Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:18:09.192Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.196Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:09.220Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.224Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:18:09.248Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.253Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:09.282Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:09.323Z 76799 END execFileSync 41ms
+# 2026-11-04T03:18:09.323Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:09.358Z 76799 END execFileSync 35ms
+# 2026-11-04T03:18:09.358Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:09.407Z 76799 END execFileSync 49ms
+# 2026-11-04T03:18:09.407Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:09.433Z 76799 END execFileSync 26ms
+# 2026-11-04T03:18:09.437Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.442Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:09.450Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.455Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:09.466Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.470Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:18:09.511Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:09.554Z 76799 END execFileSync 44ms
+# 2026-11-04T03:18:09.554Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:09.587Z 76799 END execFileSync 33ms
+# 2026-11-04T03:18:09.587Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:09.634Z 76799 END execFileSync 47ms
+# 2026-11-04T03:18:09.634Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:09.660Z 76799 END execFileSync 26ms
+# 2026-11-04T03:18:09.666Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.672Z 76799 END fsyncSync 6ms
+# 2026-11-04T03:18:09.679Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.683Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:18:09.693Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.697Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:18:09.707Z 76799 BEGIN execFileSync git at createGitSourceReader (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:32:9)
+# 2026-11-04T03:18:09.735Z 76799 END execFileSync 28ms
+# 2026-11-04T03:18:09.750Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.755Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:09.774Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:09.810Z 76799 END execFileSync 37ms
+# 2026-11-04T03:18:09.810Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:09.837Z 76799 END execFileSync 27ms
+# 2026-11-04T03:18:09.838Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:09.879Z 76799 END execFileSync 42ms
+# 2026-11-04T03:18:09.880Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:09.904Z 76799 END execFileSync 24ms
+# 2026-11-04T03:18:09.908Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.914Z 76799 END fsyncSync 6ms
+# 2026-11-04T03:18:09.921Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.925Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:09.933Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.938Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:09.945Z 76799 BEGIN execFileSync git at createGitSourceReader (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:32:9)
+# 2026-11-04T03:18:09.968Z 76799 END execFileSync 23ms
+# 2026-11-04T03:18:09.981Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:09.986Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:10.000Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:10.004Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:10.019Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:10.023Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:18:10.036Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:18:10.067Z 76799 END execFileSync 31ms
+# 2026-11-04T03:18:10.067Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:18:10.095Z 76799 END execFileSync 28ms
+# 2026-11-04T03:18:10.096Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:18:10.119Z 76799 END execFileSync 23ms
+# 2026-11-04T03:18:10.119Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:18:10.143Z 76799 END execFileSync 24ms
+# 2026-11-04T03:18:10.143Z 76799 BEGIN fsyncSync file at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:42:45)
+# 2026-11-04T03:18:10.149Z 76799 END fsyncSync 6ms
+# 2026-11-04T03:18:10.150Z 76799 BEGIN fsyncSync directory at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:50:14)
+# 2026-11-04T03:18:10.154Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:18:10.166Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:10.170Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:18:10.190Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:10.194Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:18:10.225Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:10.229Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:18:10.252Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:10.282Z 76799 END execFileSync 30ms
+# 2026-11-04T03:18:10.282Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:10.307Z 76799 END execFileSync 25ms
+# 2026-11-04T03:18:10.307Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:10.342Z 76799 END execFileSync 35ms
+# 2026-11-04T03:18:10.342Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:18:10.363Z 76799 END execFileSync 21ms
+# 2026-11-04T03:18:10.366Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:10.371Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:10.376Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:10.381Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:10.389Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:10.393Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:18:10.399Z 76799 BEGIN execFileSync git at createGitSourceReader (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:32:9)
+# 2026-11-04T03:18:10.419Z 76799 END execFileSync 20ms
+# 2026-11-04T03:18:10.431Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:10.435Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:18:10.447Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:10.451Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:18:10.467Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:10.472Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:10.484Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:18:10.509Z 76799 END execFileSync 25ms
+# 2026-11-04T03:18:10.509Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:18:10.532Z 76799 END execFileSync 23ms
+# 2026-11-04T03:18:10.532Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:18:10.553Z 76799 END execFileSync 21ms
+# 2026-11-04T03:18:10.553Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:18:10.576Z 76799 END execFileSync 23ms
+# 2026-11-04T03:18:10.577Z 76799 BEGIN fsyncSync file at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:42:45)
+# 2026-11-04T03:18:10.581Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:18:10.582Z 76799 BEGIN fsyncSync directory at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:50:14)
+# 2026-11-04T03:18:10.586Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:18:10.599Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:10.604Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:10.620Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:18:10.624Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:18:10.637Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:00.950Z 76799 END execFileSync 710313ms
+# 2026-11-04T03:30:00.951Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:00.974Z 76799 END execFileSync 24ms
+# 2026-11-04T03:30:00.974Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:01.045Z 76799 END execFileSync 71ms
+# 2026-11-04T03:30:01.046Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:01.066Z 76799 END execFileSync 21ms
+# 2026-11-04T03:30:01.070Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.075Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:01.080Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.085Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:01.104Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:01.133Z 76799 END execFileSync 29ms
+# 2026-11-04T03:30:01.133Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:01.156Z 76799 END execFileSync 23ms
+# 2026-11-04T03:30:01.156Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:01.188Z 76799 END execFileSync 32ms
+# 2026-11-04T03:30:01.188Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:01.206Z 76799 END execFileSync 18ms
+# 2026-11-04T03:30:01.210Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.216Z 76799 END fsyncSync 6ms
+# 2026-11-04T03:30:01.221Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.226Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:01.233Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.237Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:01.243Z 76799 BEGIN execFileSync git at createGitSourceReader (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:32:9)
+# 2026-11-04T03:30:01.263Z 76799 END execFileSync 20ms
+# 2026-11-04T03:30:01.272Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.277Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:01.287Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.290Z 76799 END fsyncSync 3ms
+# 2026-11-04T03:30:01.304Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.309Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:01.315Z 76799 BEGIN fsyncSync file at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:42:45)
+# 2026-11-04T03:30:01.320Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:01.320Z 76799 BEGIN fsyncSync directory at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:50:14)
+# 2026-11-04T03:30:01.325Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:01.335Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.340Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:01.358Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.363Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:01.402Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.407Z 76799 END fsyncSync 6ms
+# 2026-11-04T03:30:01.451Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.455Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:01.470Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:01.505Z 76799 END execFileSync 35ms
+# 2026-11-04T03:30:01.505Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:01.526Z 76799 END execFileSync 21ms
+# 2026-11-04T03:30:01.526Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:01.559Z 76799 END execFileSync 33ms
+# 2026-11-04T03:30:01.559Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:01.578Z 76799 END execFileSync 19ms
+# 2026-11-04T03:30:01.582Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.587Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:01.591Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.595Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:01.602Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.606Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:01.610Z 76799 BEGIN execFileSync git at createGitSourceReader (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:32:9)
+# 2026-11-04T03:30:01.631Z 76799 END execFileSync 21ms
+# 2026-11-04T03:30:01.640Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.644Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:01.653Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.657Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:01.670Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.674Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:01.682Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:01.703Z 76799 END execFileSync 21ms
+# 2026-11-04T03:30:01.703Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:01.720Z 76799 END execFileSync 17ms
+# 2026-11-04T03:30:01.721Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:01.738Z 76799 END execFileSync 17ms
+# 2026-11-04T03:30:01.738Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:01.759Z 76799 END execFileSync 21ms
+# 2026-11-04T03:30:01.759Z 76799 BEGIN fsyncSync file at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:42:45)
+# 2026-11-04T03:30:01.764Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:01.765Z 76799 BEGIN fsyncSync directory at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:50:14)
+# 2026-11-04T03:30:01.770Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:01.778Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.783Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:01.798Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.802Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:01.820Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.825Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:01.854Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:01.859Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:01.881Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:01.918Z 76799 END execFileSync 37ms
+# 2026-11-04T03:30:01.918Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:01.946Z 76799 END execFileSync 28ms
+# 2026-11-04T03:30:01.946Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:01.984Z 76799 END execFileSync 38ms
+# 2026-11-04T03:30:01.984Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:02.002Z 76799 END execFileSync 18ms
+# 2026-11-04T03:30:02.005Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.011Z 76799 END fsyncSync 6ms
+# 2026-11-04T03:30:02.015Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.020Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:02.025Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.030Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:02.035Z 76799 BEGIN execFileSync git at createGitSourceReader (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:32:9)
+# 2026-11-04T03:30:02.064Z 76799 END execFileSync 29ms
+# 2026-11-04T03:30:02.074Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.077Z 76799 END fsyncSync 3ms
+# 2026-11-04T03:30:02.088Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.094Z 76799 END fsyncSync 7ms
+# 2026-11-04T03:30:02.106Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.111Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:02.118Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:02.138Z 76799 END execFileSync 20ms
+# 2026-11-04T03:30:02.138Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:02.158Z 76799 END execFileSync 20ms
+# 2026-11-04T03:30:02.158Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:02.177Z 76799 END execFileSync 19ms
+# 2026-11-04T03:30:02.177Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:02.197Z 76799 END execFileSync 20ms
+# 2026-11-04T03:30:02.198Z 76799 BEGIN fsyncSync file at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:42:45)
+# 2026-11-04T03:30:02.202Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:02.203Z 76799 BEGIN fsyncSync directory at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:50:14)
+# 2026-11-04T03:30:02.206Z 76799 END fsyncSync 3ms
+# 2026-11-04T03:30:02.215Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.220Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:02.233Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.238Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:02.253Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:02.297Z 76799 END execFileSync 44ms
+# 2026-11-04T03:30:02.297Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:02.316Z 76799 END execFileSync 19ms
+# 2026-11-04T03:30:02.316Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:02.354Z 76799 END execFileSync 38ms
+# 2026-11-04T03:30:02.354Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:02.381Z 76799 END execFileSync 27ms
+# 2026-11-04T03:30:02.384Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.389Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:02.394Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.398Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:02.405Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.408Z 76799 END fsyncSync 3ms
+# 2026-11-04T03:30:02.413Z 76799 BEGIN execFileSync git at createGitSourceReader (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:32:9)
+# 2026-11-04T03:30:02.475Z 76799 END execFileSync 62ms
+# 2026-11-04T03:30:02.486Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.490Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:02.501Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.506Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:02.517Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.522Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:02.531Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:02.550Z 76799 END execFileSync 19ms
+# 2026-11-04T03:30:02.550Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:02.568Z 76799 END execFileSync 18ms
+# 2026-11-04T03:30:02.568Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:02.587Z 76799 END execFileSync 19ms
+# 2026-11-04T03:30:02.587Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:02.604Z 76799 END execFileSync 17ms
+# 2026-11-04T03:30:02.605Z 76799 BEGIN fsyncSync file at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:42:45)
+# 2026-11-04T03:30:02.609Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:02.610Z 76799 BEGIN fsyncSync directory at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:50:14)
+# 2026-11-04T03:30:02.615Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:02.623Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.627Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:02.639Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.644Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:02.658Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:02.682Z 76799 END execFileSync 24ms
+# 2026-11-04T03:30:02.683Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:02.702Z 76799 END execFileSync 19ms
+# 2026-11-04T03:30:02.702Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:02.730Z 76799 END execFileSync 28ms
+# 2026-11-04T03:30:02.730Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:02.745Z 76799 END execFileSync 15ms
+# 2026-11-04T03:30:02.748Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.753Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:02.757Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.762Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:02.767Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.771Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:02.775Z 76799 BEGIN execFileSync git at createGitSourceReader (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:32:9)
+# 2026-11-04T03:30:02.792Z 76799 END execFileSync 17ms
+# 2026-11-04T03:30:02.800Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.805Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:02.814Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.818Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:02.829Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.834Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:02.840Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:02.858Z 76799 END execFileSync 18ms
+# 2026-11-04T03:30:02.858Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:02.875Z 76799 END execFileSync 17ms
+# 2026-11-04T03:30:02.875Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:02.890Z 76799 END execFileSync 15ms
+# 2026-11-04T03:30:02.890Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:02.908Z 76799 END execFileSync 18ms
+# 2026-11-04T03:30:02.908Z 76799 BEGIN fsyncSync file at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:42:45)
+# 2026-11-04T03:30:02.913Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:02.914Z 76799 BEGIN fsyncSync directory at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:50:14)
+# 2026-11-04T03:30:02.918Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:02.926Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.930Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:02.940Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:02.945Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:02.955Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:02.977Z 76799 END execFileSync 22ms
+# 2026-11-04T03:30:02.977Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:02.995Z 76799 END execFileSync 18ms
+# 2026-11-04T03:30:02.995Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:03.021Z 76799 END execFileSync 26ms
+# 2026-11-04T03:30:03.021Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:03.036Z 76799 END execFileSync 15ms
+# 2026-11-04T03:30:03.038Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.043Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.047Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.051Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.056Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.060Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.064Z 76799 BEGIN execFileSync git at createGitSourceReader (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:32:9)
+# 2026-11-04T03:30:03.081Z 76799 END execFileSync 17ms
+# 2026-11-04T03:30:03.087Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.092Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.100Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.104Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.111Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.116Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.121Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:03.137Z 76799 END execFileSync 17ms
+# 2026-11-04T03:30:03.137Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:03.152Z 76799 END execFileSync 15ms
+# 2026-11-04T03:30:03.152Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:03.167Z 76799 END execFileSync 15ms
+# 2026-11-04T03:30:03.167Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:03.182Z 76799 END execFileSync 15ms
+# 2026-11-04T03:30:03.183Z 76799 BEGIN fsyncSync file at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:42:45)
+# 2026-11-04T03:30:03.188Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.188Z 76799 BEGIN fsyncSync directory at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:50:14)
+# 2026-11-04T03:30:03.193Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.202Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.206Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.217Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.221Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.231Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:03.252Z 76799 END execFileSync 21ms
+# 2026-11-04T03:30:03.252Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:03.268Z 76799 END execFileSync 16ms
+# 2026-11-04T03:30:03.269Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:03.293Z 76799 END execFileSync 25ms
+# 2026-11-04T03:30:03.293Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:03.307Z 76799 END execFileSync 14ms
+# 2026-11-04T03:30:03.310Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.315Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.318Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.322Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.326Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.330Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.333Z 76799 BEGIN execFileSync git at createGitSourceReader (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:32:9)
+# 2026-11-04T03:30:03.347Z 76799 END execFileSync 14ms
+# 2026-11-04T03:30:03.354Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.359Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.365Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.370Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.377Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.382Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.387Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:03.403Z 76799 END execFileSync 16ms
+# 2026-11-04T03:30:03.403Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:03.417Z 76799 END execFileSync 14ms
+# 2026-11-04T03:30:03.417Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:03.431Z 76799 END execFileSync 14ms
+# 2026-11-04T03:30:03.431Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:03.446Z 76799 END execFileSync 15ms
+# 2026-11-04T03:30:03.446Z 76799 BEGIN fsyncSync file at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:42:45)
+# 2026-11-04T03:30:03.451Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.451Z 76799 BEGIN fsyncSync directory at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:50:14)
+# 2026-11-04T03:30:03.455Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.461Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.465Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.482Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.487Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.516Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:03.536Z 76799 END execFileSync 20ms
+# 2026-11-04T03:30:03.536Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:03.552Z 76799 END execFileSync 16ms
+# 2026-11-04T03:30:03.552Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:03.575Z 76799 END execFileSync 23ms
+# 2026-11-04T03:30:03.575Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:03.588Z 76799 END execFileSync 13ms
+# 2026-11-04T03:30:03.590Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.595Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.598Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.602Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.606Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.610Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.616Z 76799 BEGIN execFileSync git at createGitSourceReader (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:32:9)
+# 2026-11-04T03:30:03.629Z 76799 END execFileSync 13ms
+# 2026-11-04T03:30:03.630Z 76799 BEGIN execFileSync git at createGitSourceReader (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:32:9)
+# 2026-11-04T03:30:03.643Z 76799 END execFileSync 13ms
+# 2026-11-04T03:30:03.653Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.658Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.665Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.669Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.676Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.680Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.685Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:03.699Z 76799 END execFileSync 14ms
+# 2026-11-04T03:30:03.699Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:03.712Z 76799 END execFileSync 13ms
+# 2026-11-04T03:30:03.712Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:03.726Z 76799 END execFileSync 14ms
+# 2026-11-04T03:30:03.726Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:03.739Z 76799 END execFileSync 13ms
+# 2026-11-04T03:30:03.740Z 76799 BEGIN fsyncSync file at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:42:45)
+# 2026-11-04T03:30:03.744Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.744Z 76799 BEGIN fsyncSync directory at Object.persist (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/broker-artifact-store.js:50:14)
+# 2026-11-04T03:30:03.748Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.753Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.758Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.767Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.771Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.784Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:03.803Z 76799 END execFileSync 19ms
+# 2026-11-04T03:30:03.803Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:03.818Z 76799 END execFileSync 15ms
+# 2026-11-04T03:30:03.818Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:03.840Z 76799 END execFileSync 22ms
+# 2026-11-04T03:30:03.840Z 76799 BEGIN execFileSync git at git (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:27:28)
+# 2026-11-04T03:30:03.852Z 76799 END execFileSync 12ms
+# 2026-11-04T03:30:03.854Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.859Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.862Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.866Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.870Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.874Z 76799 END fsyncSync 4ms
+# 2026-11-04T03:30:03.877Z 76799 BEGIN execFileSync git at createGitSourceReader (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:32:9)
+# 2026-11-04T03:30:03.889Z 76799 END execFileSync 12ms
+# 2026-11-04T03:30:03.896Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.900Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.905Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.910Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.916Z 76799 BEGIN fsyncSync file at /Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:755:10
+# 2026-11-04T03:30:03.921Z 76799 END fsyncSync 5ms
+# 2026-11-04T03:30:03.926Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:03.939Z 76799 END execFileSync 13ms
+# 2026-11-04T03:30:03.939Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:03.953Z 76799 END execFileSync 14ms
+# 2026-11-04T03:30:03.953Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:03.965Z 76799 END execFileSync 12ms
+# 2026-11-04T03:30:03.965Z 76799 BEGIN execFileSync git at object (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/git-source-reader.js:50:21)
+# 2026-11-04T03:30:03.978Z 76799 END execFileSync 13ms
+# Subtest: managed source broker reads the approved revision and returns only a persisted exact observation/receipt
+ok 1 - managed source broker reads the approved revision and returns only a persisted exact observation/receipt
+  ---
+  duration_ms: 1934.893042
+  type: 'test'
+  ...
+# Subtest: malformed tools/arguments and ungranted paths persist denial without output or reservation
+ok 2 - malformed tools/arguments and ungranted paths persist denial without output or reservation
+  ---
+  duration_ms: 631.051458
+  type: 'test'
+  ...
+# Subtest: signed but wrong host/model/runtime/revision evidence, bad signatures and expired evidence cannot open a broker
+ok 3 - signed but wrong host/model/runtime/revision evidence, bad signatures and expired evidence cannot open a broker
+  ---
+  duration_ms: 229.663125
+  type: 'test'
+  ...
+# Subtest: revoked verifier evidence and an unavailable audit journal fail closed before a read
+ok 4 - revoked verifier evidence and an unavailable audit journal fail closed before a read
+  ---
+  duration_ms: 262.039542
+  type: 'test'
+  ...
+# Subtest: one grant cannot change arguments after settlement and corrupt stored replies never become accepted output
+ok 5 - one grant cannot change arguments after settlement and corrupt stored replies never become accepted output
+  ---
+  duration_ms: 479.892125
+  type: 'test'
+  ...
+# Subtest: UTF-8 BOM and binary results round-trip to the exact approved source bytes
+not ok 6 - UTF-8 BOM and binary results round-trip to the exact approved source bytes
+  ---
+  duration_ms: 710850.791792
+  type: 'test'
+  location: '/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/managed-source-broker.test.js:89:1'
+  failureType: 'testCodeFailure'
+  error: 'task grant is not valid at the task-start acceptance time'
+  code: 'TASK_GRANT_EXPIRED'
+  stack: |-
+    failure (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:37:17)
+    reduceEvent (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:343:15)
+    Object.appendEventProtected (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/scripts/control-plane/run-reducer.js:705:3)
+    async managedSourceContext (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/fixtures/managed-source-context.js:81:53)
+    async TestContext.<anonymous> (/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow-completion/tests/control-plane/managed-source-broker.test.js:91:15)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: runtime revocation during dispatch or settlement withholds source bytes and blocks cached replies
+ok 7 - runtime revocation during dispatch or settlement withholds source bytes and blocks cached replies
+  ---
+  duration_ms: 776.998166
+  type: 'test'
+  ...
+# Subtest: one exact-event retry repairs a lost acknowledgement at each invocation boundary
+ok 8 - one exact-event retry repairs a lost acknowledgement at each invocation boundary
+  ---
+  duration_ms: 1636.258083
+  type: 'test'
+  ...
+# Subtest: competing broker handles cannot execute or settle the same grant twice
+ok 9 - competing broker handles cannot execute or settle the same grant twice
+  ---
+  duration_ms: 267.579084
+  type: 'test'
+  ...
+# Subtest: failed output persistence returns no content and cannot repeat an unresolved invocation
+ok 10 - failed output persistence returns no content and cannot repeat an unresolved invocation
+  ---
+  duration_ms: 204.640041
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 718480.239459

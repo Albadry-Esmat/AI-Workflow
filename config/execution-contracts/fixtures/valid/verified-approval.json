@@ -1,0 +1,22 @@
+{
+  "contract_type": "verified-approval",
+  "contract_version": "1.0.0",
+  "approval_id": "APR-0123456789abcdef",
+  "provider_id": "fixture-cognito",
+  "issuer": "https://fixture.auth.example",
+  "subject": "fixture-user-001",
+  "groups": ["aiw-approvers"],
+  "authentication_context": ["webauthn"],
+  "assertion_id": "assertion-fixture-0001",
+  "gate_id": "release",
+  "gate_class": "release",
+  "execution_id": "exec-001",
+  "subject_kind": "repo_head",
+  "subject_hash_algorithm": "sha256",
+  "subject_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "scope_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "decision": "approve",
+  "issued_at": "2030-01-01T00:00:00.000Z",
+  "expires_at": "2030-01-01T00:05:00.000Z",
+  "signature": "c2lnbmF0dXJl"
+}

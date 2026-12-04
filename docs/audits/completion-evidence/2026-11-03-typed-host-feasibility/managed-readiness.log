@@ -1,0 +1,18 @@
+TAP version 13
+# Subtest: test-only managed OpenCode submission is gated on the AIW readiness probe
+ok 1 - test-only managed OpenCode submission is gated on the AIW readiness probe
+  ---
+  duration_ms: 3199.345458
+  type: 'test'
+  ...
+# managed host with plugin: ready=true; providerRequests=2; marker=false
+# managed host after plugin failure: ready=false; providerRequests=0; marker=false
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4743.310667

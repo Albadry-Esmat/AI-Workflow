@@ -39,8 +39,11 @@ re.record({reviewerIdentity:id.createLauncherIdentity({agent:'reviewer',executio
 " > /dev/null || { bad "release fixture evidence"; }
 REL3_DID=$(node -e "
 const gd = require('$ROOT/scripts/gate-decisions');
-const rec = gd.record({ gate_id: 'release', gate_class: 'release', decision: 'approve', subject_kind: 'repo_head', subject_hash: '$HEAD_SHA', principal: { type: 'human', id: 'test-releaser', authenticated: true, source: 'test-fixture' }, scope: {}, reason: 'gov3 fixture release decision', execution_id: '$TREL3', policy_version: '1.1.0' });
+const fixture = require('$ROOT/tests/control-plane/verified-approval-fixture');
+(async () => {
+const rec = await fixture.recordVerified(gd, { gate_id: 'release', gate_class: 'release', decision: 'approve', subject_kind: 'repo_head', subject_hash_algorithm: 'sha1', subject_hash: '$HEAD_SHA', principal: { type: 'human', id: 'test-releaser', authenticated: true, source: 'test-fixture' }, scope: {}, reason: 'gov3 fixture release decision', execution_id: '$TREL3', policy_version: '1.1.0' });
 console.log(rec.decision_id);
+})().catch((error) => { console.error(error.stack || error.message); process.exit(1); });
 ")
 if node "$ROOT/scripts/release-review.js" --yes --decision-id "$REL3_DID" --thread "$TREL3" --bench-out /tmp/rel3-bench.json > /tmp/rel3-out.json 2>&1; then
   node -e "

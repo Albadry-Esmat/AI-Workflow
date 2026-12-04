@@ -245,6 +245,14 @@ cmd_start() {
     esac
   done
 
+  # Feature 001: generic native runtime launch has no task-bound grant or
+  # host-bound receipt path. Keep it fail-closed until the governed launcher
+  # becomes available; --help remains usable above.
+  if [[ -z "${AIW_EXEC_DRY_RUN:-}" ]] && ! node "$ROOT/scripts/control-plane/route-policy.js" assert aiw-start; then
+    echo -e "${RED}Error:${NC} direct runtime launch is blocked until it uses the Feature 001 authorization boundary."
+    return 1
+  fi
+
   local TARGET_DIR="$ROOT"
   local TARGET_GIVEN=0
   if [[ -n "$TARGET" ]]; then

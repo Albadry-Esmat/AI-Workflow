@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const fs = require("fs");
 const path = require("path");
+const { createStepResolver } = require("./planning/pipeline-step-resolver");
 
 const ROOT = path.resolve(__dirname, "..");
 const skillRoot = path.join(ROOT, ".agents", "skills");
@@ -13,6 +14,7 @@ const sourceSkills = new Set(
 
 const references = [];
 const errors = [];
+const resolveStep = createStepResolver({ root: ROOT });
 
 // Pipeline-scoped role specs: skills/pipelines/<name>.md files with frontmatter
 // `name:` are dispatch roles (e.g. phase-4c reviewer roles, phase-4g change-request
@@ -26,26 +28,15 @@ for (const filename of fs.readdirSync(pipelineRoot).filter((file) => file.endsWi
   if (nameMatch) pipelineRoles.add(nameMatch[1]);
 }
 
-function addSkillReference(pipeline, phase, skill) {
+function addSkillReference(pipeline, phase, skill, condition = null) {
   if (!skill || typeof skill.name !== "string") {
     errors.push(`${pipeline}:${phase} has a skill entry without a string name`);
     return;
   }
   const name = skill.name.split("@")[0];
   references.push({ pipeline, phase, name });
-  // Specialized pipeline templates may intentionally reserve a future skill
-  // behind a conditional phase.  Such references are valid only when the
-  // pipeline explicitly marks the step as a placeholder; all other unknown
-  // references remain fail-closed.
-  if (skill.config && skill.config.placeholder === true) {
-    if (typeof skill.config.reason !== "string" || skill.config.reason.trim() === "") {
-      errors.push(`${pipeline}:${phase} placeholder skill requires a non-empty config.reason`);
-    }
-    return;
-  }
-  if (!sourceSkills.has(name) && !pipelineRoles.has(name)) {
-    errors.push(`${pipeline}:${phase} references unknown skill: ${skill.name}`);
-  }
+  try { resolveStep(skill, { condition }); }
+  catch (error) { errors.push(`${pipeline}:${phase} ${error.code}: ${error.message}`); }
 }
 
 for (const filename of fs.readdirSync(pipelineRoot).filter((file) => file.endsWith(".json")).sort()) {
@@ -64,7 +55,7 @@ for (const filename of fs.readdirSync(pipelineRoot).filter((file) => file.endsWi
         errors.push(`${filename} contains a malformed phase`);
         continue;
       }
-      for (const skill of phase.skills) addSkillReference(filename, phase.id, skill);
+      for (const skill of phase.skills) addSkillReference(filename, phase.id, skill, phase.condition ?? null);
     }
   } else if (Array.isArray(pipeline.skills)) {
     for (const skill of pipeline.skills) addSkillReference(filename, "main", skill);

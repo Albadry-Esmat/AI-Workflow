@@ -290,36 +290,29 @@ else
   ok "no secrets in diagnostics"
 fi
 
-# 24. Launcher enforcement (failure): no session → fail closed, one concise
-#     actionable error, no partial state.
+# 24. Launcher enforcement: the OpenCode route is blocked before session/model
+#     resolution and before any partial execution state is created.
 if $NOSESSION node "$ROOT/scripts/aiw-run.js" --template quick-fix --thread mrc-t24-fail "enforcement probe" > /tmp/mrc-t24.txt 2>&1; then
-  bad "launcher must fail closed without session"
+  bad "launcher must keep the OpenCode route blocked"
 else
-  if grep -q "No model override is configured and no current runtime model could be resolved" /tmp/mrc-t24.txt \
+  if grep -q "ROUTE_BLOCKED: route 'aiw-run-opencode' is blocked" /tmp/mrc-t24.txt \
     && [ ! -e "$ROOT/.opencode/state/mrc-t24-fail" ]; then
-    ok "launcher failure path (concise error, no partial state)"
+    ok "launcher blocks before model resolution (no partial state)"
   else
-    bad "launcher failure semantics"; cat /tmp/mrc-t24.txt
+    bad "launcher blocked-route semantics"; cat /tmp/mrc-t24.txt
   fi
 fi
 
-# 25. Launcher enforcement (success): fixture session → verified resolution
-#     consumed + bound into trace.
+# 25. A valid model fixture must not override the blocked runtime route.
 if AIW_AVAILABLE_MODELS="$FX_OPENAI" AIW_RUNTIME_MODEL="$SESSION_OPENAI" node "$ROOT/scripts/aiw-run.js" --template quick-fix --thread mrc-t25-ok "enforcement probe" > /tmp/mrc-t25.txt 2>&1; then
-  node -e "
-const fs=require('fs');
-const recs=fs.readFileSync('$ROOT/.opencode/state/mrc-t25-ok/trace.jsonl','utf8').trim().split('\n').map((l)=>JSON.parse(l));
-const bound=recs.filter((r)=>r.model_resolution);
-if(bound.length===0)process.exit(1);
-const mr=bound[0].model_resolution;
-if(mr.model_requirement!=='tasks.quick-fix')process.exit(1);
-if(mr.selection_source!=='runtime'||mr.explicit_override!==false)process.exit(1);
-if(mr.selected_model_id!='$SESSION_OPENAI'||mr.resolution_result!=='resolved')process.exit(1);
-if(mr.requested_agent_override!==null||mr.global_override!==null)process.exit(1);
-if(bound[0].model!='$SESSION_OPENAI')process.exit(1);
-" && ok "launcher success path (inherited resolution bound)" || bad "launcher success resolution binding"
+  bad "model availability must not enable the blocked OpenCode route"
 else
-  bad "launcher success path must exit 0"; cat /tmp/mrc-t25.txt
+  if grep -q "ROUTE_BLOCKED: route 'aiw-run-opencode' is blocked" /tmp/mrc-t25.txt \
+    && [ ! -e "$ROOT/.opencode/state/mrc-t25-ok" ]; then
+    ok "valid model fixture cannot bypass blocked OpenCode route"
+  else
+    bad "launcher model-fixture route enforcement"; cat /tmp/mrc-t25.txt
+  fi
 fi
 rm -rf "$ROOT/.opencode/state/mrc-t24-fail" "$ROOT/.opencode/state/mrc-t25-ok"
 
@@ -335,18 +328,21 @@ else
   ok "adapters never resolve (consume verified resolution only)"
 fi
 
-# 27. orchestrate-workers enforces the same gate (failure + fixture success).
+# 27. Legacy worker orchestration remains blocked before model resolution,
+#     even when a valid model fixture is supplied.
 if $NOSESSION node "$ROOT/scripts/orchestrate-workers.js" --parent mrc-t27-fail --template quick-fix "probe" > /tmp/mrc-t27.txt 2>&1; then
-  bad "orchestrate-workers must fail closed without session"
+  bad "orchestrate-workers must keep its OpenCode route blocked"
 else
-  grep -q "No model override is configured" /tmp/mrc-t27.txt \
+  grep -q "ROUTE_BLOCKED: route 'worker-orchestration-opencode' is blocked" /tmp/mrc-t27.txt \
   && [ ! -e "$ROOT/.opencode/state/mrc-t27-fail" ] \
-  && ok "orchestrate-workers failure path" || bad "orchestrate-workers failure semantics"
+  && ok "orchestrate-workers blocks before model resolution (no partial state)" || bad "orchestrate-workers blocked-route semantics"
 fi
 if AIW_AVAILABLE_MODELS="$FX_OPENAI" AIW_RUNTIME_MODEL="$SESSION_OPENAI" node "$ROOT/scripts/orchestrate-workers.js" --parent mrc-t27-ok --template quick-fix "probe" > /tmp/mrc-t27-ok.txt 2>&1; then
-  ok "orchestrate-workers fixture success path"
+  bad "model availability must not enable legacy worker orchestration"
 else
-  bad "orchestrate-workers fixture success"; cat /tmp/mrc-t27-ok.txt
+  grep -q "ROUTE_BLOCKED: route 'worker-orchestration-opencode' is blocked" /tmp/mrc-t27-ok.txt \
+  && [ ! -e "$ROOT/.opencode/state/mrc-t27-ok" ] \
+  && ok "valid model fixture cannot bypass blocked worker route" || { bad "orchestrate-workers model-fixture route enforcement"; cat /tmp/mrc-t27-ok.txt; }
 fi
 rm -rf "$ROOT/.opencode/state/mrc-t27-fail" "$ROOT/.opencode/state/mrc-t27-ok" "$ROOT/.opencode/state/mrc-t27-ok-w0" "$ROOT/.opencode/state/store/mrc-t27-ok"
 

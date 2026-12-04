@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-03",
+  "state": "reviewed_component_foundation_not_host_or_release_acceptance",
+  "parent_checkpoint": "64e474c829785b6e2f1a695201ff1e602c4f0ef8",
+  "branch": "codex/project-completion-20261102",
+  "source_manifest_sha256": "a7d330c3f1bd9ab3b83b254242d607140f9492ebf62cffafdfba50b67b565bd4",
+  "source_manifest_changes_after_capture": [],
+  "commands": [
+    {
+      "command": "make validate",
+      "exit_code": 0,
+      "log": "make-validate.log",
+      "component_tests": {
+        "passed": 168,
+        "failed": 0,
+        "skipped": 5,
+        "total": 173
+      },
+      "python_slo_tests": {
+        "passed": 4,
+        "failed": 0
+      },
+      "execution_contract_checks": 54
+    },
+    {
+      "command": "bash scripts/preflight-check.sh",
+      "exit_code": 0,
+      "log": "preflight.log"
+    },
+    {
+      "command": "node --test tests/control-plane/invocation-lifecycle.test.js",
+      "exit_code": 0,
+      "log": "lifecycle.log",
+      "tests": {
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "focused_reviews": {
+    "scope": "New invocation intent and existing reducer lifecycle; no actual host or final T035 acceptance",
+    "correctness": "Task-success promotion and output-digest binding findings corrected. Independent recheck passed 11/11 with no remaining actionable scoped finding.",
+    "security": "Task-success promotion and unsafe inherited/accessor/toJSON persistence findings corrected. Independent recheck passed 11/11 with no remaining actionable scoped finding.",
+    "effects": "Only disposable component fixtures; no host/native/system-query diagnostics in these reviews."
+  },
+  "limits": [
+    "No adapter is registered or invoked by this protocol; v2 workflow starts remain blocked.",
+    "Component tests use ephemeral signing keys and an in-process fixture route that never changes the canonical registry.",
+    "Actual broker-mediated effects, protected monotonic state/consumption coupling, provider/content authenticity and independent uncertain-outcome reconciliation remain open.",
+    "Historical v1 run events/receipts remain explicit legacy data; they are not proof of a newly mediated host effect.",
+    "Flat-file compatibility is retained, but file locks/signatures are not an external transaction or protection against privileged rollback/partial killed append.",
+    "Prior raw installed-host qualification failure remains retained in the separate feasibility evidence folder; this checkpoint cannot establish complete release readiness."
+  ],
+  "log_provenance": [
+    {
+      "log": "lifecycle.log",
+      "original_sha256": "3ed50e8cdb3e3cbb91290cec29d60ee043b76a337258024ef1334d5920775954",
+      "stored_sha256": "3ed50e8cdb3e3cbb91290cec29d60ee043b76a337258024ef1334d5920775954",
+      "normalization": "none"
+    },
+    {
+      "log": "make-validate.log",
+      "original_sha256": "9cb1ff1a6bd1440a215fbb25540725f81f54893beecf5be8affd59668dc2858a",
+      "stored_sha256": "9cb1ff1a6bd1440a215fbb25540725f81f54893beecf5be8affd59668dc2858a",
+      "normalization": "none"
+    },
+    {
+      "log": "preflight.log",
+      "original_sha256": "7a7f68e7d898ba10cfb5d1a546cb127564367034e42be8bae85c8cdd30117c25",
+      "stored_sha256": "7a7f68e7d898ba10cfb5d1a546cb127564367034e42be8bae85c8cdd30117c25",
+      "normalization": "none"
+    }
+  ]
+}

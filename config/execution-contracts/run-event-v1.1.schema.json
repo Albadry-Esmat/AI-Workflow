@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/execution/run-event-v1.1.schema.json",
+  "title": "AI-Workflow Run Event",
+  "description": "Append-only, sequence-numbered event used to reconstruct control-plane state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_type",
+    "contract_version",
+    "event_id",
+    "run_id",
+    "sequence",
+    "event_type",
+    "occurred_at",
+    "actor_id",
+    "payload",
+    "previous_hash",
+    "event_hash",
+    "producer_key_id",
+    "producer_signature"
+  ],
+  "properties": {
+    "contract_type": {
+      "const": "run-event",
+      "type": "string"
+    },
+    "contract_version": {
+      "const": "1.1.0",
+      "type": "string"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^EVT-[0-9a-f]{16}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^RUN-[0-9a-f]{12}$"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "RUN_CREATED",
+        "NORMAL_TASK_SUBMITTED",
+        "GRANT_ISSUED",
+        "GRANT_REVOKED",
+        "TASK_QUEUED",
+        "TASK_STARTED",
+        "TASK_SUCCEEDED",
+        "TASK_FAILED",
+        "TASK_BLOCKED",
+        "GATE_REQUESTED",
+        "GATE_APPROVED",
+        "GATE_DENIED",
+        "RETRY_SCHEDULED",
+        "RECOVERY_DECIDED",
+        "CAPABILITY_DECIDED",
+        "RUNTIME_RECEIPT_RECORDED",
+        "ROUTE_DISPOSITION_RECORDED",
+        "RUN_COMPLETED",
+        "RUN_FAILED",
+        "RUN_BLOCKED",
+        "RUN_CANCELLED",
+        "INVOCATION_PREPARED",
+        "INVOCATION_DISPATCHED",
+        "INVOCATION_ABORTED",
+        "INVOCATION_UNCERTAIN",
+        "INVOCATION_OBSERVED"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z][A-Z0-9_-]{1,99}$"
+    },
+    "grant_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^GRANT-[0-9a-f]{16}$"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "previous_hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "event_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "producer_key_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "producer_signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+      "maxLength": 1024
+    }
+  }
+}

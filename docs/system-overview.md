@@ -55,7 +55,7 @@ A production-grade AI agent ecosystem that transforms raw ideas into deployed so
 - **SEO Optimization** — Metadata, semantic markup, and crawlability improvements
 - **Completeness Audit** — Verify implementation coverage against requirements before release
 - **Deployment Strategy** — Environments, promotion rules, rollback plans, and feature flags
-- **CI/CD Scaffold** — Generate executable GitHub Actions/GitLab CI YAML, Dockerfiles, and Kubernetes manifests from deployment strategy
+- **CI/CD Scaffold** — Generate supported non-GitHub CI/local runner configuration, Dockerfiles, and Kubernetes manifests; GitHub Actions output is prohibited
 - **Documentation Generation** — Auto-generate API docs, ADRs, and READMEs from pipeline data
 - **Documentation Maintenance** — Detect and repair stale docs after every system change
 - **Rollback & Recovery** — Revert pipeline state to prior snapshot on critical failure

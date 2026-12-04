@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/execution/route-disposition.schema.json",
+  "title": "AI-Workflow Route Disposition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_type", "contract_version", "route_id", "entrypoint", "mode", "authorization_path", "status", "rationale"],
+  "properties": {
+    "contract_type": { "const": "route-disposition" },
+    "contract_version": { "const": "1.0.0" },
+    "route_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,120}$" },
+    "entrypoint": { "type": "string", "minLength": 1, "maxLength": 240 },
+    "mode": { "type": "string", "enum": ["governed", "unmanaged-read-only", "blocked"] },
+    "authorization_path": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "status": { "type": "string", "enum": ["verified", "unverified", "blocked"] },
+    "rationale": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "enabled": { "type": "boolean" },
+    "adapter_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,80}$" },
+    "mcp_server_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,80}$" }
+  },
+  "allOf": [
+    { "if": { "properties": { "mode": { "const": "governed" } }, "required": ["mode"] }, "then": { "properties": { "status": { "const": "verified" }, "authorization_path": { "contains": { "const": "feature-001-host-interposer" } } } } },
+    { "if": { "properties": { "mode": { "const": "unmanaged-read-only" } }, "required": ["mode"] }, "then": { "properties": { "authorization_path": { "contains": { "const": "read-only-enforcement" } } } } }
+  ]
+}

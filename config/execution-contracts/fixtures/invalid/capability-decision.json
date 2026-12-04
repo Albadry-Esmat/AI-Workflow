@@ -1,0 +1,3 @@
+{
+  "contract_type": "capability-decision", "contract_version": "1.0.0", "decision_id": "DECISION-1111111111111111", "grant_id": "GRANT-1111111111111111", "allowed": "allow", "reason_code": "NO_BOUND_GRANT", "evaluated_at": "2026-10-17T10:00:00Z", "policy_version": "1.0.0", "route_id": "aiw-run-opencode"
+}

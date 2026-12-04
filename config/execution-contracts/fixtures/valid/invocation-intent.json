@@ -1,0 +1,16 @@
+{
+  "contract_type": "invocation-intent",
+  "contract_version": "1.0.0",
+  "run_id": "RUN-0123456789ab",
+  "task_id": "T002",
+  "grant_id": "GRANT-0123456789abcdef",
+  "decision_id": "DECISION-0123456789abcdef",
+  "adapter_id": "fixture-only",
+  "route_id": "aiw-run-opencode",
+  "tool": "read",
+  "path": "specs/spec.md",
+  "grant_sha256": "a56bae14030c85e5e1b0532e1eb42fed55d7e3d5f440eec155578dfdfc8f6345",
+  "decision_sha256": "396436b90a32390abd456c1df6fd342e4ad52421fa7117ea9e53efad1a455a31",
+  "argument_sha256": "861aef8e2aa81d753f829f15184e28575e4ba40c56f1200c6997c6f27b4445b7",
+  "invocation_id": "INV-a7496d102111a76ce57cbfd34f1b0c911ea6e23133cbfb079ec139ae4eec8c92"
+}

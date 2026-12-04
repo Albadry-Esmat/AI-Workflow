@@ -4,8 +4,8 @@
 // non-interactive entry with the runtime's OWN auth. AIW holds zero model credentials.
 // Fail-closed: unauthenticated runtime, non-read-only tool, timeout, or any error
 // returns { denied|failed } — never a fabricated result.
-// v1 supports: codex (`codex exec --json`, default read-only sandbox),
-// claude-code (`claude -p --bare`, read-only tool allowlist).
+// v1 supports: codex (`codex exec --sandbox read-only --json`),
+// claude-code (`claude -p --bare --tools Read`, read-only tool allowlist).
 const { spawnSync } = require('node:child_process');
 const checkpointer = require('./checkpointer');
 const gateway = require('./policy-gateway');
@@ -15,9 +15,17 @@ const { checkAuth } = require('./runtime-auth');
 // Only read-class tools may go live. Anything else is denied before dispatch.
 const LIVE_TOOLS = new Set(['read']);
 
+function codexExecArgs(prompt) {
+  return ['exec', '--sandbox', 'read-only', '--json', prompt];
+}
+
+function claudeExecArgs(prompt) {
+  return ['-p', prompt, '--bare', '--no-session-persistence', '--output-format', 'json', '--tools', 'Read', '--allowedTools', 'Read', '--max-turns', '3'];
+}
+
 function runCodex(prompt, { timeoutMs = 180000, cwd } = {}) {
   const t0 = Date.now();
-  const r = spawnSync('codex', ['exec', '--json', prompt], {
+  const r = spawnSync('codex', codexExecArgs(prompt), {
     encoding: 'utf8', timeout: timeoutMs, cwd, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 10 * 1024 * 1024,
   });
   const latency_ms = Date.now() - t0;
@@ -47,7 +55,7 @@ function runCodex(prompt, { timeoutMs = 180000, cwd } = {}) {
 
 function runClaude(prompt, { timeoutMs = 180000, cwd } = {}) {
   const t0 = Date.now();
-  const r = spawnSync('claude', ['-p', prompt, '--bare', '--no-session-persistence', '--output-format', 'json', '--allowedTools', 'Read', '--max-turns', '3'], {
+  const r = spawnSync('claude', claudeExecArgs(prompt), {
     encoding: 'utf8', timeout: timeoutMs, cwd, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 10 * 1024 * 1024,
   });
   const latency_ms = Date.now() - t0;
@@ -68,8 +76,11 @@ function runClaude(prompt, { timeoutMs = 180000, cwd } = {}) {
 }
 
 const RUNNERS = { 'codex': runCodex, 'claude-code': runClaude };
+const RUNNER_IDS = Object.freeze(Object.keys(RUNNERS));
 
 function dispatch(threadId, { adapter = 'codex', prompt, model_id = null, model_tier = null, tier_hint = null, model_resolution = null, agent_identity = null, gate_id = null, subject_hash = null, execution_id = null, tool = 'read', targetPath = '', approval = null, timeoutMs } = {}) {
+  try { require('./control-plane/route-policy').assertRouteInvocable(`live-dispatch-${adapter}`, { tool }); }
+  catch (error) { return { denied: true, code: error.code, reason: error.message }; }
   if (!RUNNERS[adapter]) return { failed: true, reason: `live dispatch not yet implemented for adapter: ${adapter} (v1 supports: ${Object.keys(RUNNERS).join(', ')})` };
   if (!LIVE_TOOLS.has(tool)) return { denied: true, reason: `live dispatch allows read-only tools only (got: ${tool || '(empty)'})` };
   const auth = checkAuth(adapter);
@@ -93,4 +104,4 @@ function dispatch(threadId, { adapter = 'codex', prompt, model_id = null, model_
   if (!res.ok) return { failed: true, reason: res.timedOut ? `${adapter} exec timed out` : `${adapter} exec failed (code ${res.code}): ${res.stderrTail}`, trace_id: rec.trace_id, latency_ms: res.latency_ms };
   return { ok: true, final: res.final, usage: res.usage, trace_id: rec.trace_id, latency_ms: res.latency_ms };
 }
-module.exports = { dispatch, LIVE_TOOLS };
+module.exports = { dispatch, LIVE_TOOLS, RUNNER_IDS, codexExecArgs, claudeExecArgs };

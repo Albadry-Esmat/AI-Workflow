@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "integration", "entries"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "integration": { "const": "spec-kit" },
+    "entries": {
+      "type": "array", "maxItems": 100,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "name", "path", "version", "format", "sha256", "upstream_sha256", "dispatchable"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^INT-SPECKIT-[A-Z-]+$" },
+          "name": { "type": "string", "pattern": "^speckit-[a-z]+(?:-[a-z]+)*$" },
+          "path": { "type": "string", "pattern": "^\\.agents/skills/speckit-[a-z]+(?:-[a-z]+)*/SKILL\\.md$" },
+          "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+          "format": { "enum": ["spec-kit-command", "retired-command"] },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "upstream_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "dispatchable": { "const": false }
+        }
+      }
+    }
+  }
+}

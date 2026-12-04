@@ -87,6 +87,19 @@ fi
 # ── 2. SKILL.md required sections ─────────────────────────────────────────────
 header "2/10 — SKILL.md required sections (12-keyword check)"
 
+# Imported commands retain their upstream workflow format. Only exact,
+# content-bound declarations passing their own validator use that format.
+INTEGRATION_SKILLS=""
+INTEGRATION_COUNT=0
+if INTEGRATION_SKILLS=$(node scripts/skill-inventory.js --integration-names); then
+  for integration_skill in $INTEGRATION_SKILLS; do
+    INTEGRATION_COUNT=$((INTEGRATION_COUNT+1))
+  done
+  _ok "Canonical inventory and integration formats validated ($INTEGRATION_COUNT integrations)"
+else
+  _fail "Canonical skill/integration inventory is invalid"
+fi
+
 REQUIRED_SECTIONS=(
   "Purpose"
   "Inputs"
@@ -119,6 +132,11 @@ META_SKILLS=(
 for skill_dir in .agents/skills/*/; do
   skill_name=$(basename "$skill_dir")
   skill_file="${skill_dir}SKILL.md"
+
+  if [[ " $INTEGRATION_SKILLS " == *" $skill_name "* ]]; then
+    _ok "(validated integration workflow) $skill_file"
+    continue
+  fi
 
   # Check if this skill is on the meta-format exemption list
   skip=0
@@ -169,13 +187,14 @@ fi
 # ── 4. Count consistency ───────────────────────────────────────────────────────
 header "4/10 — Skill count: index.yaml vs .agents/skills/"
 INDEX_COUNT=$(grep -c "^- id:" skills/index.yaml || echo 0)
-DIR_COUNT=$(find .agents/skills -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')
+DIR_COUNT=$(find .agents/skills -mindepth 1 -maxdepth 1 \( -type d -o -type l \) 2>/dev/null | wc -l | tr -d ' ')
 echo "  index.yaml entries : $INDEX_COUNT"
+echo "  integration workflows : $INTEGRATION_COUNT"
 echo "  .agents/skills/  : $DIR_COUNT"
-if [[ "$INDEX_COUNT" -eq "$DIR_COUNT" ]]; then
-  _ok "Counts match ($INDEX_COUNT)"
+if [[ "$((INDEX_COUNT+INTEGRATION_COUNT))" -eq "$DIR_COUNT" ]]; then
+  _ok "Counts match ($INDEX_COUNT portable + $INTEGRATION_COUNT integration workflows)"
 else
-  _fail "Count mismatch — index.yaml ($INDEX_COUNT) vs .agents/skills/ directory ($DIR_COUNT)"
+    _fail "Count mismatch — index.yaml ($INDEX_COUNT) + integrations ($INTEGRATION_COUNT) vs .agents/skills/ directory ($DIR_COUNT)"
   echo "         Fix: ensure every SKILL.md directory has a corresponding entry in index.yaml"
 fi
 
