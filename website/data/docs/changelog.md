@@ -26,6 +26,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Expanded the source-qualified completion register from 443 to 555 records, including deferred efficiency work, historical readiness findings and reviewer-owned criteria; added collision/mirror accounting and deterministic validation without inferring closure.
+- Documentation review confirms all 555 source records remain `needs_verification`, the 43 efficiency rows remain deferred until M0–M7 are green, and TASK-1003 remains `in_progress` rather than accepted; legacy work-item originals may be gitignored and unavailable in clean checkouts.
+
 ### Completion baseline — 2026-11-03
 
 - Added a separately keyed immutable-source reconciliation service and run-event v1.2 with explicit v1.0/v1.1 readers. It validates original historical admission, independently compares saved results with approved Git objects, preserves exact producer receipts and leaves missing evidence uncertain. Live audit retries reuse exact bytes; expired/stale candidates are fully embedded and certificate-bound before durable retirement. Twenty-one focused reported tests cover crash/retry/expiry, lost acknowledgements, source substitution and cancellation. Broader effects, full host/runtime integration and final acceptance remain open.
