@@ -1,8 +1,10 @@
 # Remaining work and phased delivery plan
 
 **Date:** 2026-12-04  
-**Baseline:** local `main`, `929ab8d69842016cdeaf5e375cbe93b3475984a4`  
-**Status:** proposed planning refresh; no implementation, approval, task-status transition, or publication.
+**Original baseline:** local `main`, `929ab8d69842016cdeaf5e375cbe93b3475984a4`
+
+**Current refresh:** `c138273c7cb2553aa440b74c92db054977f4eab5` on `completion/m0-scope-reconciliation`
+**Status:** planning baseline updated; milestones remain open until their exit gates are met.
 
 ## 1. Outcome and scope
 
@@ -69,6 +71,22 @@ contracts 57 pass; component tests 228 pass / 1 fail / 7 skip; Python SLO tests 
 `spawnSync rg ENOENT`; the parity failure is that the installed discovery command could not run.
 These are environment-specific observations, not replacements for the historical November evidence.
 The website check-mode mutation was reproduced in an isolated copy.
+
+### Current completion-session reconciliation (2026-12-04)
+
+- The owner selected **current product scope first**. R1–R5 are explicitly deferred until M0–M7 are
+  complete and green; deferral does not remove their source records. This resolves TASK-1000's scope
+  question and is recorded in `specs/PROJECT-COMPLETION-LEDGER.json#scope_inputs`.
+- Remote `main` is `c138273c7cb2553aa440b74c92db054977f4eab5` (PR #60). Two preserved sibling worktrees
+  are both clean and detached at `929ab8d69842016cdeaf5e375cbe93b3475984a4`; neither was modified or
+  removed. The only remote branch besides `main` was `docs/remaining-work-phased-plan`, the merged PR #60
+  head. After verifying its exact SHA and merged PR state, the local and remote merged branch refs were
+  deleted; the remote now has only `main`.
+- Issue #50 was triaged and kept open: PRs #51/#52 merged, but the original A0/W0 one-shot authorities
+  expired and no current witness completion was found. It must not be closed or acted on without fresh
+  owner authorization and successful witness evidence.
+- M1 regression repairs are being applied as a distinct implementation package. They do not imply that
+  remaining M0 register/SC-006 reconciliation or M2–M7 work is complete.
 
 ## 3. Delivery phases
 

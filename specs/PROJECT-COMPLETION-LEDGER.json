@@ -15,12 +15,15 @@
     "url": "https://github.com/Albadry-Esmat/AI-Workflow.git",
     "confirmed_by_user": true,
     "remote_configured_locally": true,
-    "observed_remote_main": "f7548a8bd4034499bb8919f910750881b8c280bd",
+    "observed_remote_main": "c138273c7cb2553aa440b74c92db054977f4eab5",
+    "remote_heads_after_cleanup": {
+      "main": "c138273c7cb2553aa440b74c92db054977f4eab5"
+    },
     "observed_remote_branches": {
       "codex/standalone-without-github-automation": "6f3edef6e3587aa5754cb5535dd4e048d23f1b9a",
       "governance/w0-retry-20261001": "755c9f8f0cb64dbdf10670b2109333956424cd61",
       "governance/w0-witness-chain-fix-20261001": "0333081e8437ae23d5dd33e746034fcce61e1ee5",
-      "main": "f7548a8bd4034499bb8919f910750881b8c280bd"
+      "main": "c138273c7cb2553aa440b74c92db054977f4eab5"
     },
     "protected_main": true,
     "force_push_allowed": false,
@@ -33,9 +36,14 @@
   "scope_inputs": [
     {
       "id": "scope",
-      "status": "awaiting_user_response",
+      "status": "resolved_by_user",
       "question": "All accepted current project work with explicit legacy/research reconciliation, or every research concept as implementation scope?",
-      "working_assumption": "Current accepted product scope; no future concept is silently excluded."
+      "working_assumption": "Current accepted product scope; no future concept is silently excluded.",
+      "decision": "Complete the current product scope first. Keep research items R1-R5 out of implementation until M0-M7 are complete and their acceptance checks are green.",
+      "decided_by": "repository owner (user)",
+      "decision_source": "2026-12-04 user instruction in this session",
+      "decided_at": "2026-12-04",
+      "scope_boundary": "All accepted current-product requirements and source obligations remain in M0-M7, including explicit legacy disposition. Research proposals are deferred until then; deferral is not deletion."
     }
   ],
   "delivery_requirements": [
@@ -547,7 +555,7 @@
         "CMP-REQ-002",
         "CMP-REQ-012"
       ],
-      "status": "pending",
+      "status": "verified_local",
       "complexity": 3,
       "estimate_confidence": "medium",
       "owner": "assistant",
@@ -560,7 +568,12 @@
       "acceptance_criteria": [
         "User scope response is recorded; accepted scope and explicitly excluded concepts are enumerated."
       ],
-      "evidence": []
+      "evidence": [
+        "2026-12-04 user instruction in this session",
+        "specs/PROJECT-COMPLETION-LEDGER.json#scope_inputs"
+      ],
+      "verification_note": "Owner-directed scope is current product first. Research items R1-R5 are explicitly deferred until M0-M7 are complete and green; deferral is not deletion. Exact response is preserved in scope_inputs.",
+      "final_candidate_acceptance": "pending_M6"
     },
     {
       "id": "TASK-1001",
@@ -612,7 +625,7 @@
         "CMP-REQ-002",
         "001:FR-008"
       ],
-      "status": "pending",
+      "status": "verified_local",
       "complexity": 5,
       "estimate_confidence": "medium",
       "owner": "assistant",
@@ -625,7 +638,14 @@
       "acceptance_criteria": [
         "Each branch delta has retained/represented/superseded disposition with source hashes; remote main and standalone branch are included."
       ],
-      "evidence": []
+      "evidence": [
+        "2026-12-04 git worktree list --porcelain",
+        "2026-12-04 git branch -avv and git ls-remote --heads origin",
+        "PR #59 merge commit 929ab8d69842016cdeaf5e375cbe93b3475984a4",
+        "PR #60 merge commit c138273c7cb2553aa440b74c92db054977f4eab5"
+      ],
+      "verification_note": "Both sibling checkouts are clean and detached at 929ab8d, an ancestor of current main; preserved without modification. The PR #60 local/remote branch pointed to 4e3c14f, verified merged at c138273c, then deleted locally and remotely. Remote branch listing now contains only main. No force push or deletion of worktree/source data.",
+      "final_candidate_acceptance": "pending_M6"
     },
     {
       "id": "TASK-1003",
@@ -10206,11 +10226,65 @@
     },
     "reconciliation_rule": "Compare content and patch equivalence; do not cherry-pick merged/squashed equivalents blindly."
   },
+  "refresh_2026_12_04": {
+    "method": "Fetched origin/main and verified refs with git ls-remote after PR #60 merged; no force push or direct main push.",
+    "observed_remote_main": "c138273c7cb2553aa440b74c92db054977f4eab5",
+    "merged_pr": {
+      "number": 60,
+      "merge_commit": "c138273c7cb2553aa440b74c92db054977f4eab5",
+      "head_commit": "4e3c14fe4e2051980f9196a200528e37e0d8b356"
+    },
+    "current_local_branch": "completion/m0-scope-reconciliation",
+    "current_local_base": "c138273c7cb2553aa440b74c92db054977f4eab5",
+    "scope_decision": "current product first; R1-R5 only after M0-M7 are complete and green",
+    "local_worktrees": [
+      {
+        "path": "AI-Workflow",
+        "branch": "completion/m0-scope-reconciliation",
+        "head": "c138273c7cb2553aa440b74c92db054977f4eab5",
+        "working_tree": "clean before scoped changes"
+      },
+      {
+        "path": "AI-Workflow-001",
+        "branch": null,
+        "head": "929ab8d69842016cdeaf5e375cbe93b3475984a4",
+        "working_tree": "clean; detached; preserved"
+      },
+      {
+        "path": "AI-Workflow-completion",
+        "branch": null,
+        "head": "929ab8d69842016cdeaf5e375cbe93b3475984a4",
+        "working_tree": "clean; detached; preserved"
+      }
+    ],
+    "merged_predecessor_prs": [
+      {
+        "number": 51,
+        "merge_commit": "e51a2d9a1c0585d2976f003fb7918566d292f731",
+        "disposition": "merged; W0 witness attempt was superseded after workflow failure"
+      },
+      {
+        "number": 52,
+        "merge_commit": "50ff297b618a034de0ca3e65e501f4101b6ce759",
+        "disposition": "merged; fixes predecessor witness-chain verification"
+      }
+    ],
+    "cleaned_merged_branch": {
+      "branch": "docs/remaining-work-phased-plan",
+      "head": "4e3c14fe4e2051980f9196a200528e37e0d8b356",
+      "merged_pr": 60,
+      "merge_commit": "c138273c7cb2553aa440b74c92db054977f4eab5",
+      "deleted_local": true,
+      "deleted_remote": true,
+      "verified_remote_after_cleanup": "only main remains"
+    },
+    "issue_50_triage": "Open historical security-governance follow-up; PRs #51 and #52 merged, but the original one-shot A0/W0 authorities expired and no current witness completion was verified. Owner-visible triage comment posted; needs-triage label removed. Keep open; do not reuse expired authority or infer closure."
+  },
   "progress": {
-    "updated_date": "2026-11-04",
-    "workspace": "AI-Workflow-completion sibling checkout",
-    "branch": "codex/project-completion-20261102",
-    "base_revision": "f7548a8bd4034499bb8919f910750881b8c280bd",
+    "updated_date": "2026-12-04",
+    "workspace": "AI-Workflow primary checkout",
+    "branch": "completion/m0-scope-reconciliation",
+    "base_revision": "c138273c7cb2553aa440b74c92db054977f4eab5",
     "locally_verified_task_count": 12,
     "locally_verified_is_not_release_acceptance": true,
     "current_focus": [
