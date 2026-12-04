@@ -971,9 +971,10 @@
         "docs/audits/PROJECT_COMPLETION_PROGRESS.md",
         "docs/audits/completion-evidence/2026-11-03/verification.json",
         "docs/audits/completion-evidence/2026-11-04-journal-recovery/verification.json",
-        "docs/protected-journal-recovery.md"
+        "docs/protected-journal-recovery.md",
+        "docs/remaining-work-plan-2026-12-04.md#current-completion-session-reconciliation"
       ],
-      "verification_note": "Current frozen-source full validation and sequential preflight pass208 components,0fail,7skip (215 total), plus4Python tests. The seven opt-in skips remain disclosed; actualhost5 and localdatabase3 pass separately. Final exact-candidate acceptance remains pending M6.",
+      "verification_note": "At revision 4a50ae8f79a98c26a72c729397c482d7d583686e, `make setup` completed in a clean linked worktree using isolated HOME and Python 3.11.16; fresh-worktree `make validate` and `make preflight` passed. Primary-checkout M1 acceptance also passed: skill validation 226/0, runtime parity 13/0, canonical JSON, 192-file website mirror, 130-file Markdown links, component suite 241 passed/0 failed/7 explicit skips, full validate, and preflight. Website stale/malformed checks failed without mutation and fresh check passed. Final exact-candidate acceptance remains pending M6.",
       "final_candidate_acceptance": "pending_M6"
     },
     {
