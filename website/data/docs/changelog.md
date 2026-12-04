@@ -3,6 +3,7 @@
 ## [Unreleased] - 2026-12-04
 
 ### Documentation
+- Clarified that stacked M0/M1 validation was rerun with the audit-finding source-pointer correction on top of `2817ed2`, not in a clean linked worktree at that immutable revision; no task status or acceptance was inferred. The website changelog mirror requires a post-update sync and is not byte-identical at this check.
 - Aligned agent discovery/count claims with the supported OpenCode CLI probe, documented the optional read-only CI mirror exception and website `--check` guarantees, and clarified that M1 remains open pending its exit-gate validation.
 
 ### Changed

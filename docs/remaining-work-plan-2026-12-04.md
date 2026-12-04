@@ -85,18 +85,17 @@ The website check-mode mutation was reproduced in an isolated copy.
 - Issue #50 was triaged and kept open: PRs #51/#52 merged, but the original A0/W0 one-shot authorities
   expired and no current witness completion was found. It must not be closed or acted on without fresh
   owner authorization and successful witness evidence.
-- M1 AUD-01–AUD-05 repairs are committed on `completion/m1-audit-regressions`. A fresh linked
-  worktree at `4a50ae8f79a98c26a72c729397c482d7d583686e` was set up with isolated `HOME` and
-  Python 3.11.16; `make validate` and `make preflight` both passed there. The primary checkout also
-  passed the full local acceptance set. M1 is locally green; PR review/integration remains pending.
-- M1 evidence at that revision: skill validation 226/0; runtime parity 13/0; canonical JSON clean;
-  website mirror 192 files clean; Markdown links 130 files clean; `make test-components` 241 passed,
-  0 failed, 7 explicit skips; full `make validate` passed; `make preflight` passed with no remote
-  operations. Stale and malformed website fixtures both failed without mutation; fresh fixture passed.
-- The fresh setup uses an isolated temporary HOME to prevent user-level CLI installation and uses
-  Python 3.11.16 explicitly because the system `python3` is 3.9.6, outside the declared range.
-  These are historical M1 validation results at that exact revision; current stacked validation must
-  be rerun after the latest M0 reconciliation merge.
+- M1 AUD-01–AUD-05 repairs and the latest M0 reconciliation are committed on
+  `completion/m1-audit-regressions` at `2817ed2fa2e39e4ba6b1ec9cb01e46e785054801`. Local
+  `make validate` and `make preflight` passed with only the audit-finding source-pointer correction
+  applied on top of that revision; this is not evidence of a clean linked-worktree `make setup`.
+- Stacked M0/M1 validation after the source-pointer correction: skill validation 226/0; runtime
+  parity 13/0; canonical JSON clean;
+  website mirror 192 files clean; Markdown links included in preflight; `make test-components` 247
+  passed, 0 failed, 7 explicit skips; full `make validate` passed; `make preflight` passed with no
+  remote operations. Stale and malformed website fixtures both failed without mutation; fresh fixture
+  passed. The system Python 3.9.6 is outside the declared range; the local test run used the repository
+  virtual environment's Python 3.11.16.
 - M0 PR #61 is open at `e8afd665aa9ea93c2b511b3f9c89e30071870354`; M1 PR #62 is stacked on it.
   Neither PR merge nor final candidate acceptance is inferred.
 - TASK-1005 remains pending owner response. The historical SC-006 ordering conflict is documented as
