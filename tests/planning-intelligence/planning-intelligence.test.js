@@ -253,14 +253,36 @@ test('repository evidence is deterministic, bounded, content-addressed, and omit
   try {
     fs.writeFileSync(path.join(root, 'guide.md'), 'alpha requirement\nbeta design\nalpha acceptance\n');
     const observedAt = new Date('2026-10-17T12:00:00.000Z');
-    const first = collectEvidence({ query: 'alpha', repoRoot: root, maxResults: 1, observedAt });
-    const second = collectEvidence({ query: 'alpha', repoRoot: root, maxResults: 1, observedAt });
+    const calls = [];
+    const searchRunner = (executable, args, options) => {
+      calls.push({ executable, args, options });
+      return { status: 0, stdout: `${JSON.stringify({ type: 'match', data: { path: { text: 'guide.md' }, line_number: 1 } })}\n`, stderr: '' };
+    };
+    const first = collectEvidence({ query: 'alpha', repoRoot: root, maxResults: 1, observedAt, searchRunner });
+    const second = collectEvidence({ query: 'alpha', repoRoot: root, maxResults: 1, observedAt, searchRunner });
     assert.equal(first.evidence.length, 1);
     assert.deepEqual(first.evidence, second.evidence);
     assert.equal(first.evidence[0].path, 'guide.md');
     assert.equal(first.evidence[0].line_start, 1);
     assert.match(first.evidence[0].content_sha256, /^[a-f0-9]{64}$/);
     assert.equal(JSON.stringify(first).includes('alpha requirement'), false);
+    assert.equal(calls.length, 2);
+    assert.equal(calls[0].executable, 'rg');
+    assert.deepEqual(calls[0].args.slice(0, 6), ['--json', '--line-number', '--fixed-strings', '--max-count', '1', '--hidden']);
+    assert.equal(calls[0].options.cwd, fs.realpathSync(root));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('repository evidence reports a clear prerequisite failure when ripgrep is unavailable', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aiw-planning-no-rg-'));
+  try {
+    assert.throws(() => collectEvidence({
+      query: 'alpha',
+      repoRoot: root,
+      searchRunner: () => ({ error: Object.assign(new Error('spawn rg ENOENT'), { code: 'ENOENT' }) }),
+    }), (error) => error.code === 'EVIDENCE_SEARCH_FAILED' && /missing prerequisite: ripgrep/i.test(error.message));
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

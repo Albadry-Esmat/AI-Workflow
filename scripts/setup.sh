@@ -216,10 +216,10 @@ fi
 # ── 7. Pre-commit hook ────────────────────────────────────────────────────────
 header "Installing pre-commit hook"
 
-HOOKS_DIR="$ROOT/.git/hooks"
+HOOKS_DIR="$(git -C "$ROOT" rev-parse --path-format=absolute --git-path hooks 2>/dev/null || true)"
 PRECOMMIT="$HOOKS_DIR/pre-commit"
 
-if [[ ! -d "$ROOT/.git" ]]; then
+if [[ -z "$HOOKS_DIR" ]]; then
   _warn "Not a git repository — skipping pre-commit hook install"
 elif [[ -f "$PRECOMMIT" ]]; then
   _ok "pre-commit hook already installed"

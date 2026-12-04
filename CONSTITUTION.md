@@ -38,7 +38,7 @@ AI-assisted delivery workflows.
 | Runtime | Node.js 20 LTS | Existing codebase; ecosystem fit |
 | Language | TypeScript (strict mode) | Type safety; existing codegen templates |
 | Package manager | npm | Existing lock file; no pnpm migration planned |
-| CI | Local validation scripts are authoritative; no hosted CI is part of this product | Product operation and required verification must not depend on GitHub or any hosted repository automation |
+| CI | Local validation scripts are authoritative; an optional, read-only repository CI mirror is permitted | Product operation and mandatory validation remain runnable locally and do not depend on hosted automation |
 | Hosting | Vercel (website) | Existing deployment; serverless edge |
 
 ---
@@ -50,13 +50,14 @@ AI-assisted delivery workflows.
 - **Skill isolation:** Each skill in `.agents/skills/` is self-contained. Skills MUST NOT
   import from each other at runtime — all inter-skill communication is via the orchestrator.
 - **GitHub independence:** AI Workflow's installation, configuration, core execution,
-  authorization, persistence, recovery, and required validation MUST NOT depend on a
+  authorization, persistence, recovery, and mandatory validation MUST NOT depend on a
   GitHub-hosted repository, GitHub account/API/token, GitHub Actions runner, or Marketplace
-  Action. Product workflows MUST NOT call GitHub APIs, contain or generate GitHub Actions
-  workflows, or trigger GitHub Actions. Mandatory
-  checks MUST have a locally runnable implementation. Git-hosted distribution or optional
-  model-provider authentication is not a runtime dependency and MUST NOT be required by
-  product workflows.
+  Action. Product/runtime workflows MUST NOT call GitHub APIs or require hosted automation.
+  A narrow owner-authorized repository CI mirror may run the same locally runnable
+  `make preflight` on pull requests and pushes to `main`; it must be read-only, use
+  least-privilege permissions, pin actions to immutable commit SHAs, and require no
+  repository secrets. If hosted automation is unavailable, local installation, operation,
+  and validation remain fully usable.
 - **Flat-file persistence:** No database. State is stored in `.opencode/state/` as JSON files.
   Any proposal to add a database requires a CONSTITUTION amendment.
 - **No secrets in code:** All tokens and credentials are environment variables. The pipeline
@@ -122,6 +123,7 @@ AI-assisted delivery workflows.
 | 2026-07-09 | Initial constitution created | AI Workflow Pipeline |
 | 2026-10-11 | Require GitHub-independent operation and locally verifiable mandatory checks | User-directed |
 | 2026-10-17 | Permit explicitly authorized, capability-scoped local task-tool dispatch through one runtime-enforced control plane; retain the arbitrary-code and external-action prohibitions | User-directed |
+| 2026-12-04 | Permit a narrow read-only GitHub Actions mirror for `make preflight`; all checks remain locally authoritative and no product/runtime path depends on GitHub | User-directed |
 
 ---
 

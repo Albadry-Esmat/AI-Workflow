@@ -94,6 +94,7 @@ function verifySourcePointers(ledger, root, failures) {
     const lineBoundKinds = new Set([
       'active_requirement',
       'active_task',
+      'audit_finding',
       'operations_security_finding',
       'legacy_feature_task',
       'roadmap_task',

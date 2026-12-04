@@ -97,9 +97,13 @@ elif [[ "$CHECK_MODE" == "true" ]]; then
 fi
 
 # ── Pre-sync: patch site-content.json with live-derived counts ────────────────
-if [[ "$DRY_RUN" != "true" ]] && command -v node &>/dev/null; then
+if command -v node &>/dev/null; then
   header "Auto-patch site-content.json (live counts)"
-  node "$ROOT/scripts/patch-site-content.js" || true
+  if [[ "$CHECK_MODE" == "true" || "$DRY_RUN" == "true" ]]; then
+    node "$ROOT/scripts/patch-site-content.js" --check --site-content "$DATA_DIR/site-content.json"
+  else
+    node "$ROOT/scripts/patch-site-content.js" --site-content "$DATA_DIR/site-content.json"
+  fi
 fi
 
 # ── Guard: website/data must exist ────────────────────────────────────────────
@@ -121,7 +125,9 @@ sync_file() {
     return
   fi
 
-  mkdir -p "$(dirname "$dst")"
+  if [[ "$CHECK_MODE" != "true" && "$DRY_RUN" != "true" ]]; then
+    mkdir -p "$(dirname "$dst")"
+  fi
 
   if [[ -f "$dst" ]] && cmp -s "$src" "$dst"; then
     info "Up to date: ${src#"$ROOT/"}"
@@ -154,7 +160,9 @@ sync_dir() {
     return
   fi
 
-  mkdir -p "$dst_dir"
+  if [[ "$CHECK_MODE" != "true" && "$DRY_RUN" != "true" ]]; then
+    mkdir -p "$dst_dir"
+  fi
 
   while IFS= read -r -d '' src_file; do
     rel="${src_file#"$src_dir/"}"
@@ -186,7 +194,7 @@ sync_dir() {
         fi
       fi
     done < <(find "$dst_dir" -type f -print0 2>/dev/null || true)
-    if [[ "$CHECK_MODE" != "true" ]]; then
+    if [[ "$CHECK_MODE" != "true" && "$DRY_RUN" != "true" ]]; then
       find "$dst_dir" -depth -type d -empty -delete 2>/dev/null || true
     fi
   fi

@@ -80,7 +80,7 @@ show_help() {
   echo -e "    ${CYAN}init${NC}  ${DIM}<path> [--for ...] [--merge]${NC}  Install portable core + runtime projections (non-destructive)"
   echo ""
   echo -e "  ${BOLD}VALIDATION${NC}"
-  echo -e "    ${CYAN}validate${NC}           Run the full skill validation suite"
+  echo -e "    ${CYAN}validate${NC}           Run the complete local validation suite (Make target)"
   echo -e "    ${CYAN}lint${NC}               Quick YAML + schema syntax check (checks 0-1 only)"
   echo ""
   echo -e "  ${BOLD}PLANNING${NC}"
@@ -427,7 +427,7 @@ cmd_start_guidance() {
 }
 
 cmd_validate() {
-  bash "$ROOT/scripts/validate-skills.sh" "$@"
+  make -C "$ROOT" validate "$@"
 }
 cmd_plan() {
   node "$ROOT/scripts/plan-workflow.js" "$@"

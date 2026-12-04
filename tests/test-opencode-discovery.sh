@@ -11,9 +11,10 @@
 #      Invariant: ONE CANONICAL EXECUTABLE BODY per portable skill.
 #      website/data/.agents/skills/ is generated non-executable publication
 #      data (not a discovery root) and is excluded here by design.
-#   5. If `opencode` binary is present, live `opencode debug skill` shows zero
-#      duplicate IDs (warn-only if binary absent — CI without opencode still passes
-#      on the filesystem invariant).
+#   5. No unsupported CLI command is assumed to enumerate skills. OpenCode's
+#      public debug command currently has agents/config/heap-dump/paths, but no
+#      skill-listing subcommand. Repository filesystem invariants remain the
+#      deterministic source for skill inventory validation.
 #
 # Evidence basis: artifacts/p0-opencode-discovery/SUMMARY.md
 #   (opencode 1.18.32: baseline 123 unique/0 dupes via .agents; symlink trial
@@ -119,26 +120,26 @@ else
 fi
 rm -f "$TMP_DUPES"
 
-# 5. Live probe (optional — warn-only when binary absent)
+# 5. Inspect the installed public CLI without invoking an unsupported skill
+# subcommand. Confirm project agents load (configuration path), record the CLI's
+# supported debug commands, and state plainly that skills discovery itself is
+# not exposed as a public CLI probe.
 if command -v opencode &>/dev/null; then
-  LIVE_JSON=$(mktemp /tmp/opencode_skills_XXXX.json)
-  if opencode debug skill --print-logs 2>/dev/null > "$LIVE_JSON"; then
-    LIVE_RESULT=$(python3 - "$LIVE_JSON" <<'PYEOF'
-import json, sys, collections
-d = json.load(open(sys.argv[1]))
-names = [s.get("name") for s in d]
-dupes = [k for k, v in collections.Counter(names).items() if v > 1]
-agents = sum(1 for s in d if ".agents/skills" in (s.get("location") or ""))
-print(f"{len(d)} total, {agents} via .agents/skills/, {len(dupes)} duplicate IDs")
-sys.exit(1 if dupes else 0)
-PYEOF
-) && _ok "live opencode discovery: $LIVE_RESULT" || _fail "live opencode discovery shows duplicate IDs: $LIVE_RESULT"
+  OPENCODE_VERSION="$(opencode --version 2>&1 | head -n 1)"
+  if ! OPENCODE_DEBUG_HELP="$(opencode debug --help 2>&1)"; then
+    _fail "installed OpenCode $OPENCODE_VERSION debug help failed; inspect CLI/config compatibility"
+  elif ! grep -Eq 'agents[[:space:]]+List all agents' <<<"$OPENCODE_DEBUG_HELP" \
+    || grep -Eq '^[[:space:]]+skill[[:space:]]' <<<"$OPENCODE_DEBUG_HELP"; then
+    _fail "installed OpenCode $OPENCODE_VERSION debug command set changed; update the supported discovery probe"
+  elif ! OPENCODE_AGENTS="$(opencode debug agents --standalone 2>/dev/null)"; then
+    _fail "installed OpenCode $OPENCODE_VERSION could not load project agent configuration"
+  elif ! node -e 'const x=JSON.parse(process.argv[1]); if (!Array.isArray(x) || !x.some(a=>a.id==="analyzer") || !x.some(a=>a.id==="primary")) process.exit(1)' "$OPENCODE_AGENTS"; then
+    _fail "installed OpenCode $OPENCODE_VERSION loaded no expected project agents"
   else
-    _fail "opencode debug skill failed to run"
+    _ok "installed $OPENCODE_VERSION loads project agents; public debug CLI has no skill-listing command (skills discovery remains statically validated)"
   fi
-  rm -f "$LIVE_JSON"
 else
-  echo "  SKIP: opencode binary absent — filesystem invariant above is authoritative"
+  echo "  INFO: OpenCode binary absent; live project-agent config probe skipped; filesystem invariant above remains authoritative"
 fi
 
 echo

@@ -111,4 +111,10 @@ test('source verification rejects changed source lines and missing mirror links'
   finding.source_line += 1;
   assert.ok(validateCompletionLedger(changedOperationsPointer, { verifySources: true }).failures
     .some((failure) => failure.includes('source_line does not identify this record')));
+
+  const changedAuditPointer = structuredClone(sourceLedger);
+  const auditFinding = changedAuditPointer.obligations.find((item) => item.kind === 'audit_finding');
+  auditFinding.source_line += 1;
+  assert.ok(validateCompletionLedger(changedAuditPointer, { verifySources: true }).failures
+    .some((failure) => failure.includes('source_line does not identify this record')));
 });

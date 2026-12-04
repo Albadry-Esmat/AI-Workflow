@@ -40,8 +40,9 @@ install-cli: ## Install the 'aiw' CLI to /usr/local/bin (symlink)
 		ln -sf "$(CURDIR)/aiw" /usr/local/bin/aiw; \
 		echo "  PASS: aiw installed to /usr/local/bin/aiw"; \
 	else \
-		sudo ln -sf "$(CURDIR)/aiw" /usr/local/bin/aiw; \
-		echo "  PASS: aiw installed to /usr/local/bin/aiw (via sudo)"; \
+		mkdir -p "$$HOME/.local/bin"; \
+		ln -sf "$(CURDIR)/aiw" "$$HOME/.local/bin/aiw"; \
+		echo "  PASS: aiw installed to $$HOME/.local/bin/aiw (no system privilege required)"; \
 	fi
 
 start: ## Launch the AI Workflow (opens opencode session)
@@ -86,7 +87,9 @@ validate: ## Run the full skill, contract, Batch 6/7/8/9, evaluation, and operat
 .PHONY: test-components
 test-components: ## Run control-plane, planning, efficiency, operations and discovery contract regressions
 	@node scripts/validate-completion-ledger.js
-	@node --test tests/completion-ledger.test.js tests/skill-inventory.test.js tests/control-plane/*.test.js tests/planning-intelligence/*.test.js tests/efficiency/*.test.js tests/operations/*.test.js
+	@node scripts/validate-catalog-counts.js
+	@node --test tests/completion-ledger.test.js tests/skill-inventory.test.js tests/toolchain-check.test.js tests/git-prerequisite.test.js tests/catalog-counts.test.js tests/doc-links.test.js tests/ci-workflow.test.js tests/control-plane/*.test.js tests/planning-intelligence/*.test.js tests/efficiency/*.test.js tests/operations/*.test.js
+	@bash tests/test-website-sync-check.sh
 	@$(PYTHON) tests/test-slo-measurements.py
 
 preflight: ## Run the local, no-remote preflight checks

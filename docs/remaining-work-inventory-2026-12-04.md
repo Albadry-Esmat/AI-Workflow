@@ -88,7 +88,7 @@ not automatic reimplementation.
 | TASK-0008 | Event-router failed/blocked/expired event map | M4/M6 |
 | TASK-0012 | Dark-mode compliance checks | M6 applicability/website decision |
 | TASK-0013 | Orchestrator circuit breaker | M4 |
-| TASK-0014 | GitHub Actions skill validation/build workflows | M0 policy retirement/redesign; local checks only |
+| TASK-0014 | GitHub Actions skill validation/build workflows | M0 policy disposition; required checks remain local, with only the optional read-only `make preflight` mirror as an exception |
 | TASK-0015 | Session-state persistence | M4 |
 | TASK-0016 | Live event-bus wiring | M4 |
 | TASK-0017 | Dependency vulnerability-scan specification | M1/M6; distinguish declaration from actual advisory scan |
@@ -111,30 +111,31 @@ identify a separate runtime reviewer-role-dispatch follow-up; include that under
 
 ## 3. All 98 pending/open legacy feature rows
 
-The linked task tables enumerate each row's exact original title. The ranges below are inclusive
-and preserve every ID; do not confuse legacy feature numbers with active Spec Kit feature numbers.
+The original task tables live under the gitignored `work-items/` path and are not portable source files.
+The ranges below are inclusive and preserve every ID; do not confuse legacy feature numbers with
+active Spec Kit feature numbers.
 
 | Legacy feature / exact source task table | All task IDs | Work covered / disposition target |
 |---|---|---|
-| [001 Step 7c fixes](../work-items/features/FEATURE-001-step7c-correctness-fixes/tasks.md) | TASK-0038–0041 (4) | Artifact path, index idempotency, version pin, changelog; root mirrors already say complete |
-| [002 CI hardening](../work-items/features/FEATURE-002-ci-pipeline-hardening/tasks.md) | TASK-0042, TASK-0046 (2) | Version/link gates; retain local behavior, retire hosted dependency |
-| [003 Planning UX](../work-items/features/FEATURE-003-planning-ux-improvements/tasks.md) | TASK-0043–0044 (2) | Feature-folder approval display, enhancement example |
-| [004 Work-item export](../work-items/features/FEATURE-004-work-item-export-evolution/tasks.md) | TASK-0045, TASK-0047 (2) | Jira Epic mapping and import |
-| [005 Skill governance](../work-items/features/FEATURE-005-skill-governance-strengthening/tasks.md) | TASK-0027, TASK-0048 (2) | Registration quality gate and origin-metadata backfill |
-| [006 Constitution](../work-items/features/FEATURE-006-project-constitution/tasks.md) | TASK-0071–0076 (6) | Template/schema/example, analyzer read, context injection, constitution validation |
-| [007 Spec artifact](../work-items/features/FEATURE-007-spec-artifact-on-disk/tasks.md) | TASK-0077–0082 (6) | Artifact skeleton/ignore/schema, success/partial output, latest pointer |
-| [008 Converge mode](../work-items/features/FEATURE-008-converge-mode/tasks.md) | TASK-0088–0092 (5) | Flag, stability computation, bounded loop, report, threshold config |
-| [009 Research artifact](../work-items/features/FEATURE-009-research-artifact/tasks.md) | TASK-0093–0097 (5) | Skill/registration, pipeline placement, artifact schema, architect input |
-| [010 Consistency guard](../work-items/features/FEATURE-010-cross-artifact-consistency-guard/tasks.md) | TASK-0098–0103 (6) | Guard/registration, placement, requirement-test/module-task links, explicit override policy |
-| [011 GitHub export](../work-items/features/FEATURE-011-github-issues-export/tasks.md) | TASK-0130–0135 (6) | Export API/mapping/manifest/preview/token docs; conflicts with current product constitution |
-| [012 Clarify](../work-items/features/FEATURE-012-clarify-skill/tasks.md) | TASK-0083–0087 (5) | Skill, registration, placement, registry docs, clarification schema |
-| [013 Spec debate](../work-items/features/FEATURE-013-multi-agent-spec-debate/tasks.md) | TASK-0104–0109 (6) | Flag, advocate/skeptic protocol, synthesizer, registration, pipeline branch, transcript |
-| [014 RTM](../work-items/features/FEATURE-014-requirements-traceability-matrix/tasks.md) | TASK-0110–0116 (7) | Skill/registration/placement, linkage extraction, output, completeness consumer, schema docs |
-| [015 Drift detection](../work-items/features/FEATURE-015-living-spec-drift-detection/tasks.md) | TASK-0117–0122 (6) | Skill/registration, comparison/report/score; redesign hosted schedule as local execution |
-| [016 Task DAG](../work-items/features/FEATURE-016-auto-parallel-task-dag/tasks.md) | TASK-0123–0129 (7) | Skill/registration/placement, graph, critical path/groups, output, schema docs |
-| [017 Compliance](../work-items/features/FEATURE-017-compliance-first-pipeline/tasks.md) | TASK-0136–0142 (7) | Profiler/gate/pipeline/registration/report/docs; declarations already exist, verify behavior |
-| [018 Cost estimator](../work-items/features/FEATURE-018-token-cost-estimator/tasks.md) | TASK-0143–0149 (7) | Skill/registration/placement, estimate/history/report, bounded skip policy |
-| [019 Community registry](../work-items/features/FEATURE-019-community-skill-registry/tasks.md) | TASK-0150–0156 (7) | Package/manifest, client, registration, registry structure/hash/docs; GitHub client requires retirement/redesign |
+| 001 Step 7c fixes | TASK-0038–0041 (4) | Artifact path, index idempotency, version pin, changelog; root mirrors already say complete |
+| 002 CI hardening | TASK-0042, TASK-0046 (2) | Version/link gates; required validation remains local; optional read-only preflight mirror is supplementary |
+| 003 Planning UX | TASK-0043–0044 (2) | Feature-folder approval display, enhancement example |
+| 004 Work-item export | TASK-0045, TASK-0047 (2) | Jira Epic mapping and import |
+| 005 Skill governance | TASK-0027, TASK-0048 (2) | Registration quality gate and origin-metadata backfill |
+| 006 Constitution | TASK-0071–0076 (6) | Template/schema/example, analyzer read, context injection, constitution validation |
+| 007 Spec artifact | TASK-0077–0082 (6) | Artifact skeleton/ignore/schema, success/partial output, latest pointer |
+| 008 Converge mode | TASK-0088–0092 (5) | Flag, stability computation, bounded loop, report, threshold config |
+| 009 Research artifact | TASK-0093–0097 (5) | Skill/registration, pipeline placement, artifact schema, architect input |
+| 010 Consistency guard | TASK-0098–0103 (6) | Guard/registration, placement, requirement-test/module-task links, explicit override policy |
+| 011 GitHub export | TASK-0130–0135 (6) | Export API/mapping/manifest/preview/token docs; conflicts with current product constitution |
+| 012 Clarify | TASK-0083–0087 (5) | Skill, registration, placement, registry docs, clarification schema |
+| 013 Spec debate | TASK-0104–0109 (6) | Flag, advocate/skeptic protocol, synthesizer, registration, pipeline branch, transcript |
+| 014 RTM | TASK-0110–0116 (7) | Skill/registration/placement, linkage extraction, output, completeness consumer, schema docs |
+| 015 Drift detection | TASK-0117–0122 (6) | Skill/registration, comparison/report/score; redesign hosted schedule as local execution |
+| 016 Task DAG | TASK-0123–0129 (7) | Skill/registration/placement, graph, critical path/groups, output, schema docs |
+| 017 Compliance | TASK-0136–0142 (7) | Profiler/gate/pipeline/registration/report/docs; declarations already exist, verify behavior |
+| 018 Cost estimator | TASK-0143–0149 (7) | Skill/registration/placement, estimate/history/report, bounded skip policy |
+| 019 Community registry | TASK-0150–0156 (7) | Package/manifest, client, registration, registry structure/hash/docs; GitHub client requires retirement/redesign |
 
 The root/feature/roadmap meanings of TASK-0071 onward differ. Never join them by numeric ID alone.
 Legacy checkboxes saying pending do not reopen completed source changes without acceptance analysis.
@@ -291,7 +292,7 @@ Every row needs an explicit covered-by, accepted-gap, superseded or future-scope
 
 ## 8. All nine deferred/future backlog entries
 
-Source: [backlog](../work-items/backlog/backlog.md).
+Source: [backlog](#8-all-nine-deferred-future-backlog-entries).
 
 | Legacy feature | Proposal | Planning disposition |
 |---|---|---|

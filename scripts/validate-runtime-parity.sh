@@ -28,6 +28,13 @@ _fail() { echo "  FAIL: $1"; FAIL=$((FAIL+1)); }
 
 echo "=== P0 runtime parity gates ==="
 
+# Catalog count claims are projections of the canonical skill/agent sources.
+if node scripts/validate-catalog-counts.js; then
+  _ok "documented catalog counts are current"
+else
+  _fail "documented catalog counts are stale"
+fi
+
 # 1. Canonical count parity
 INDEX_COUNT=$(grep -c "^- id:" skills/index.yaml || echo 0)
 DIR_COUNT=$(find .agents/skills -mindepth 1 -maxdepth 1 \( -type d -o -type l \) 2>/dev/null | wc -l | tr -d ' ')

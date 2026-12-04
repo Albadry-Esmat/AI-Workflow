@@ -3,11 +3,11 @@
 **Historical baseline:** The findings below describe the 2 November audit. Implementation has since moved to the isolated completion branch. See [current progress](PROJECT_COMPLETION_PROGRESS.md), [the delivery plan](../../specs/PROJECT-COMPLETION-PLAN.md) and [host-boundary completion design](../control-plane-host-design.md) for repairs, remote reconciliation and remaining acceptance work. The old failures are retained as evidence, not current status claims.
 
 **Assessment date:** 2 November 2026, Africa/Cairo.\
-**Repository:** `/Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow`\
+**Repository:** `repository root`\
 **Current branch / committed revision:** `governance/w0-witness-chain-fix-20261001` / `0333081e8437ae23d5dd33e746034fcce61e1ee5`.\
 **Verdict:** substantial local foundations exist, but the project is **not ready for successful governed end-to-end execution**. Local acceptance and repository validation are separate unfinished workstreams.
 
-**Companion overview:** [Interactive project-health explainer](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.archify/explainer-project-health-20261102-233000/project-health.html>).
+**Companion overview:** [Interactive project-health explainer](../../.archify/explainer-project-health-20261102-233000/project-health.html).
 
 ## 1. Why you are stuck
 
@@ -294,31 +294,31 @@ rtk bash scripts/preflight-check.sh
 
 | Record | Assessment | Disposition |
 |---|---|---|
-| [specs/PLANNING-INDEX.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/specs/PLANNING-INDEX.md>) | Correctly records 17 October local implementation authorization and order 001 → 002 → 003 → 004 | Current index; add this report's fresh blockers and link to current evidence on the next documentation pass. |
+| [specs/PLANNING-INDEX.md](../../specs/PLANNING-INDEX.md) | Correctly records 17 October local implementation authorization and order 001 → 002 → 003 → 004 | Current index; add this report's fresh blockers and link to current evidence on the next documentation pass. |
 | Four `specs/00N-*/plan.md` and task/verification records | Closest to current code; 10 tasks explicitly open | Continue these plans. Add defects from this report instead of creating a competing mega-plan. |
-| [docs/audits/FEATURE_001_CONSOLIDATION_PLAN.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/docs/audits/FEATURE_001_CONSOLIDATION_PLAN.md>) | Useful integration map, but internally conflicting counts/status and stale review checkout claim | Retain as historical/consolidation evidence; reconcile to current exact snapshot. |
-| [docs/audits/FEATURE_001_HOST_BOUNDARY_VERIFICATION.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/docs/audits/FEATURE_001_HOST_BOUNDARY_VERIFICATION.md>) | Detailed 18 October host experiment | Preserve as dated evidence; fresh host changes require fresh verification. |
-| [docs/audits/AI_WORKFLOW_EXECUTION_READINESS.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/docs/audits/AI_WORKFLOW_EXECUTION_READINESS.md>) | 17 October planning-only baseline; says Features 002–004 are only planned and code only in sibling | Superseded for current implementation location/status; useful design rationale. |
-| [specs/PLANNING-READINESS.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/specs/PLANNING-READINESS.md>) | New banner explains historical 9 October baseline; lower text retains pre-authorization blockers | Read banner first; do not re-treat old implementation authorization as pending. |
-| [docs/control-plane-migration.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/docs/control-plane-migration.md>) | Maps existing assets to one new authority and preserves compatibility | Keep as migration design; update exact evidence when integration is reviewed. |
+| [docs/audits/FEATURE_001_CONSOLIDATION_PLAN.md](FEATURE_001_CONSOLIDATION_PLAN.md) | Useful integration map, but internally conflicting counts/status and stale review checkout claim | Retain as historical/consolidation evidence; reconcile to current exact snapshot. |
+| [docs/audits/FEATURE_001_HOST_BOUNDARY_VERIFICATION.md](FEATURE_001_HOST_BOUNDARY_VERIFICATION.md) | Detailed 18 October host experiment | Preserve as dated evidence; fresh host changes require fresh verification. |
+| [docs/audits/AI_WORKFLOW_EXECUTION_READINESS.md](AI_WORKFLOW_EXECUTION_READINESS.md) | 17 October planning-only baseline; says Features 002–004 are only planned and code only in sibling | Superseded for current implementation location/status; useful design rationale. |
+| [specs/PLANNING-READINESS.md](../../specs/PLANNING-READINESS.md) | New banner explains historical 9 October baseline; lower text retains pre-authorization blockers | Read banner first; do not re-treat old implementation authorization as pending. |
+| [docs/control-plane-migration.md](../control-plane-migration.md) | Maps existing assets to one new authority and preserves compatibility | Keep as migration design; update exact evidence when integration is reviewed. |
 | `docs/spec-lifecycle-bridge.md` and `specs/TEMPLATE` | Explicit no automatic writer/cutover; planning graphs confer no runtime authority | Keep boundary; template existence is not execution-history integration. |
 
 ### 8.2 Research and historical implementation proposals
 
 | Record | Assessment | Disposition |
 |---|---|---|
-| [docs/AI-WORKFLOW-ENGINE-REPORT.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/docs/AI-WORKFLOW-ENGINE-REPORT.md>) | 1 October implementation map, predates route blocks and current modules | Historical baseline, not current runtime truth. |
-| [docs/WORKFLOW-END-TO-END-ANALYSIS.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/docs/WORKFLOW-END-TO-END-ANALYSIS.md>) | 13 October declarative full-flow explanation | Useful intended flow; does not establish a running engine. |
-| [docs/autonomous-multi-model-architecture-gap-analysis.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/docs/autonomous-multi-model-architecture-gap-analysis.md>) | Broad target spanning more roles, services and routing modes than current four local features | Research reference; current narrowed plans win. Do not implement every “BUILD NEW” row as present backlog. |
-| [docs/token-context-memory-efficiency-audit.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/docs/token-context-memory-efficiency-audit.md>) | Predates new efficiency components | Baseline; “not found” claims must be qualified by current Feature 003 code. |
-| [docs/token-context-memory-efficiency-implementation-plan.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/docs/token-context-memory-efficiency-implementation-plan.md>) | Still says DRAFT/not approved/no implementation permitted | Historical proposal consolidated into authorized Features 001/003; its runtime/cutover constraints remain distinct. |
-| [docs/remediation-plan-routing-specs-tokens.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/docs/remediation-plan-routing-specs-tokens.md>) | Historical G0-safe routing/spec/token proposal; says no `specs` directory although it now exists | Keep migration restrictions/proposal context, supersede obsolete present-state assertions. |
+| [docs/AI-WORKFLOW-ENGINE-REPORT.md](../AI-WORKFLOW-ENGINE-REPORT.md) | 1 October implementation map, predates route blocks and current modules | Historical baseline, not current runtime truth. |
+| [docs/WORKFLOW-END-TO-END-ANALYSIS.md](../WORKFLOW-END-TO-END-ANALYSIS.md) | 13 October declarative full-flow explanation | Useful intended flow; does not establish a running engine. |
+| [docs/autonomous-multi-model-architecture-gap-analysis.md](../autonomous-multi-model-architecture-gap-analysis.md) | Broad target spanning more roles, services and routing modes than current four local features | Research reference; current narrowed plans win. Do not implement every “BUILD NEW” row as present backlog. |
+| [docs/token-context-memory-efficiency-audit.md](../token-context-memory-efficiency-audit.md) | Predates new efficiency components | Baseline; “not found” claims must be qualified by current Feature 003 code. |
+| [docs/token-context-memory-efficiency-implementation-plan.md](../token-context-memory-efficiency-implementation-plan.md) | Still says DRAFT/not approved/no implementation permitted | Historical proposal consolidated into authorized Features 001/003; its runtime/cutover constraints remain distinct. |
+| [docs/remediation-plan-routing-specs-tokens.md](../remediation-plan-routing-specs-tokens.md) | Historical G0-safe routing/spec/token proposal; says no `specs` directory although it now exists | Keep migration restrictions/proposal context, supersede obsolete present-state assertions. |
 | `config/token-budget.json` | Explicitly proposal-only, unwired | Not the currently enforced live token authority. |
-| [PROJECT_CONTEXT.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/PROJECT_CONTEXT.md>) | Verified 22 September; says only `main`, older catalog counts, hosted operation | Historical starting-point document; current constitution and fresh local inventory take precedence. |
-| [Production-Readiness-Action-Plan.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/Production-Readiness-Action-Plan.md>) | July instructions require GitHub token/push; obsolete “green doctor means production-ready” claim | Archive/supersede as an operational guide. Do not follow its bulk add/push instructions on this dirty workspace. |
-| [Production-Readiness-Checklist.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/Production-Readiness-Checklist.md>) | July 105/139 score and 187-test/113-skill baseline | Historical assessment only; do not reuse its percentage or security passes. |
-| [phase-9-v3.9.0-review-pipeline-optimization.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/phase-9-v3.9.0-review-pipeline-optimization.md>) | Ten tasks TASK-0071–0080 still “planned”; reviewer files/schemas and pipeline phases already exist | Reconcile per artifact and runtime proof. Token/latency benefit targets are not fresh measured results. |
-| [artifacts/TASK-0073-0079-implementation-specs.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/artifacts/TASK-0073-0079-implementation-specs.md>) | Ignored implementation-design artifact for part of phase 9 | Supporting local design, not accepted implementation or a tracked source of current task status. |
+| [PROJECT_CONTEXT.md](../../PROJECT_CONTEXT.md) | Verified 22 September; says only `main`, older catalog counts, hosted operation | Historical starting-point document; current constitution and fresh local inventory take precedence. |
+| [Production-Readiness-Action-Plan.md](../../Production-Readiness-Action-Plan.md) | July instructions require GitHub token/push; obsolete “green doctor means production-ready” claim | Archive/supersede as an operational guide. Do not follow its bulk add/push instructions on this dirty workspace. |
+| [Production-Readiness-Checklist.md](../../Production-Readiness-Checklist.md) | July 105/139 score and 187-test/113-skill baseline | Historical assessment only; do not reuse its percentage or security passes. |
+| [phase-9-v3.9.0-review-pipeline-optimization.md](../../phase-9-v3.9.0-review-pipeline-optimization.md) | Ten tasks TASK-0071–0080 still “planned”; reviewer files/schemas and pipeline phases already exist | Reconcile per artifact and runtime proof. Token/latency benefit targets are not fresh measured results. |
+| `artifacts/TASK-0073-0079-implementation-specs.md` (gitignored; not included in clean checkouts) | Ignored implementation-design artifact for part of phase 9 | Supporting local design, not accepted implementation or a tracked source of current task status. |
 
 ### 8.3 Enhancement roadmaps
 
@@ -342,25 +342,25 @@ The table below inventories every legacy feature and gives its next disposition.
 
 | Legacy feature | Recorded task rows | Assessment / next disposition |
 |---|---:|---|
-| [FEATURE-001-step7c-correctness-fixes](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-001-step7c-correctness-fixes/plan.md>) | 4 | Step 7c fixes represented by completed root TASK-0038–0041 and current planning instruction. Reconcile stale feature copy. |
-| [FEATURE-002-ci-pipeline-hardening](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-002-ci-pipeline-hardening/plan.md>) | 2 | Root TASK-0042/0046 marked complete. Hosted CI ownership is retired; preserve locally runnable checks. |
-| [FEATURE-003-planning-ux-improvements](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-003-planning-ux-improvements/plan.md>) | 2 | Root TASK-0043/0044 marked complete. Reconcile stale feature copy. |
-| [FEATURE-004-work-item-export-evolution](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-004-work-item-export-evolution/plan.md>) | 2 | Root TASK-0045/0047 marked complete; external exports remain separate, currently bounded/retired as applicable. |
-| [FEATURE-005-skill-governance-strengthening](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-005-skill-governance-strengthening/plan.md>) | 2 | Quality-scoring policy exists; root TASK-0027 still open. Root metadata backfill TASK-0048 complete. Compare current governance before reimplementation. |
-| [FEATURE-006-project-constitution](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-006-project-constitution/plan.md>) | 6 | Root CONSTITUTION and loader instructions exist; legacy six pending rows are stale as an artifact inventory. |
-| [FEATURE-007-spec-artifact-on-disk](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-007-spec-artifact-on-disk/plan.md>) | 6 | Spec artifact instructions/schema exist; canonical execution-history writer/cutover remains unwired. |
-| [FEATURE-008-converge-mode](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-008-converge-mode/plan.md>) | 5 | Converge mode declared in orchestrator; durable executed convergence not accepted. |
-| [FEATURE-009-research-artifact](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-009-research-artifact/plan.md>) | 5 | Research skill and pipeline phase exist; legacy pending table is stale. |
-| [FEATURE-010-cross-artifact-consistency-guard](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-010-cross-artifact-consistency-guard/plan.md>) | 6 | Cross-artifact consistency skill/pipeline entries exist; successful engine integration unaccepted. |
-| [FEATURE-011-github-issues-export](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-011-github-issues-export/plan.md>) | 6 | GitHub Issues export conflicts with current GitHub-independent product policy; retire or explicitly redesign outside core. |
-| [FEATURE-012-clarify-skill](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-012-clarify-skill/plan.md>) | 5 | Clarify skill and pipeline phase exist; reconcile legacy pending tasks. |
-| [FEATURE-013-multi-agent-spec-debate](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-013-multi-agent-spec-debate/plan.md>) | 6 | Debate synthesizer and optional debate phases exist; do not duplicate them. |
-| [FEATURE-014-requirements-traceability-matrix](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-014-requirements-traceability-matrix/plan.md>) | 7 | Traceability skill/schema/validators exist; runtime source-of-truth integration remains distinct. |
-| [FEATURE-015-living-spec-drift-detection](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-015-living-spec-drift-detection/plan.md>) | 6 | Drift skill/phase exists; hosted scheduled-action subtask conflicts with current policy. |
-| [FEATURE-016-auto-parallel-task-dag](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-016-auto-parallel-task-dag/plan.md>) | 7 | Task-DAG skill and local graph compiler exist; actual Flow scheduler remains 001 T014. |
-| [FEATURE-017-compliance-first-pipeline](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-017-compliance-first-pipeline/plan.md>) | 7 | Compliance profiler/gate and compliance-first pipeline exist; stale deferred/draft record. |
-| [FEATURE-018-token-cost-estimator](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-018-token-cost-estimator/plan.md>) | 7 | Cost-estimator skill and pipeline phase exist; measured runtime cost enforcement still depends on 003/001. |
-| [FEATURE-019-community-skill-registry](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/features/FEATURE-019-community-skill-registry/plan.md>) | 7 | Old registry-client skill is deleted locally. Acquisition/activation stays restricted; reassess against Feature 004 and current policy. |
+| [FEATURE-001-step7c-correctness-fixes](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 4 | Step 7c fixes represented by completed root TASK-0038–0041 and current planning instruction. Reconcile stale feature copy. |
+| [FEATURE-002-ci-pipeline-hardening](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 2 | Root TASK-0042/0046 marked complete. Hosted CI ownership is retired; preserve locally runnable checks. |
+| [FEATURE-003-planning-ux-improvements](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 2 | Root TASK-0043/0044 marked complete. Reconcile stale feature copy. |
+| [FEATURE-004-work-item-export-evolution](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 2 | Root TASK-0045/0047 marked complete; external exports remain separate, currently bounded/retired as applicable. |
+| [FEATURE-005-skill-governance-strengthening](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 2 | Quality-scoring policy exists; root TASK-0027 still open. Root metadata backfill TASK-0048 complete. Compare current governance before reimplementation. |
+| [FEATURE-006-project-constitution](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 6 | Root CONSTITUTION and loader instructions exist; legacy six pending rows are stale as an artifact inventory. |
+| [FEATURE-007-spec-artifact-on-disk](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 6 | Spec artifact instructions/schema exist; canonical execution-history writer/cutover remains unwired. |
+| [FEATURE-008-converge-mode](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 5 | Converge mode declared in orchestrator; durable executed convergence not accepted. |
+| [FEATURE-009-research-artifact](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 5 | Research skill and pipeline phase exist; legacy pending table is stale. |
+| [FEATURE-010-cross-artifact-consistency-guard](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 6 | Cross-artifact consistency skill/pipeline entries exist; successful engine integration unaccepted. |
+| [FEATURE-011-github-issues-export](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 6 | GitHub Issues export conflicts with current GitHub-independent product policy; retire or explicitly redesign outside core. |
+| [FEATURE-012-clarify-skill](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 5 | Clarify skill and pipeline phase exist; reconcile legacy pending tasks. |
+| [FEATURE-013-multi-agent-spec-debate](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 6 | Debate synthesizer and optional debate phases exist; do not duplicate them. |
+| [FEATURE-014-requirements-traceability-matrix](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 7 | Traceability skill/schema/validators exist; runtime source-of-truth integration remains distinct. |
+| [FEATURE-015-living-spec-drift-detection](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 6 | Drift skill/phase exists; hosted scheduled-action subtask conflicts with current policy. |
+| [FEATURE-016-auto-parallel-task-dag](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 7 | Task-DAG skill and local graph compiler exist; actual Flow scheduler remains 001 T014. |
+| [FEATURE-017-compliance-first-pipeline](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 7 | Compliance profiler/gate and compliance-first pipeline exist; stale deferred/draft record. |
+| [FEATURE-018-token-cost-estimator](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 7 | Cost-estimator skill and pipeline phase exist; measured runtime cost enforcement still depends on 003/001. |
+| [FEATURE-019-community-skill-registry](../remaining-work-inventory-2026-12-04.md#3-all-98-pending-open-legacy-feature-rows) | 7 | Old registry-client skill is deleted locally. Acquisition/activation stays restricted; reassess against Feature 004 and current policy. |
 
 There are also 49 numbered top-level task records: **27 complete and 22 open**. They are listed in Appendix B with their exact recorded states. The two key cautions are (a) their statuses can lag code and roadmap copies, and (b) hosted GitHub tasks may now conflict with the amended constitution.
 
@@ -408,26 +408,26 @@ Run T034 against a stable exact review target; obtain T035 independent review an
 
 | ID | Evidence | Source |
 |---|---|---|
-| E01 | Runtime registry and receipt/invocation seam | [scripts/control-plane/agent-runtime.js](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/control-plane/agent-runtime.js:20>); [scripts/control-plane/agent-runtime.js](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/control-plane/agent-runtime.js:179>) |
-| E02 | Dispatcher, route block, and deny-only hook | [scripts/control-plane/dispatcher.js](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/control-plane/dispatcher.js:93>); [scripts/control-plane/route-policy.js](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/control-plane/route-policy.js:43>); [.opencode/plugins/feature-001-boundary.js](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.opencode/plugins/feature-001-boundary.js:18>); [scripts/aiw-run.js](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/aiw-run.js:64>) |
-| E03 | Host experiment and exact Feature 001 pending tasks | [specs/001-execution-control-plane/verification.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/specs/001-execution-control-plane/verification.md:24>); [specs/001-execution-control-plane/tasks.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/specs/001-execution-control-plane/tasks.md>); [specs/001-execution-control-plane/checklists/security-readiness.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/specs/001-execution-control-plane/checklists/security-readiness.md>) |
-| E04 | New compiler accepts skill-folder namespace only | [scripts/planning/pipeline-compiler.js](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/planning/pipeline-compiler.js:18>) |
-| E05 | Existing validator accepts pipeline roles and placeholders | [scripts/validate-pipeline-references.js](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/validate-pipeline-references.js:18>); [skills/pipelines/architecture-reviewer.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/architecture-reviewer.md:1>); [skills/pipelines/data-ml-pipeline.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/data-ml-pipeline.json:59>) |
-| E06 | Default full-pipeline reference and test expecting rejection | [skills/pipelines/full-pipeline.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/full-pipeline.json:294>); [tests/planning-intelligence/planning-intelligence.test.js](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/tests/planning-intelligence/planning-intelligence.test.js:124>) |
-| E07 | Skill checks, Spec Kit import and version source | [scripts/validate-skills.sh](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/validate-skills.sh:100>); [.specify/integrations/speckit.manifest.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.specify/integrations/speckit.manifest.json>); [.agents/skills/ci-pipeline-generator/SKILL.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/.agents/skills/ci-pipeline-generator/SKILL.md:1>); [skills/index.yaml](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/index.yaml>) |
-| E08 | Execution fixture registry/validator | [config/execution-contracts/index.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/config/execution-contracts/index.json:34>); [scripts/validate-execution-contracts.py](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/validate-execution-contracts.py:64>); [config/planning-contracts/fixtures/invalid-task-graph.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/config/planning-contracts/fixtures/invalid-task-graph.json>) |
-| E09 | Preflight and canonical JSON | [scripts/preflight-check.sh](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/preflight-check.sh:14>); [scripts/canonical-json.py](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/canonical-json.py>); [skills/registry.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/registry.json>) |
-| E10 | Plan schema and evidence validation | [scripts/planning/requirement-validator.js](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/planning/requirement-validator.js:20>); [scripts/planning/requirement-validator.js](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/planning/requirement-validator.js:28>); [scripts/planning/requirement-validator.js](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/planning/requirement-validator.js:39>) |
-| E11 | Incorrect compiled-validator error source | [scripts/control-plane/agent-runtime.js](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/control-plane/agent-runtime.js:143>) |
-| E12 | Governance protected paths and matcher | [config/control-plane.yml](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/config/control-plane.yml:3>); [scripts/policy-loader.js](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/policy-loader.js:34>) |
-| E13 | Default validation wiring | [Makefile](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/Makefile:61>); [scripts/preflight-check.sh](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/preflight-check.sh:14>) |
-| E14 | Preservation claims to reconcile | [specs/001-execution-control-plane/plan.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/specs/001-execution-control-plane/plan.md:7>); [docs/audits/FEATURE_001_CONSOLIDATION_PLAN.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/docs/audits/FEATURE_001_CONSOLIDATION_PLAN.md:15>) |
-| E15 | Current authorization and historical blockers | [specs/PLANNING-INDEX.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/specs/PLANNING-INDEX.md:3>); [specs/PLANNING-READINESS.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/specs/PLANNING-READINESS.md:3>); [CONSTITUTION.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/CONSTITUTION.md:43>) |
-| E16 | Legacy status copies and reused identifiers | [work-items/indexes/features.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/indexes/features.md>); [work-items/TASK-0049-validate-pipeline-references-debt.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0049-validate-pipeline-references-debt.md>); [docs/enhancements/phase-4-v2.1.0-token-efficiency.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/docs/enhancements/phase-4-v2.1.0-token-efficiency.md>) |
-| E17 | Obsolete readiness instructions and conflicting counts | [Production-Readiness-Action-Plan.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/Production-Readiness-Action-Plan.md>); [Production-Readiness-Checklist.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/Production-Readiness-Checklist.md>); [docs/audits/FEATURE_001_CONSOLIDATION_PLAN.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/docs/audits/FEATURE_001_CONSOLIDATION_PLAN.md:252>) |
-| E18 | Five unresolved static operations findings | [specs/004-catalog-operations-improvement/verification.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/specs/004-catalog-operations-improvement/verification.md>); [scripts/operations/skill-lifecycle.js](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/operations/skill-lifecycle.js>) |
-| E19 | Routing, activation flags and product descriptions | [scripts/check-routing-consistency.js](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/check-routing-consistency.js>); [docs/routing-authority.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/docs/routing-authority.md>); [config/adaptive-flags.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/config/adaptive-flags.json>); [aiw](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/aiw:90>); [README.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/README.md:208>); [docs/agents.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/docs/agents.md:47>) |
-| E20 | Website dependency and data mirror | [rebuild.sh](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/rebuild.sh:34>); [scripts/sync-website-data.sh](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/scripts/sync-website-data.sh>); [docs/changelog.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/docs/changelog.md>); [website/data/docs/changelog.md](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/website/data/docs/changelog.md>) |
+| E01 | Runtime registry and receipt/invocation seam | [scripts/control-plane/agent-runtime.js](../../scripts/control-plane/agent-runtime.js#L20); [scripts/control-plane/agent-runtime.js](../../scripts/control-plane/agent-runtime.js#L179) |
+| E02 | Dispatcher, route block, and deny-only hook | [scripts/control-plane/dispatcher.js](../../scripts/control-plane/dispatcher.js#L93); [scripts/control-plane/route-policy.js](../../scripts/control-plane/route-policy.js#L43); [.opencode/plugins/feature-001-boundary.js](../../.opencode/plugins/feature-001-boundary.js#L18); [scripts/aiw-run.js](../../scripts/aiw-run.js#L64) |
+| E03 | Host experiment and exact Feature 001 pending tasks | [specs/001-execution-control-plane/verification.md](../../specs/001-execution-control-plane/verification.md#L24); [specs/001-execution-control-plane/tasks.md](../../specs/001-execution-control-plane/tasks.md); [specs/001-execution-control-plane/checklists/security-readiness.md](../../specs/001-execution-control-plane/checklists/security-readiness.md) |
+| E04 | New compiler accepts skill-folder namespace only | [scripts/planning/pipeline-compiler.js](../../scripts/planning/pipeline-compiler.js#L18) |
+| E05 | Existing validator accepts pipeline roles and placeholders | [scripts/validate-pipeline-references.js](../../scripts/validate-pipeline-references.js#L18); [skills/pipelines/architecture-reviewer.md](../../skills/pipelines/architecture-reviewer.md#L1); [skills/pipelines/data-ml-pipeline.json](../../skills/pipelines/data-ml-pipeline.json#L59) |
+| E06 | Default full-pipeline reference and test expecting rejection | [skills/pipelines/full-pipeline.json](../../skills/pipelines/full-pipeline.json#L294); [tests/planning-intelligence/planning-intelligence.test.js](../../tests/planning-intelligence/planning-intelligence.test.js#L124) |
+| E07 | Skill checks, Spec Kit import and version source | [scripts/validate-skills.sh](../../scripts/validate-skills.sh#L100); [.specify/integrations/speckit.manifest.json](../../.specify/integrations/speckit.manifest.json); [.agents/skills/ci-pipeline-generator/SKILL.md](../../.agents/skills/ci-pipeline-generator/SKILL.md#L1); [skills/index.yaml](../../skills/index.yaml) |
+| E08 | Execution fixture registry/validator | [config/execution-contracts/index.json](../../config/execution-contracts/index.json#L34); [scripts/validate-execution-contracts.py](../../scripts/validate-execution-contracts.py#L64); [config/planning-contracts/fixtures/invalid-task-graph.json](../../config/planning-contracts/fixtures/invalid-task-graph.json) |
+| E09 | Preflight and canonical JSON | [scripts/preflight-check.sh](../../scripts/preflight-check.sh#L14); [scripts/canonical-json.py](../../scripts/canonical-json.py); [skills/registry.json](../../skills/registry.json) |
+| E10 | Plan schema and evidence validation | [scripts/planning/requirement-validator.js](../../scripts/planning/requirement-validator.js#L20); [scripts/planning/requirement-validator.js](../../scripts/planning/requirement-validator.js#L28); [scripts/planning/requirement-validator.js](../../scripts/planning/requirement-validator.js#L39) |
+| E11 | Incorrect compiled-validator error source | [scripts/control-plane/agent-runtime.js](../../scripts/control-plane/agent-runtime.js#L143) |
+| E12 | Governance protected paths and matcher | [config/control-plane.yml](../../config/control-plane.yml#L3); [scripts/policy-loader.js](../../scripts/policy-loader.js#L34) |
+| E13 | Default validation wiring | [Makefile](../../Makefile#L61); [scripts/preflight-check.sh](../../scripts/preflight-check.sh#L14) |
+| E14 | Preservation claims to reconcile | [specs/001-execution-control-plane/plan.md](../../specs/001-execution-control-plane/plan.md#L7); [docs/audits/FEATURE_001_CONSOLIDATION_PLAN.md](FEATURE_001_CONSOLIDATION_PLAN.md#L15) |
+| E15 | Current authorization and historical blockers | [specs/PLANNING-INDEX.md](../../specs/PLANNING-INDEX.md#L3); [specs/PLANNING-READINESS.md](../../specs/PLANNING-READINESS.md#L3); [CONSTITUTION.md](../../CONSTITUTION.md#L43) |
+| E16 | Legacy status copies and reused identifiers | [work-items/indexes/features.md](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks); [work-items/TASK-0049-validate-pipeline-references-debt.md](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks); [docs/enhancements/phase-4-v2.1.0-token-efficiency.md](../enhancements/phase-4-v2.1.0-token-efficiency.md) |
+| E17 | Obsolete readiness instructions and conflicting counts | [Production-Readiness-Action-Plan.md](../../Production-Readiness-Action-Plan.md); [Production-Readiness-Checklist.md](../../Production-Readiness-Checklist.md); [docs/audits/FEATURE_001_CONSOLIDATION_PLAN.md](FEATURE_001_CONSOLIDATION_PLAN.md#L252) |
+| E18 | Five unresolved static operations findings | [specs/004-catalog-operations-improvement/verification.md](../../specs/004-catalog-operations-improvement/verification.md); [scripts/operations/skill-lifecycle.js](../../scripts/operations/skill-lifecycle.js) |
+| E19 | Routing, activation flags and product descriptions | [scripts/check-routing-consistency.js](../../scripts/check-routing-consistency.js); [docs/routing-authority.md](../routing-authority.md); [config/adaptive-flags.json](../../config/adaptive-flags.json); [aiw](../../aiw#L90); [README.md](../../README.md#L208); [docs/agents.md](../agents.md#L47) |
+| E20 | Website dependency and data mirror | [rebuild.sh](../../rebuild.sh#L34); [scripts/sync-website-data.sh](../../scripts/sync-website-data.sh); [docs/changelog.md](../changelog.md); [website/data/docs/changelog.md](../../website/data/docs/changelog.md) |
 
 ## Appendix A. Every local pipeline definition
 
@@ -435,31 +435,31 @@ These are compilation results for non-dispatching plans. “PASS” is not runti
 
 | Definition | Compile result |
 |---|---|
-| [admin-panel.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/admin-panel.json>) | PASS |
-| [ai-agent-system.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/ai-agent-system.json>) | PASS |
-| [api-first.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/api-first.json>) | PASS |
-| [architecture-only.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/architecture-only.json>) | PASS |
-| [change-request.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/change-request.json>) | PASS |
-| [cloud-migration.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/cloud-migration.json>) | PASS |
-| [compliance-first.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/compliance-first.json>) | PASS |
-| [consumer-website.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/consumer-website.json>) | PASS |
-| [data-engineering.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/data-engineering.json>) | PASS |
-| [data-ml-pipeline.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/data-ml-pipeline.json>) | REJECTED: explicit placeholder ignored |
-| [defect-lifecycle.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/defect-lifecycle.json>) | PASS |
-| [developer-portal.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/developer-portal.json>) | PASS |
-| [full-pipeline.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/full-pipeline.json>) | REJECTED: reviewer role namespace |
-| [gap-to-skill.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/gap-to-skill.json>) | PASS |
-| [insights-adaptation-pipeline.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/insights-adaptation-pipeline.json>) | PASS |
-| [iot-embedded.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/iot-embedded.json>) | PASS |
-| [microservices-platform.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/microservices-platform.json>) | PASS |
-| [microservices.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/microservices.json>) | PASS |
-| [ml-platform.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/ml-platform.json>) | PASS |
-| [mobile-app.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/mobile-app.json>) | PASS |
-| [pre-deploy.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/pre-deploy.json>) | PASS |
-| [quick-review.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/quick-review.json>) | PASS |
-| [requirements-only.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/requirements-only.json>) | PASS |
-| [saas-platform.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/saas-platform.json>) | PASS |
-| [serverless-edge.json](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/skills/pipelines/serverless-edge.json>) | PASS |
+| [admin-panel.json](../../skills/pipelines/admin-panel.json) | PASS |
+| [ai-agent-system.json](../../skills/pipelines/ai-agent-system.json) | PASS |
+| [api-first.json](../../skills/pipelines/api-first.json) | PASS |
+| [architecture-only.json](../../skills/pipelines/architecture-only.json) | PASS |
+| [change-request.json](../../skills/pipelines/change-request.json) | PASS |
+| [cloud-migration.json](../../skills/pipelines/cloud-migration.json) | PASS |
+| [compliance-first.json](../../skills/pipelines/compliance-first.json) | PASS |
+| [consumer-website.json](../../skills/pipelines/consumer-website.json) | PASS |
+| [data-engineering.json](../../skills/pipelines/data-engineering.json) | PASS |
+| [data-ml-pipeline.json](../../skills/pipelines/data-ml-pipeline.json) | REJECTED: explicit placeholder ignored |
+| [defect-lifecycle.json](../../skills/pipelines/defect-lifecycle.json) | PASS |
+| [developer-portal.json](../../skills/pipelines/developer-portal.json) | PASS |
+| [full-pipeline.json](../../skills/pipelines/full-pipeline.json) | REJECTED: reviewer role namespace |
+| [gap-to-skill.json](../../skills/pipelines/gap-to-skill.json) | PASS |
+| [insights-adaptation-pipeline.json](../../skills/pipelines/insights-adaptation-pipeline.json) | PASS |
+| [iot-embedded.json](../../skills/pipelines/iot-embedded.json) | PASS |
+| [microservices-platform.json](../../skills/pipelines/microservices-platform.json) | PASS |
+| [microservices.json](../../skills/pipelines/microservices.json) | PASS |
+| [ml-platform.json](../../skills/pipelines/ml-platform.json) | PASS |
+| [mobile-app.json](../../skills/pipelines/mobile-app.json) | PASS |
+| [pre-deploy.json](../../skills/pipelines/pre-deploy.json) | PASS |
+| [quick-review.json](../../skills/pipelines/quick-review.json) | PASS |
+| [requirements-only.json](../../skills/pipelines/requirements-only.json) | PASS |
+| [saas-platform.json](../../skills/pipelines/saas-platform.json) | PASS |
+| [serverless-edge.json](../../skills/pipelines/serverless-edge.json) | PASS |
 
 ## Appendix B. Every numbered root task record
 
@@ -467,55 +467,55 @@ These are **recorded legacy statuses**, not freshly accepted implementation resu
 
 | ID | Recorded status | Title |
 |---|---|---|
-| [TASK-0001](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0001-dry-run-adr-generator.md>) | complete | Add dry_run flag to adr-generator |
-| [TASK-0002](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0002-dry-run-database-architect.md>) | complete | Add dry_run flag to database-architect |
-| [TASK-0003](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0003-dry-run-frontend-ux-architect.md>) | complete | Add dry_run flag to frontend-ux-architect |
-| [TASK-0004](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0004-dry-run-design-system-generator.md>) | complete | Add dry_run flag to design-system-generator |
-| [TASK-0005](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0005-consumes-from-version-pinning.md>) | open | Add consumes_from version pinning to 15 skills |
-| [TASK-0006](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0006-context-ttl-session-skills.md>) | open | Add context_ttl to 8 session-scoped skills |
-| [TASK-0007](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0007-hitl-timeout-model-docs.md>) | open | HITL timeout model documentation in governance.md |
-| [TASK-0008](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0008-missing-events-event-router.md>) | open | Add skill.failed, gate.blocked, session.expired to event-router dispatch map |
-| [TASK-0009](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0009-version-bumps-consistency.md>) | complete | Version bumps — all Phase 1 modified skills + registry v4.1.0 |
-| [TASK-0010](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0010-api-contract-guard.md>) | complete | Build api-contract-guard skill (SKL-059) |
-| [TASK-0011](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0011-bundle-size-guard.md>) | complete | Build bundle-size-guard skill (SKL-060) |
-| [TASK-0012](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0012-dark-mode-compliance.md>) | open | Dark mode compliance check — ui-ux-compliance-guard |
-| [TASK-0013](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0013-circuit-breaker-orchestrator.md>) | open | Circuit-breaker pattern in orchestrator |
-| [TASK-0014](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0014-github-actions-ci.md>) | open | GitHub Actions CI workflows for skill validation and build |
-| [TASK-0015](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0015-session-state-persistence.md>) | open | Session state persistence — .opencode/state/sessions/ |
-| [TASK-0016](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0016-event-bus-wiring.md>) | open | Event bus wiring — connect event-router to live pipeline triggers |
-| [TASK-0017](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0017-dependency-vulnerability-scan.md>) | open | Dependency vulnerability scan spec in security-review |
-| [TASK-0018](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0018-environment-config-manager.md>) | complete | Build environment-config-manager skill (SKL-061) |
-| [TASK-0019](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0019-release-notes-generator.md>) | complete | Build release-notes-generator skill (SKL-062) |
-| [TASK-0020](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0020-localization-architect.md>) | complete | Build localization-architect skill (SKL-063) |
-| [TASK-0021](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0021-i18n-compliance-guard.md>) | complete | Build i18n-compliance-guard skill (SKL-064) |
-| [TASK-0022](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0022-snapshot-property-testing.md>) | open | Snapshot + property-based testing — test-generator |
-| [TASK-0023](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0023-hreflang-seo-optimizer.md>) | open | hreflang support — seo-optimizer |
-| [TASK-0024](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0024-data-ml-pipeline.md>) | complete | Data/ML pipeline template — data-ml-pipeline.json |
-| [TASK-0025](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0025-microservices-pipeline.md>) | complete | Microservices pipeline template — microservices.json |
-| [TASK-0026](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0026-serverless-edge-pipeline.md>) | complete | Serverless/edge pipeline template — serverless-edge.json |
-| [TASK-0027](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0027-automated-quality-scoring.md>) | open | Automated quality-scoring on skill registration |
-| [TASK-0028](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0028-skill-lifecycle-guard.md>) | open | skill-lifecycle stage enforcement |
-| [TASK-0029](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0029-api-versioning-architecture.md>) | open | API versioning strategy — architecture-design |
-| [TASK-0030](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0030-effort-estimation-impact-analyzer.md>) | open | Effort estimation — change-impact-analyzer |
-| [TASK-0031](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0031-stakeholder-conflict-detection.md>) | open | Stakeholder conflict detection — requirement-analyzer |
-| [TASK-0032](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0032-cross-session-analytics.md>) | open | Cross-session analytics — session-insights |
-| [TASK-0033](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0033-smart-routing-context-aware.md>) | open | Smart routing — context-aware pipeline detection |
-| [TASK-0034](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0034-website-skills-page-complete.md>) | open | Website — complete Skills page (58 skills) |
-| [TASK-0035](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0035-prometheus-otel-spec.md>) | open | Prometheus/OpenTelemetry spec — observability |
-| [TASK-0036](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0036-work-item-bidirectional-sync.md>) | complete | Work item bidirectional Jira sync |
-| [TASK-0037](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0037-performance-regression-baseline.md>) | open | Performance regression baseline — performance-guard |
-| [TASK-0038](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0038-fix-step7c-file-path.md>) | complete | Fix Step 7c file_path: directory path → request.md file path |
-| [TASK-0039](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0039-fix-step7c-features-index-idempotency.md>) | complete | Fix Step 7c features.md rebuild: merge existing rows, don't drop them on re-run |
-| [TASK-0040](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0040-bump-fullpipeline-feature-planning-pin.md>) | complete | Bump full-pipeline.json feature-planning version pin from ^2.0.0 to ^2.1.0 |
-| [TASK-0041](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0041-changelog-v1-1-0-entry.md>) | complete | Add v1.1.0 entry to docs/changelog.md for feature-planning Step 7c |
-| [TASK-0042](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0042-ci-indexyaml-skillmd-version-check.md>) | complete | CI: add index.yaml ↔ SKILL.md frontmatter version consistency check |
-| [TASK-0043](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0043-hitl-gate-feature-folder-display.md>) | complete | HITL gate: surface feature_folders[] in roadmap approval presentation |
-| [TASK-0044](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0044-enhancements-phase1-doc.md>) | complete | Create docs/enhancements phase-1 file as framework example |
-| [TASK-0045](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0045-work-item-exporter-feature-epic-mapping.md>) | complete | work-item-exporter: add FEATURE → Jira Epic mapping |
-| [TASK-0046](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0046-ci-docs-broken-link-check.md>) | complete | CI: add docs/ broken-link check triggered on docs/** changes |
-| [TASK-0047](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0047-bidirectional-jira-sync.md>) | complete | work-item-exporter v2.0.0: bidirectional Jira sync (import direction) |
-| [TASK-0048](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0048-origin-metadata-batch-backfill.md>) | complete | Origin metadata batch backfill: add stubs to 58 pre-v5.1.0 skills |
-| [TASK-0049](</Users/albadryesmat/Albadry-Macbook/Projects/AI/AI-Workflow/work-items/TASK-0049-validate-pipeline-references-debt.md>) | complete | Triage unwired validate-pipeline-references.js unknown-skill failures |
+| [TASK-0001](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Add dry_run flag to adr-generator |
+| [TASK-0002](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Add dry_run flag to database-architect |
+| [TASK-0003](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Add dry_run flag to frontend-ux-architect |
+| [TASK-0004](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Add dry_run flag to design-system-generator |
+| [TASK-0005](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | Add consumes_from version pinning to 15 skills |
+| [TASK-0006](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | Add context_ttl to 8 session-scoped skills |
+| [TASK-0007](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | HITL timeout model documentation in governance.md |
+| [TASK-0008](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | Add skill.failed, gate.blocked, session.expired to event-router dispatch map |
+| [TASK-0009](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Version bumps — all Phase 1 modified skills + registry v4.1.0 |
+| [TASK-0010](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Build api-contract-guard skill (SKL-059) |
+| [TASK-0011](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Build bundle-size-guard skill (SKL-060) |
+| [TASK-0012](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | Dark mode compliance check — ui-ux-compliance-guard |
+| [TASK-0013](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | Circuit-breaker pattern in orchestrator |
+| [TASK-0014](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | GitHub Actions CI workflows for skill validation and build |
+| [TASK-0015](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | Session state persistence — .opencode/state/sessions/ |
+| [TASK-0016](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | Event bus wiring — connect event-router to live pipeline triggers |
+| [TASK-0017](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | Dependency vulnerability scan spec in security-review |
+| [TASK-0018](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Build environment-config-manager skill (SKL-061) |
+| [TASK-0019](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Build release-notes-generator skill (SKL-062) |
+| [TASK-0020](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Build localization-architect skill (SKL-063) |
+| [TASK-0021](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Build i18n-compliance-guard skill (SKL-064) |
+| [TASK-0022](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | Snapshot + property-based testing — test-generator |
+| [TASK-0023](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | hreflang support — seo-optimizer |
+| [TASK-0024](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Data/ML pipeline template — data-ml-pipeline.json |
+| [TASK-0025](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Microservices pipeline template — microservices.json |
+| [TASK-0026](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Serverless/edge pipeline template — serverless-edge.json |
+| [TASK-0027](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | Automated quality-scoring on skill registration |
+| [TASK-0028](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | skill-lifecycle stage enforcement |
+| [TASK-0029](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | API versioning strategy — architecture-design |
+| [TASK-0030](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | Effort estimation — change-impact-analyzer |
+| [TASK-0031](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | Stakeholder conflict detection — requirement-analyzer |
+| [TASK-0032](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | Cross-session analytics — session-insights |
+| [TASK-0033](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | Smart routing — context-aware pipeline detection |
+| [TASK-0034](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | Website — complete Skills page (58 skills) |
+| [TASK-0035](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | Prometheus/OpenTelemetry spec — observability |
+| [TASK-0036](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Work item bidirectional Jira sync |
+| [TASK-0037](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | open | Performance regression baseline — performance-guard |
+| [TASK-0038](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Fix Step 7c file_path: directory path → request.md file path |
+| [TASK-0039](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Fix Step 7c features.md rebuild: merge existing rows, don't drop them on re-run |
+| [TASK-0040](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Bump full-pipeline.json feature-planning version pin from ^2.0.0 to ^2.1.0 |
+| [TASK-0041](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Add v1.1.0 entry to docs/changelog.md for feature-planning Step 7c |
+| [TASK-0042](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | CI: add index.yaml ↔ SKILL.md frontmatter version consistency check |
+| [TASK-0043](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | HITL gate: surface feature_folders[] in roadmap approval presentation |
+| [TASK-0044](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Create docs/enhancements phase-1 file as framework example |
+| [TASK-0045](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | work-item-exporter: add FEATURE → Jira Epic mapping |
+| [TASK-0046](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | CI: add docs/ broken-link check triggered on docs/** changes |
+| [TASK-0047](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | work-item-exporter v2.0.0: bidirectional Jira sync (import direction) |
+| [TASK-0048](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Origin metadata batch backfill: add stubs to 58 pre-v5.1.0 skills |
+| [TASK-0049](../remaining-work-inventory-2026-12-04.md#2-all-22-open-root-tasks) | complete | Triage unwired validate-pipeline-references.js unknown-skill failures |
 
 ## Appendix C. Audit boundaries and changes made
 

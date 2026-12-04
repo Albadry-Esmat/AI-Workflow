@@ -2,7 +2,7 @@
 
 **An open framework that takes ideas to production using a pipeline of specialized AI agents.**
 
-AI Workflow provides a structured skill system — 126 skills, 24 agents, and 25 pipeline templates — that routes any engineering task through analysis, architecture, planning, implementation, review, testing, and deployment, with human-in-the-loop gates at critical checkpoints.
+AI Workflow provides 133 catalog entries (123 portable skills and 10 integrations), 25 configured agent roles (21 repository instruction files), and 25 pipeline templates. It routes engineering tasks through analysis, architecture, planning, implementation, review, testing, and deployment, with human-in-the-loop gates at critical checkpoints.
 
 ---
 
@@ -37,7 +37,7 @@ aiw start /path/to/your-project
 # Option B — install the full workflow into another project permanently
 aiw init /path/to/your-project
 cd /path/to/your-project
-opencode   # all 126 skills + 24 agents, fully self-contained
+opencode   # project skills and configured agent roles, fully self-contained
 ```
 
 **Option A** keeps AI Workflow in its own folder. Your project's files are what the agents read and edit.
@@ -62,8 +62,11 @@ Each stage is handled by a specialized agent running a defined **skill** — a s
 
 | What | Count |
 |------|-------|
-| Skills | 126 |
-| Agents | 23 specialized + 1 primary orchestrator |
+| Portable skills | 123 |
+| Integration workflows | 10 |
+| Total catalog entries | 133 |
+| Configured agent roles | 25 |
+| Repository agent instruction files | 21 |
 | Pipeline templates | 25 |
 
 ---
@@ -75,7 +78,8 @@ Each stage is handled by a specialized agent running a defined **skill** — a s
 | Any supported agent runtime (`opencode`, `claude`, `codex`, … — see `aiw agent detect`) | **Yes** | Runs the AI agent runtime (runtime-owned; never installed by AIW) |
 | [Node.js](https://nodejs.org) ≥ 20 | **Yes** | Pipeline schema validation + plugin runtime |
 | [Python 3](https://python.org) ≥ 3.9 | Validation; governed state updates | Validation packages remain optional until `aiw validate`. State writers use trusted system `/usr/bin/python3` and Unix file locking on supported local macOS/Linux filesystems. Setup and generic health can still run without it; unavailable state locking blocks writes. |
-| [Git](https://git-scm.com) | **Yes** | Version control |
+| [Git](https://git-scm.com) | **Yes, ≥ 2.45.0** | Version control and managed immutable reads (`--no-lazy-fetch`) |
+| [ripgrep](https://github.com/BurntSushi/ripgrep) | **Yes, ≥ 13.0.0** | Repository evidence collection for planning |
 | [ajv-cli](https://github.com/ajv-validator/ajv-cli) | Optional | JSON Schema validation (auto-installed by `aiw setup`) |
 | [graphify](https://graphify.ai) | Optional | Knowledge graph queries |
 
@@ -102,8 +106,8 @@ The `aiw` CLI is the primary interface. Run `aiw help` for the full list.
 
 | Command | What it does |
 |---------|-------------|
-| `aiw validate` | Run the full 11-check skill validation suite |
-| `make preflight` | Run local validation gates without hosted CI or remote operations |
+| `aiw validate` / `make validate` | Run the complete local skill, contract, runtime-parity, governance, and component validation suite |
+| `make preflight` | Run the repository preflight, including skill/runtime parity, component tests, documentation links, canonical JSON, and the read-only website mirror check |
 | `aiw lint` | Quick YAML + schema syntax check (checks 0-1 only) |
 | `aiw doctor` | Comprehensive diagnostic: health + validation + git status |
 
@@ -194,7 +198,7 @@ A **skill** is a markdown file (`SKILL.md`) with 12 sections that define exactly
 ├── feature-planning/SKILL.md
 ├── clean-code-review/SKILL.md
 ├── security-review/SKILL.md
-└── ... (126 total)
+└── ... (123 portable skills)
 ```
 
 The skill registry (`skills/index.yaml`) is the single source of truth for all skill metadata.
@@ -214,7 +218,7 @@ skills/pipelines/
 
 ### Agents
 
-23 specialized subagents each own a set of skills. The primary agent orchestrates them, routes inputs, enforces HITL gates, and assembles the final response. Agent config lives in `opencode.json`.
+The configuration declares 25 agent roles: one primary, 20 repository-defined subagents, and 4 runtime-provided roles. The primary agent orchestrates the subagents, routes inputs, enforces HITL gates, and assembles the final response. Agent config lives in `opencode.json`.
 
 ```
 Primary agent (orchestrator)
@@ -271,16 +275,16 @@ AI-Workflow/
 ├── .env.example               ← environment variable template (copy to .env)
 ├── Makefile                   ← make targets (backward compat with aiw CLI)
 ├── .agents/
-│   └── skills/                ← 126 canonical SKILL.md files (portable Agent Skills)
+│   └── skills/                ← 123 canonical SKILL.md files (portable Agent Skills)
 ├── .claude/
-│   └── skills/                ← 126 generated symlinks → .agents/skills/* (Claude Code adapter; see `aiw sync-runtimes`)
+│   └── skills/                ← generated symlinks → .agents/skills/* (Claude Code adapter; see `aiw sync-runtimes`)
 ├── .opencode/
-│   └── agent/                 ← per-agent instruction files (24 files)
+│   └── agent/                 ← per-agent instruction files (21 repository instruction files)
 ├── skills/
 │   ├── index.yaml             ← skill registry (single source of truth)
 │   ├── registry.json          ← machine-readable runtime registry
-│   ├── pipelines/             ← 25 pipeline template JSON files
-│   ├── graph/skill-graph.yaml ← 126 nodes, 399 edges
+│   ├── pipelines/             ← generated pipeline template JSON files
+│   ├── graph/skill-graph.yaml ← generated skill graph
 │   └── schema/                ← JSON schemas for pipelines and registry
 ├── scripts/
 │   ├── setup.sh               ← one-command setup (optional Python validation packages)
@@ -363,7 +367,7 @@ Full system documentation lives in [`docs/`](docs/):
 | `docs/system-overview.md` | Goals, scope, key concepts |
 | `docs/architecture.md` | Component model and data flow |
 | `docs/governance.md` | Approval gates and quality rules |
-| `docs/agents.md` | All 18 agents and their skill assignments |
+| `docs/agents.md` | Configured agent roles and repository instruction files |
 | `docs/workflows.md` | End-to-end pipeline execution |
 | `docs/how-to-use.md` | Step-by-step guides for developers and agents |
 | `docs/changelog.md` | Version history |

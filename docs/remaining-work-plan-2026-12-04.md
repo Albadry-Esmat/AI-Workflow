@@ -85,9 +85,17 @@ The website check-mode mutation was reproduced in an isolated copy.
 - Issue #50 was triaged and kept open: PRs #51/#52 merged, but the original A0/W0 one-shot authorities
   expired and no current witness completion was found. It must not be closed or acted on without fresh
   owner authorization and successful witness evidence.
-- M0 PR #61 is open at `4730ebc1d17085e4ead46b5fbf969bbe4d48df19`; M1 PR #62 remains stacked on it.
-  M1 local verification is recorded above, but neither PR merge nor final candidate acceptance is
-  inferred.
+- M1 AUD-01–AUD-05 repairs and the latest M0 reconciliation are committed on
+  `completion/m1-audit-regressions` at `01a53b62940aab41ba088b6f3cfdc4da9ca4e81c`. A clean linked
+  worktree at this exact revision completed `make setup` with isolated `HOME` and Python 3.11.16;
+  fresh-worktree `make validate` and `make preflight` both passed.
+- Exact-revision stacked M0/M1 validation: skill validation 226/0; runtime parity 13/0; canonical JSON
+  clean; website mirror 192 files clean; Markdown links 130 files clean; `make test-components` 247
+  passed, 0 failed, 7 explicit skips; full `make validate` and `make preflight` passed with no remote
+  operations. Stale and malformed website fixtures both failed without mutation; fresh fixture passed.
+  The system Python 3.9.6 is outside the declared range, so the fresh setup selected Python 3.11.16.
+- M0 PR #61 is open at `e8afd665aa9ea93c2b511b3f9c89e30071870354`; M1 PR #62 is stacked on it.
+  Neither PR merge nor final candidate acceptance is inferred.
 - TASK-1005 remains pending owner response. The historical SC-006 ordering conflict is documented as
   missed, not passed; the prospective exception/amendment proposal has no owner approval. Historical
   routing-freeze claims remain unverified, and protected-branch policy has not been independently
@@ -142,8 +150,9 @@ Revalidate these six locally verified tasks:
 Execute AUD-01–AUD-05 and establish AUD-08 evidence. Plan AUD-06/AUD-07 here and finish them across
 M2/M6. Keep tests isolated from shared user configuration, credentials and operational state.
 
-**Exit gate:** supported fresh setup plus authoritative local validation are reproducibly green;
-read-only checks make no writes; unavailable host tests are disclosed rather than counted as passes.
+**Exit gate:** locally satisfied at `4a50ae8f79a98c26a72c729397c482d7d583686e` with a supported fresh
+setup and authoritative validation; M1 branch PR/integration remains open. Read-only checks make no
+writes; seven unavailable/opt-in host tests remain disclosed rather than counted as passes.
 
 ### Phase 2 / M2 — One routing authority and trustworthy planning handoff
 

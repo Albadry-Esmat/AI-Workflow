@@ -28,13 +28,15 @@ for (const f of yes) if (!isGovernancePath(f,policies)){console.error('missed: '
 for (const f of no) if (isGovernancePath(f,policies)){console.error('overmatch: '+f);process.exit(1);}
 " && ok "control-plane classifier covers governance surface" || bad "classifier"
 
-# 2. Hosting independence: no hosted workflows remain; local validators are the
-#    authoritative checks and governance paths remain protected by policy.
-if [[ ! -d "$ROOT/.github/workflows" ]] && [[ -x "$ROOT/scripts/validate-skills.sh" ]] \
+# 2. Hosting independence: the sole hosted workflow is an optional read-only
+#    mirror of local preflight; local validators remain authoritative.
+if [[ -f "$ROOT/.github/workflows/preflight.yml" ]] && [[ -x "$ROOT/scripts/validate-skills.sh" ]] \
+  && grep -q 'run: make preflight' "$ROOT/.github/workflows/preflight.yml" \
+  && ! grep -Eq 'secrets\.|pull_request_target' "$ROOT/.github/workflows/preflight.yml" \
   && node -e "const p=require('$ROOT/scripts/policy-loader'); const x=p.loadPolicies().policies; if(!p.isGovernancePath('.github/workflows/forbidden.yml',x))process.exit(1)"; then
-  ok "hosted workflows removed; local validation and governance policy remain"
+  ok "optional read-only CI mirror; local validation and governance policy remain authoritative"
 else
-  bad "GitHub-independent local governance"
+  bad "GitHub-independent local governance / CI mirror policy"
 fi
 
 # 3. Separation: reviewer produces only; gatekeeper enforces only.
