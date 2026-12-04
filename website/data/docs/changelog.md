@@ -15,6 +15,7 @@
 - Replaced machine-specific audit links and references to gitignored work-item records with portable links to the tracked inventory.
 - Made website mirror check mode non-mutating and failure-propagating; removed the unsupported OpenCode `debug skill` probe.
 - Recorded current OpenCode 2.3.0 CLI discovery evidence and clarified that static catalog parity does not prove runtime skill invocation.
+- Made setup safe in linked Git worktrees and non-privileged environments: resolve Git's actual hooks directory and fall back to the user-local CLI path instead of falsely reporting a failed sudo install.
 
 All notable changes to this project will be documented in this file.
 

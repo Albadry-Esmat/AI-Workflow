@@ -40,8 +40,9 @@ install-cli: ## Install the 'aiw' CLI to /usr/local/bin (symlink)
 		ln -sf "$(CURDIR)/aiw" /usr/local/bin/aiw; \
 		echo "  PASS: aiw installed to /usr/local/bin/aiw"; \
 	else \
-		sudo ln -sf "$(CURDIR)/aiw" /usr/local/bin/aiw; \
-		echo "  PASS: aiw installed to /usr/local/bin/aiw (via sudo)"; \
+		mkdir -p "$$HOME/.local/bin"; \
+		ln -sf "$(CURDIR)/aiw" "$$HOME/.local/bin/aiw"; \
+		echo "  PASS: aiw installed to $$HOME/.local/bin/aiw (no system privilege required)"; \
 	fi
 
 start: ## Launch the AI Workflow (opens opencode session)
