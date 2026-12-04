@@ -27,19 +27,30 @@ records with descriptions, source paths, source identifiers, recorded status and
 | Operations security findings | 5 |
 | Catalog areas | 22 |
 | Architecture research subsystems | 34 |
+| Efficiency-plan tasks | 43 |
+| Historical readiness rows | 53 |
+| Reviewer-owned security checklist criteria | 16 |
 | Plan documents | 48 |
 | Historical local branch records | 7 |
 | Historical remote branch records | 4 |
-| **Total source records** | **443** |
+| **Total source records** | **555** |
 
-All 443 records still say `needs_verification`; that describes the closure bookkeeping, not 443
-confirmed current defects. The phase plan lists all 36 unfinished delivery tasks individually.
+All 555 records still say `needs_verification`; that describes the closure bookkeeping, not 555
+confirmed current defects. The ledger explicitly registers the previously omitted 43 efficiency-plan
+rows, 53 historical readiness rows and 16 reviewer-owned checklist criteria. The 43 R1–R5 records are
+deferred by the user's scope decision until M0–M7 are green; the historical and reviewer records remain
+unresolved and must not be inferred complete. The 18 master-roadmap rows TASK-0049–0066 are linked to
+their phase-specific roadmap records rather than counted as additional implementation obligations.
+TASK-1003 remains `in_progress`, not accepted: importing and validating the rows does not satisfy its
+remaining evidence-backed dispositions or its acceptance gate.
+The phase plan lists all 36 unfinished delivery tasks individually.
 The twelve locally verified delivery tasks still require final acceptance:
 TASK-1001, TASK-1004, TASK-1010, TASK-1011, TASK-1012, TASK-1013, TASK-1014, TASK-1015,
 TASK-1020, TASK-1021, TASK-1022, TASK-1024.
 
 The master [enhancement roadmap](enhancements/master-roadmap-v2.1.0-to-v3.0.0.md) repeats 18
-TASK-0049–0066 rows already represented by the phase-specific roadmap obligations. Reconcile them as
+TASK-0049–0066 rows already represented by the phase-specific roadmap obligations. The ledger links
+each row to its phase-specific source and preserves the displayed-ID collision register; these are
 source mirrors, not 18 additional implementations. The sample TASK-0001 in
 [spec-artifact documentation](spec-artifact.md) is an example, not backlog work.
 
@@ -55,7 +66,8 @@ Ten unchecked tasks:
 | [Catalog/operations](../specs/004-catalog-operations-improvement/tasks.md) | T005 projection integration; T006 proposal integration |
 
 The [reviewer-owned security requirements checklist](../specs/001-execution-control-plane/checklists/security-readiness.md)
-also has CHK001–CHK016 unchecked. Their subjects are route inventory, grant attributes, denied/expired/
+has CHK001–CHK016 unchecked. All 16 criteria are now separately imported as reviewer-owned ledger
+records. Their subjects are route inventory, grant attributes, denied/expired/
 consumed grants, authenticated approval, final-boundary clarity, finite bypass coverage, Normal/Flow
 separation, candidate reproduction, single authority, no self-authorizing adapters, legacy disposition,
 failure taxonomy, recovery invariants, evidence freshness, external-activation exclusions and preservation.
@@ -63,8 +75,9 @@ Only the responsible reviewer may disposition them; they evaluate requirements q
 
 ## 2. All 22 open root tasks
 
-Source: [legacy work-items directory](../work-items/README.md). The exact filename for each ID is retained
-in the master ledger. Twenty-seven other root task files say complete and need evidence reconciliation,
+Source: [master completion ledger](../specs/PROJECT-COMPLETION-LEDGER.json). The historical
+`work-items/` directory is gitignored and may not exist in a clean checkout; the exact filename for each
+ID remains retained in the ledger. Twenty-seven other root task files say complete and need evidence reconciliation,
 not automatic reimplementation.
 
 | ID | Recorded unfinished work | Owning phase |
@@ -177,11 +190,13 @@ component-suite omission; stale preservation; misleading status/IDs; unsafe adap
 routing divergence; unavailable website source. Several have locally verified fixes. Revalidate those,
 do not report every historical finding as an unresolved present-day bug.
 
-## 6. All 43 efficiency-plan tasks
+## 6. All 43 efficiency-plan tasks (now imported)
 
 Source: [efficiency implementation plan](token-context-memory-efficiency-implementation-plan.md).
-These rows were not individually imported into the existing master ledger. The source is a draft;
-partial overlap with implemented Feature 003 does not prove either wholesale completion or absence.
+These rows are individually imported as `efficiency_plan_task` records in the master ledger. The source
+is a draft; partial overlap with implemented Feature 003 does not prove either wholesale completion or
+absence. All 43 are explicitly deferred by the user's current-product-first decision until M0–M7 are
+green, not deleted or accepted as completed.
 
 | ID | Proposed work | Expansion phase |
 |---|---|---|
@@ -290,12 +305,13 @@ Source: [backlog](../work-items/backlog/backlog.md).
 | FEATURE-023 | Natural-language pipeline builder | Optional R4; generated plans cannot self-authorize |
 | FEATURE-024 | Skill recommendation engine | Optional R4; recommend only, no automatic activation |
 
-## 9. All 53 historical failed/needs-review readiness rows
+## 9. All 53 historical failed/needs-review readiness rows (now imported)
 
 Source: [July readiness checklist](../Production-Readiness-Checklist.md). Its headline says 12 failed
 and 22 needing review, but the actual identified rows contain **53** failed/needs-review entries.
-Treat these as historical review obligations, not current findings. Retire contradictory GitHub
-prerequisites explicitly and verify applicable local behavior.
+Treat these as historical review obligations, not current findings. They are individually imported as
+`historical_readiness_item` records with their original status preserved and a follow-up phase. Retire
+contradictory GitHub prerequisites explicitly and verify applicable local behavior.
 
 | ID | Historical unresolved check | Disposition phase |
 |---|---|---|
@@ -358,8 +374,12 @@ prerequisites explicitly and verify applicable local behavior.
 For every record use one justified result: verified complete with exact-revision evidence;
 duplicate/superseded with replacement and scope comparison; explicitly retired; or owner-approved
 future/outside scope. Current accepted obligations may not disappear through a vague deferral.
-Requirements, catalog areas and plan documents remain linked through the existing 443-record
-register; the newly exposed efficiency/readiness/checklist rows must be enumerated during TASK-1003.
+Requirements, catalog areas and plan documents remain linked through the expanded 555-record
+register. TASK-1003 has imported the efficiency/readiness/checklist rows and added a deterministic
+validator for expected per-kind totals, source pointers, the 43/53/16 imported source rows, mirror
+links, collision accounting and non-closure. Ignored legacy work-item originals may be unavailable in
+clean checkouts; their source-qualified extracted rows remain in the ledger. Record-by-record
+evidence-backed dispositions remain open, so TASK-1003 remains in progress and is not accepted.
 
 No claims are made about uninspected ignored/private state or external companion repositories.
 New genuine gaps discovered during reconciliation extend the register before any completion claim.

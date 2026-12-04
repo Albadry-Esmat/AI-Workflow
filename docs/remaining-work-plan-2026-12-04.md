@@ -1,8 +1,10 @@
 # Remaining work and phased delivery plan
 
 **Date:** 2026-12-04  
-**Baseline:** local `main`, `929ab8d69842016cdeaf5e375cbe93b3475984a4`  
-**Status:** proposed planning refresh; no implementation, approval, task-status transition, or publication.
+**Original baseline:** local `main`, `929ab8d69842016cdeaf5e375cbe93b3475984a4`
+
+**Current refresh:** `c138273c7cb2553aa440b74c92db054977f4eab5` on `completion/m0-scope-reconciliation`
+**Status:** planning baseline updated; milestones remain open until their exit gates are met.
 
 ## 1. Outcome and scope
 
@@ -21,13 +23,13 @@ The [inventory](remaining-work-inventory-2026-12-04.md) supplies the detailed so
 |---|---|---|
 | Delivery tasks | 48: 31 pending, 5 in progress, 12 locally verified | 36 unfinished delivery tasks; all 12 local verifications still await final-candidate acceptance |
 | Active feature tasks | 64: 54 checked, 10 unchecked | The ten are mapped below; checked does not prove integration acceptance |
-| Imported obligations | 443, all `needs_verification` | Includes requirements, task mirrors, findings, documents and branches; NOT 443 distinct missing implementations |
+| Imported obligations | 555, all `needs_verification` | Includes the prior 443 plus 43 deferred efficiency rows, 53 historical readiness rows and 16 reviewer-owned criteria; NOT 555 distinct missing implementations |
 | Legacy root tasks | 49: 22 open, 27 marked complete | Reconcile implementation/evidence rather than blindly rebuild |
 | Legacy feature rows | 98: 97 pending, 1 open | Considerable overlap with root tasks and implemented skills |
 | Enhancement roadmap rows | 44: 16 not marked complete, 28 complete | IDs collide with other documents; namespace by source |
-| Efficiency research task rows | 43 | Existing ledger references their document but does not enumerate these rows individually |
-| Historical readiness checklist | 53 failed/needs-review rows | Actual table count differs from its old summary; re-evaluate applicability |
-| Reviewer-owned requirements checklist | 16 unchecked criteria | Reviewer evaluates requirements quality; not 16 implementation tasks |
+| Efficiency research task rows | 43 | Individually imported and explicitly deferred by user until M0–M7 are green; not completed/deleted |
+| Historical readiness checklist | 53 failed/needs-review rows | Individually imported with historical status preserved; re-evaluate applicability |
+| Reviewer-owned requirements checklist | 16 unchecked criteria | Individually imported; reviewer evaluates requirements quality, not implementation completion |
 
 Counts overlap. They must not be added into a claimed total of unique remaining implementations.
 
@@ -70,6 +72,27 @@ contracts 57 pass; component tests 228 pass / 1 fail / 7 skip; Python SLO tests 
 These are environment-specific observations, not replacements for the historical November evidence.
 The website check-mode mutation was reproduced in an isolated copy.
 
+### Current completion-session reconciliation (2026-12-04)
+
+- The owner selected **current product scope first**. R1–R5 are explicitly deferred until M0–M7 are
+  complete and green; deferral does not remove their source records. This resolves TASK-1000's scope
+  question and is recorded in `specs/PROJECT-COMPLETION-LEDGER.json#scope_inputs`.
+- Remote `main` is `c138273c7cb2553aa440b74c92db054977f4eab5` (PR #60). Two preserved sibling worktrees
+  are both clean and detached at `929ab8d69842016cdeaf5e375cbe93b3475984a4`; neither was modified or
+  removed. The only remote branch besides `main` was `docs/remaining-work-phased-plan`, the merged PR #60
+  head. After verifying its exact SHA and merged PR state, the local and remote merged branch refs were
+  deleted; the remote now has only `main`.
+- Issue #50 was triaged and kept open: PRs #51/#52 merged, but the original A0/W0 one-shot authorities
+  expired and no current witness completion was found. It must not be closed or acted on without fresh
+  owner authorization and successful witness evidence.
+- M0 PR #61 is open at `4730ebc1d17085e4ead46b5fbf969bbe4d48df19`; M1 PR #62 remains stacked on it.
+  M1 local verification is recorded above, but neither PR merge nor final candidate acceptance is
+  inferred.
+- TASK-1005 remains pending owner response. The historical SC-006 ordering conflict is documented as
+  missed, not passed; the prospective exception/amendment proposal has no owner approval. Historical
+  routing-freeze claims remain unverified, and protected-branch policy has not been independently
+  confirmed.
+
 ## 3. Delivery phases
 
 Retain M0–M7 identifiers for continuity. No milestone is closed here. Lower-risk preparation may run
@@ -89,9 +112,15 @@ alongside later feasibility work; acceptance cannot skip dependencies.
 **Revalidate, do not rebuild:** TASK-1001 preservation and TASK-1004 isolated integration/review targets.
 Current worktrees must be inspected afresh; old paths and old dirty-state descriptions are not proof.
 
-Import the 43 efficiency task rows individually; account for the 53 historical readiness rows and 16
-reviewer criteria. Preserve all 443 existing records. Link duplicate root/feature/roadmap IDs by source
-and meaning. Do not silently approve old GitHub-runtime or database proposals.
+The ledger now preserves all 443 existing records and separately imports the 43 efficiency tasks, 53
+historical readiness rows and 16 reviewer-owned criteria (555 total). It enumerates 23 repeated displayed
+IDs under source-qualified keys and links the 18 master-roadmap TASK-0049–0066 rows to their phase
+records. These controls prevent identifier conflation and unexplained omission; they do **not** settle
+the remaining evidence-backed dispositions. All 555 records remain visibly `needs_verification`; the 43
+R1–R5 items are deferred by the user's explicit current-product-first scope decision. Do not silently
+approve old GitHub-runtime or database proposals. TASK-1003 remains `in_progress`, not accepted; the
+ledger import and validator checks do not complete its outstanding evidence-backed dispositions or
+acceptance gate.
 
 **Exit gate:** complete register and agreed scope; recoverable baseline; no unexplained omissions.
 

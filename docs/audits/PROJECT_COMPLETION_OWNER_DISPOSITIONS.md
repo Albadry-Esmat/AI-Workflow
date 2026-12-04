@@ -14,6 +14,8 @@ This disposition changes the treatment of an unrepeatable historical condition. 
 
 ## Scope and routing history
 
-The completion ledger retains all 443 imported obligation records. Current accepted Features 001–004, confirmed defects, branch reconciliation and legacy obligations continue in scope. Research proposals are inventoried rather than silently deleted; any proposed retirement or exclusion needs an explicit recorded disposition before M6 closes.
+The completion ledger retains 555 source-qualified records, including 43 efficiency-plan tasks, 53 historical readiness rows and 16 reviewer-owned security criteria added during TASK-1003 reconciliation. All 555 remain `needs_verification`; import does not establish implementation, acceptance, or owner disposition. Current accepted Features 001–004, confirmed defects, branch reconciliation and legacy obligations continue in scope. Research proposals are inventoried rather than silently deleted; R1–R5 remain deferred until M0–M7 are green, and any proposed retirement or exclusion needs an explicit recorded disposition before M6 closes.
 
 Historical routing-freeze claims cannot be recreated after the fact. Current routing tables remain migration inputs until compatibility checks establish one canonical authority. No past freeze window is asserted as verified by this document. Source publication is already authorized to `Albadry-Esmat/AI-Workflow`; protected-branch rules and independent acceptance remain applicable.
+
+**Current response check (2026-12-04):** no owner response to the SC-006 disposition proposal was found in the reviewed repository evidence. This records an unresolved state; it is not a refusal, approval, waiver, or acceptance.
