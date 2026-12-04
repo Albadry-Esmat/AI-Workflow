@@ -86,16 +86,14 @@ The website check-mode mutation was reproduced in an isolated copy.
   expired and no current witness completion was found. It must not be closed or acted on without fresh
   owner authorization and successful witness evidence.
 - M1 AUD-01–AUD-05 repairs and the latest M0 reconciliation are committed on
-  `completion/m1-audit-regressions` at `2817ed2fa2e39e4ba6b1ec9cb01e46e785054801`. Local
-  `make validate` and `make preflight` passed with only the audit-finding source-pointer correction
-  applied on top of that revision; this is not evidence of a clean linked-worktree `make setup`.
-- Stacked M0/M1 validation after the source-pointer correction: skill validation 226/0; runtime
-  parity 13/0; canonical JSON clean;
-  website mirror 192 files clean; Markdown links included in preflight; `make test-components` 247
-  passed, 0 failed, 7 explicit skips; full `make validate` passed; `make preflight` passed with no
-  remote operations. Stale and malformed website fixtures both failed without mutation; fresh fixture
-  passed. The system Python 3.9.6 is outside the declared range; the local test run used the repository
-  virtual environment's Python 3.11.16.
+  `completion/m1-audit-regressions` at `01a53b62940aab41ba088b6f3cfdc4da9ca4e81c`. A clean linked
+  worktree at this exact revision completed `make setup` with isolated `HOME` and Python 3.11.16;
+  fresh-worktree `make validate` and `make preflight` both passed.
+- Exact-revision stacked M0/M1 validation: skill validation 226/0; runtime parity 13/0; canonical JSON
+  clean; website mirror 192 files clean; Markdown links 130 files clean; `make test-components` 247
+  passed, 0 failed, 7 explicit skips; full `make validate` and `make preflight` passed with no remote
+  operations. Stale and malformed website fixtures both failed without mutation; fresh fixture passed.
+  The system Python 3.9.6 is outside the declared range, so the fresh setup selected Python 3.11.16.
 - M0 PR #61 is open at `e8afd665aa9ea93c2b511b3f9c89e30071870354`; M1 PR #62 is stacked on it.
   Neither PR merge nor final candidate acceptance is inferred.
 - TASK-1005 remains pending owner response. The historical SC-006 ordering conflict is documented as
