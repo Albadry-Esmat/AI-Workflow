@@ -26,7 +26,7 @@
       "type": "string"
     },
     "contract_version": {
-      "const": "1.1.0",
+      "const": "1.2.0",
       "type": "string"
     },
     "event_id": {
@@ -69,7 +69,8 @@
         "INVOCATION_DISPATCHED",
         "INVOCATION_ABORTED",
         "INVOCATION_UNCERTAIN",
-        "INVOCATION_OBSERVED"
+        "INVOCATION_OBSERVED",
+        "INVOCATION_RECONCILED"
       ]
     },
     "occurred_at": {

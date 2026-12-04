@@ -1,0 +1,24 @@
+{
+  "action_type": "multi_update",
+  "scope": "existing journal/recovery documentation domain",
+  "decision_summary": "Document independent immutable-source audit, v1.2 compatibility, signed historical supersession and current checkpoint limits.",
+  "files_updated": [
+    "docs/protected-journal-recovery.md",
+    "docs/invocation-journal-protocol.md",
+    "docs/audits/PROJECT_COMPLETION_PROGRESS.md",
+    "docs/changelog.md",
+    "docs/managed-source-broker.md",
+    "docs/control-plane-host-design.md"
+  ],
+  "snapshot": "Pre-edit docs metadata snapshot retained privately during this run.",
+  "consistency_report": {
+    "verified": true,
+    "added_relative_links_checked": 19,
+    "issues": []
+  },
+  "staleness_scope": "Changed recovery/protocol/progress/changelog records; historical evidence retained. Full repository documentation closure remains M6.",
+  "rollback_info": {
+    "metadata_snapshot_sha256": "54067db11a0f267184f3b783288cca0cc1e7fe0e2b4f0a97539cf28d933c4d98"
+  },
+  "gates": "Existing domain updates only; no new unmapped domain or document split."
+}

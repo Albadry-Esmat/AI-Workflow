@@ -1302,7 +1302,8 @@
         "docs/managed-source-broker.md",
         "docs/audits/completion-evidence/2026-11-03-managed-source-broker/verification.json",
         "docs/audits/completion-evidence/2026-11-04-journal-recovery/verification.json",
-        "docs/protected-journal-recovery.md"
+        "docs/protected-journal-recovery.md",
+        "docs/audits/completion-evidence/2026-11-04-invocation-reconciliation/verification.json"
       ],
       "verification_note": "Exact signed pending bytes and a shared owner-death-safe kernel mutex recover matching torn and available larger suffix records. Thirteen focused tests pass, including actual child death at publication/commit/torn-write boundaries; external aliases and missing consumption deny. Actual local database API/race/restart tests pass separately. Registered host integration/final acceptance remain open."
     },
@@ -1346,9 +1347,10 @@
         "docs/managed-source-broker.md",
         "docs/audits/completion-evidence/2026-11-03-managed-source-broker/verification.json",
         "docs/audits/completion-evidence/2026-11-04-journal-recovery/verification.json",
-        "docs/protected-journal-recovery.md"
+        "docs/protected-journal-recovery.md",
+        "docs/audits/completion-evidence/2026-11-04-invocation-reconciliation/verification.json"
       ],
-      "verification_note": "The actual confined read returns persisted exact output/receipt through the outbox. Recovery restores metadata without granting execution; a recovered reservation requires reconciliation and cannot repeat its effect. Independent uncertain-effect outcome protocol and broader lifecycle integration remain unfinished."
+      "verification_note": "Separately keyed immutable-source audit now verifies actual historical reducer admission and approved Git bytes, preserves exact producer receipts, reuses live staged audits/receipts and embeds expired prior audits before durable retirement. Twenty focused tests pass including actual producer death, repeated expiry, cancellation and lost protected acknowledgements; scoped independent reviews clear. Missing evidence remains uncertain. Full host/transport/resource matrix, broader supported effects, Normal/Flow and final acceptance remain open."
     },
     {
       "id": "TASK-1035",
@@ -10219,7 +10221,7 @@
       "TASK-1033",
       "TASK-1034"
     ],
-    "next_action": "Implement independently verified uncertain-effect outcome reconciliation; finish the host effect/transport/resource matrix before registration, then Normal/Flow and runtime integrations. Preserve old timing evidence and investigate recurrence during final M6 checks.",
+    "next_action": "Finish the complete host effect/model-transport/resource matrix and trusted adapter integration before registration, using the verified immutable-source reconciliation profile. Then complete Normal/Flow scheduling and runtime integrations. Retain old timing evidence and investigate recurrence during pinned M6 checks.",
     "new_findings_resolved": [
       "Legacy planned results could be reported as completed producer dispatch; exact journal receipts now required.",
       "Denied/failed receipts could enter producer set; denied decisions now skipped.",
@@ -10241,7 +10243,10 @@
       "Broker discarded the exact signed event after a lost acknowledgement; one bounded exact-event repair now runs without reconstructing events or repeating reads.",
       "ASCII decoding could clear high bits in malformed Git headers/modes; strict UTF-8 parsing rejects those syntax substitutions.",
       "A nonempty crashed directory mutex could bypass its timeout forever; administrator-owned system Python now acquires a parent-retained kernel lock on a stable private inode, with finite monotonic waits and owner-death release.",
-      "Outbox publication could die between hardlink and stage unlink, leaving a valid pending record unreadable; only the exact internal staging alias is now permitted, while external/additional aliases deny."
+      "Outbox publication could die between hardlink and stage unlink, leaving a valid pending record unreadable; only the exact internal staging alias is now permitted, while external/additional aliases deny.",
+      "Interrupted receipt/audit publication stranded old signed headers; live exact bytes are now reused and expired/stale audits fully embedded under a fresh certificate before durable retirement.",
+      "Observation header/signature validation did not establish original reducer admission; exact historical prefix admission now required.",
+      "Recursive full historical-prefix replay amplified prior reconciliation verification; replay-local exact sequence/hash prefix states now bound repeated validation."
     ],
     "verification_blocker": {
       "id": "CMP-VERIFY-TIMING-001",
@@ -10268,12 +10273,22 @@
         "total": 16
       },
       "current_preflight": {
-        "passed": 208,
+        "passed": 228,
         "failed": 0,
         "skipped": 7,
-        "total": 215
+        "total": 235
       },
-      "current_evidence": "docs/audits/completion-evidence/2026-11-04-journal-recovery/verification.json"
+      "current_evidence": "docs/audits/completion-evidence/2026-11-04-invocation-reconciliation/verification.json"
+    },
+    "latest_reconciliation": {
+      "profile": "immutable-source-read-v1",
+      "focused_reported_tests": 20,
+      "passed": 20,
+      "source_entries": 746,
+      "source_manifest_sha256": "ef39e2e4ba3e696a443a039d4b0e601f499d4a00c74edb7dbc68a92e7c6dc278",
+      "evidence": "docs/audits/completion-evidence/2026-11-04-invocation-reconciliation/verification.json",
+      "independent_human_acceptance": false,
+      "host_registered": false
     }
   }
 }

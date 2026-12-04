@@ -19,6 +19,7 @@ const ajv = new Ajv({ strict: false, allErrors: true });
 addFormats(ajv);
 const validateEvent = ajv.compile(loadSchema('run-event.schema.json'));
 const validateLegacyEvent = ajv.compile(loadSchema('run-event-v1.schema.json'));
+const validateInvocationEvent = ajv.compile(loadSchema('run-event-v1.1.schema.json'));
 const validateGrant = ajv.compile(loadSchema('execution-grant.schema.json'));
 const validateCapabilityDecision = ajv.compile(loadSchema('capability-decision.schema.json'));
 const validateRuntimeReceipt = ajv.compile(loadSchema('runtime-receipt.schema.json'));
@@ -31,6 +32,7 @@ const CONTROL_PLANE_EVENT_TYPES = new Set([
   'RETRY_SCHEDULED', 'RECOVERY_DECIDED', 'CAPABILITY_DECIDED', 'RUNTIME_RECEIPT_RECORDED',
   'ROUTE_DISPOSITION_RECORDED', 'RUN_COMPLETED', 'RUN_FAILED', 'RUN_BLOCKED', 'RUN_CANCELLED',
   'INVOCATION_PREPARED', 'INVOCATION_DISPATCHED', 'INVOCATION_ABORTED', 'INVOCATION_UNCERTAIN', 'INVOCATION_OBSERVED',
+  'INVOCATION_RECONCILED',
 ]);
 
 function failure(code, message) {
@@ -56,7 +58,7 @@ function gateSubjectHash(runId, workflow, taskId, gateId) {
 function createEvent({ run_id, sequence, event_type, actor_id, task_id = null, grant_id = null, payload = {}, previous_hash = null, occurred_at = new Date().toISOString(), event_id = `EVT-${crypto.randomBytes(8).toString('hex')}` }) {
   payload = copyJson(payload);
   const event = {
-    contract_type: 'run-event', contract_version: '1.1.0', event_id, run_id, sequence,
+    contract_type: 'run-event', contract_version: '1.2.0', event_id, run_id, sequence,
     event_type, occurred_at, actor_id, task_id, grant_id, payload, previous_hash,
     producer_key_id: process.env.AIW_CONTROL_PLANE_SIGNING_KEY_ID || '', producer_signature: '', event_hash: '',
   };
@@ -192,7 +194,7 @@ function validateGateApproval(event, workflow, task, subjectHash, { consume }) {
   }
 }
 
-function reduceEvent(state, event, { consumeGovernance = true, replay = false } = {}) {
+function reduceEvent(state, event, { consumeGovernance = true, replay = false, historicalPrefix } = {}) {
   if (state.run_id && event.run_id !== state.run_id) throw failure('EVENT_RUN_MISMATCH', 'event run id differs from journal run id');
   requireControlPlaneActor(event);
   const next = structuredClone(state);
@@ -457,6 +459,19 @@ function reduceEvent(state, event, { consumeGovernance = true, replay = false } 
       record.observed_event_id = event.event_id;
       break;
     }
+    case 'INVOCATION_RECONCILED': {
+      requireInvocationPayload(payload, ['certificate', 'witness', 'receipt_witness', 'superseded_audits']);
+      const proof = require('./invocation-reconciliation').verifyReconciliation(state, payload.certificate, payload.witness, payload.receipt_witness, event, { replay, historicalPrefix });
+      const record = next.invocations[proof.certificate.invocation_id];
+      record.reconciled_from = record.status;
+      record.status = 'observed';
+      record.observation = { outcome: proof.witness.payload.outcome, output_sha256: proof.witness.payload.output_sha256, evidence_refs: structuredClone(proof.witness.payload.evidence_refs) };
+      record.reconciliation_evidence_refs = proof.evidence_refs;
+      record.observed_event_id = event.event_id;
+      record.reconciliation_event_id = event.event_id;
+      delete record.failure_code;
+      break;
+    }
     case 'CAPABILITY_DECIDED': {
       const decision = payload.decision;
       const correlationId = eventCorrelationId(payload);
@@ -597,7 +612,7 @@ function reduceEvent(state, event, { consumeGovernance = true, replay = false } 
 
 function validateRecord(event, index, priorHash, runId) {
   copyJson(event); // Reject objects whose in-memory and persisted JSON meanings differ.
-  const validator = event?.contract_version === '1.0.0' ? validateLegacyEvent : validateEvent;
+  const validator = event?.contract_version === '1.0.0' ? validateLegacyEvent : event?.contract_version === '1.1.0' ? validateInvocationEvent : validateEvent;
   if (!validator(event)) throw failure('EVENT_SCHEMA_INVALID', `event schema invalid at sequence ${index}: ${(validator.errors || []).map((e) => `${e.instancePath || '/'} ${e.message}`).join('; ')}`);
   trust.verify(eventSigningPayload(event), event.producer_key_id, event.producer_signature, 'event', event.actor_id, event.event_type);
   if (event.sequence !== index) throw failure('EVENT_SEQUENCE_INVALID', `expected event sequence ${index}, received ${event.sequence}`);
@@ -615,19 +630,41 @@ function validateLiveEventTime(event) {
 }
 
 function replayEvents(filePath) {
-  const state = emptyState();
-  if (!fs.existsSync(filePath)) return state;
+  if (!fs.existsSync(filePath)) return emptyState();
   const lines = fs.readFileSync(filePath, 'utf8').split('\n').filter(Boolean);
+  const events = lines.map((line, index) => {
+    try { return JSON.parse(line); } catch { throw failure('EVENT_JSON_INVALID', `invalid JSON at event sequence ${index}`); }
+  });
+  return replaySignedEvents(events);
+}
+
+// Pure historical admission, also used to verify a detached crash witness at
+// its actual protected prefix. Header validity alone does not prove that the
+// reducer would have admitted the event in that state.
+function replaySignedEvents(events) {
+  let state = emptyState();
+  if (!Array.isArray(events)) throw failure('EVENT_STREAM_INVALID', 'signed replay requires an event array');
+  // This context exists only for this verification pass. Every entry was
+  // reduced here under the same current trust policy, and each immutable state
+  // is keyed by the exact prefix sequence and hash. No cross-replay trust cache.
+  const prefixes = new Map([[0, state]]);
+  function historicalPrefix(sequence, hash) {
+    const prefix = prefixes.get(sequence);
+    if (!prefix || (prefix.events.at(-1)?.event_hash || null) !== hash) throw failure('EVENT_PREFIX_UNVERIFIED', 'historical event requires this replay pass\'s exact verified prefix');
+    return prefix;
+  }
   let priorHash = null;
   let runId = null;
-  for (let index = 0; index < lines.length; index += 1) {
-    let event;
-    try { event = JSON.parse(lines[index]); } catch { throw failure('EVENT_JSON_INVALID', `invalid JSON at event sequence ${index}`); }
+  for (let index = 0; index < events.length; index += 1) {
+    const event = events[index];
     validateRecord(event, index, priorHash, runId);
     if (!runId) runId = event.run_id;
-    const next = reduceEvent(state, event, { consumeGovernance: false, replay: true });
-    Object.assign(state, next);
-    state.events.push(event);
+    const next = reduceEvent(state, event, { consumeGovernance: false, replay: true, historicalPrefix });
+    next.events.push(event);
+    state = next;
+    // Share already verified event objects in saved prefix views, rather than
+    // retaining reduceEvent's deep copies of the entire event log per prefix.
+    prefixes.set(index + 1, { ...state, events: events.slice(0, index + 1) });
     priorHash = event.event_hash;
   }
   return state;
@@ -769,4 +806,4 @@ function appendEventCore(filePath, event, { anchoredRetry = false } = {}) {
   });
 }
 
-module.exports = { createEvent, appendEvent, appendEventProtected, replayEvents, replayEventsProtected, validateSignedEvents, reduceEvent, hashEvent, gateSubjectHash, MUTATING_TOOLS };
+module.exports = { createEvent, appendEvent, appendEventProtected, replayEvents, replaySignedEvents, replayEventsProtected, validateSignedEvents, validateSignedEvent: validateRecord, reduceEvent, hashEvent, gateSubjectHash, MUTATING_TOOLS };

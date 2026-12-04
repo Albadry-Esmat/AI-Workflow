@@ -1,5 +1,13 @@
 # Feature 001 Verification Record
 
+## Immutable-source reconciliation checkpoint — 2026-11-04
+
+The [protected recovery protocol](../../docs/protected-journal-recovery.md#independent-immutable-source-outcome-audit) now independently settles available signed immutable-source observations. It checks original historical reducer admission, compares exact approved Git object bytes, and requires a separate dedicated Ed25519 audit key. Unknown evidence stays uncertain; audit returns no source bytes or execution permission. Saved producer receipts retain their exact body/identity. Live pending audits retry exact bytes; expired/stale candidates are fully embedded under a fresh certificate before durable retirement. Twenty focused reported tests pass, including actual producer death, repeated expiry, lost protected acknowledgements, cancellation and corrupt output on resume.
+
+Correctness/security reviews corrected stranded pending headers, historical-admission validation and recursive replay amplification. Both final scoped runs passed 20/20; their intended child exclusion did not work, so each actually included the private child case. No installed-host or system probe was performed by those reviewers. These are scoped reviews, not T035 or independent human approval.
+
+Current full validation and subsequent preflight pass **228 components, zero failures, seven skips (235 total)** and **four Python tests**. Separate root opt-in checks pass all four actual confined-host scenarios plus parent (five reported) and three actual local database reported tests. The source manifest covers 746 entries, unchanged during verification. [Current checkpoint evidence](../../docs/audits/completion-evidence/2026-11-04-invocation-reconciliation/verification.json) records logs, failures corrected and scope. No route is registered, v2 starts remain blocked, and the full host/transport/resource matrix, Normal/Flow integration and T035 remain open. Earlier checkpoint counts and timing failures below are historical, not rewritten.
+
 ## Journal recovery checkpoint — 2026-11-04
 
 The [protected journal recovery protocol](../../docs/protected-journal-recovery.md) stages exact signed events before protected provider contact. Available verified suffixes and matching torn appends restore under an owner-death-safe kernel mutex, without authorizing another effect. Thirteen focused tests pass, including actual writer death after publication, after protected commit and within a torn write. Independent review found and corrected the stage-link publication window; final focused recheck passed13/13 and subsequent acknowledgement hardening received a clean static recheck.

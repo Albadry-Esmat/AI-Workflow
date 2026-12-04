@@ -1,6 +1,6 @@
 # Invocation journal protocol
 
-**4 November 2026 update:** [protected journal recovery](protected-journal-recovery.md) now stages exact signed event bytes, uses owner-death-safe kernel locking and restores independently verified matching partial/available suffix records without repeating effects. Thirteen focused lock/recovery tests pass. The remaining text records the component protocol and earlier checkpoint; independent outcome reconciliation and full runtime acceptance remain open.
+**Version:** 1.1.0. **Updated:** 4 November 2026. [Protected journal recovery](protected-journal-recovery.md) stages exact signed events, uses owner-death-safe kernel locking and restores verified matching partial/available suffix records. A separately trusted immutable-source audit now verifies available signed read observations against approved Git bytes and settles matching receipts without repeating the host operation. Thirteen lock/recovery tests and twenty-one reconciliation tests pass separately. Arbitrary-effect reconciliation and full runtime acceptance remain open.
 
 **State:** implemented component foundation, not an accepted host integration. Completion TASK-1033/TASK-1034 and Feature 001 T019/T023 remain open.
 
@@ -10,7 +10,7 @@ The existing signed run journal now records invocation intent, dispatch, observa
 
 The registered `invocation-intent` v1 contract binds the exact recorded grant and capability decision by complete canonical SHA-256 digests. It also binds the adapter, route, tool, safe relative path and canonical digest of actual tool arguments. Its deterministic invocation ID covers every field. Arguments are bounded JSON data; the intent stores their digest rather than their contents. Creating an intent grants no authority.
 
-The run-event contract advances additively to v1.1.0. Explicit v1 schemas and fixtures remain available for signed historical replay; old events cannot carry the new lifecycle transitions, and unknown versions reject.
+The run-event contract advances additively to v1.2.0. Explicit v1.0 and v1.1 schemas and fixtures remain available for signed historical replay; v1.0 cannot carry invocation transitions and v1.1 cannot carry certified reconciliation. Unknown versions reject.
 
 | Event | Required state | Durable result / recovery |
 | --- | --- | --- |
@@ -19,11 +19,12 @@ The run-event contract advances additively to v1.1.0. Explicit v1 schemas and fi
 | `INVOCATION_ABORTED` | Prepared, never dispatched | Terminal pre-dispatch failure; consumed grant remains consumed |
 | `INVOCATION_UNCERTAIN` | Dispatched, outcome unavailable | Possible effect requires reconciliation; cannot be relabelled an abort or blindly repeated |
 | `INVOCATION_OBSERVED` | Dispatched with observed outcome, output digest and bounded evidence | One exact content-addressed output reference binds that digest; observation waits for receipt persistence |
+| `INVOCATION_RECONCILED` | Dispatched, uncertain or observed; separate valid certificate for exact head/status and original signed witness | Preserve original facts, embed audit evidence and permit matching receipt settlement; no execution permission |
 | `RUNTIME_RECEIPT_RECORDED` | Observed invocation with exact intent, adapter, decision, outcome and evidence | Settles the invocation and retains its receipt ID |
 
 Only the trusted control-plane event principal may append these lifecycle transitions. Unresolved invocations block task completion, requeue, retry/resume and replacement grant issuance. Once a task uses this protocol, success requires its current grant's settled successful observation and receipt. An aborted, failed, timed-out or cancelled invocation cannot become successful task work. Aborting before dispatch or settling a receipt never releases the original grant for another invocation. Existing historical receipts without an intent remain explicit legacy component data; they are not upgraded into proof of a newly mediated host effect.
 
-Observation evidence requires exactly one output reference with URI `urn:aiw:output:sha256:<output_sha256>` and that same SHA-256. Settlement compares the complete evidence list with the receipt, so changing the output digest changes the required receipt bytes. This binds a claim, not the authenticity or availability of stored output content. The future host/evidence integration must independently verify that content. Event creation, append and reduction reject accessors, custom prototypes, serialization callbacks and other unsafe JSON before they can change persisted meaning.
+Observation evidence requires exactly one output reference with URI `urn:aiw:output:sha256:<output_sha256>` and that same SHA-256. Settlement compares the complete evidence list with the receipt, so changing the output digest changes the required receipt bytes. This binds a claim, not arbitrary output authenticity. The immutable-source audit independently verifies its supported Git result; other integrations still need their own evidence protocol. Event creation, append and reduction reject accessors, custom prototypes, serialization callbacks and other unsafe JSON before they can change persisted meaning.
 
 ## Failure handling and evidence limits
 
@@ -31,7 +32,7 @@ Restart classification never returns permission to execute. A prepared record ca
 
 The component suite uses ephemeral signing material and an in-process fixture route that is never written to the route registry. It proves journal transitions, exact receipt binding, cross-process reservation exclusion, historical replay and conservative handling of a disposable effect followed by producer interruption. It does not prove the host obeys those transitions or authenticate a real provider's outputs/usage.
 
-The remaining integration must complete authenticated host/model evidence, approval consumption and one shared Normal/Flow runtime. The managed source broker connects one read to protected reservation/receipts, and the new pending-event protocol extends partial-append recovery when exact independently verifiable bytes are available. Flat-file locks and signatures alone do not prevent privileged rollback, guarantee external transactions or authenticate arbitrary caller observations. Unknown effects remain blocked until independent reconciliation exists. No adapter is registered and no v2 runtime start is enabled.
+The remaining integration must complete authenticated host/model evidence, approval consumption and one shared Normal/Flow runtime. The [managed source broker](managed-source-broker.md) connects one read to protected reservation/receipts. The pending-event protocol extends partial-append recovery, and the separately trusted audit settles available immutable-source evidence. Flat-file locks and signatures alone do not prevent privileged rollback, guarantee external transactions or authenticate arbitrary caller observations. Unknown effects without a supported independent outcome proof remain blocked. No adapter is registered and no v2 runtime start is enabled.
 
 ## Protected reservation and exact append repair — 3 November 2026
 

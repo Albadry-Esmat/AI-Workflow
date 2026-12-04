@@ -57,7 +57,7 @@
     },
     {
       "contract_type": "run-event",
-      "contract_version": "1.1.0",
+      "contract_version": "1.2.0",
       "schema": "run-event.schema.json",
       "stability": "experimental",
       "legacy_versions": [
@@ -67,6 +67,13 @@
           "valid_fixture": "legacy/run-event-v1.valid.json",
           "invalid_fixture": "legacy/run-event-v1.invalid.json",
           "policy": "explicit historical reader; cannot carry invocation lifecycle events"
+        },
+        {
+          "contract_version": "1.1.0",
+          "schema": "run-event-v1.1.schema.json",
+          "valid_fixture": "legacy/run-event-v1.1.valid.json",
+          "invalid_fixture": "legacy/run-event-v1.1.invalid.json",
+          "policy": "explicit historical reader; cannot carry independently certified reconciliation events"
         }
       ]
     },
@@ -165,6 +172,12 @@
       "contract_type": "invocation-intent",
       "contract_version": "1.0.0",
       "schema": "invocation-intent.schema.json",
+      "stability": "experimental"
+    },
+    {
+      "contract_type": "invocation-reconciliation",
+      "contract_version": "1.0.0",
+      "schema": "invocation-reconciliation.schema.json",
       "stability": "experimental"
     }
   ]

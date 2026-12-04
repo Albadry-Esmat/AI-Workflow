@@ -1,0 +1,231 @@
+{
+  "date": "2026-11-04",
+  "state": "reviewed_immutable_source_reconciliation_checkpoint_local_gates_pass_not_final_acceptance",
+  "parent_checkpoint": "7d1d13a7aaaca28a8257a1648171fccdb9fe8f0b",
+  "branch": "codex/project-completion-20261102",
+  "source_manifest_sha256": "ef39e2e4ba3e696a443a039d4b0e601f499d4a00c74edb7dbc68a92e7c6dc278",
+  "source_manifest_entries": 746,
+  "source_manifest_changes_after_capture": [],
+  "commands": [
+    {
+      "command": "node --test tests/control-plane/invocation-reconciliation.test.js",
+      "exit_code": 0,
+      "log": "focused-components.log",
+      "source_scope": "final_source",
+      "counts": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "make validate",
+      "exit_code": 0,
+      "log": "make-validate.log",
+      "source_scope": "final_source",
+      "counts": {
+        "tests": 235,
+        "pass": 228,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 7
+      }
+    },
+    {
+      "command": "bash scripts/preflight-check.sh",
+      "exit_code": 0,
+      "log": "preflight.log",
+      "source_scope": "final_source",
+      "counts": {
+        "tests": 235,
+        "pass": 228,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 7
+      }
+    },
+    {
+      "command": "AIW_T017_HOST_INTEGRATION=1 node --test tests/control-plane/managed-source-host.test.js",
+      "exit_code": 0,
+      "log": "installed-host.log",
+      "source_scope": "final_source",
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "AIW_DYNAMODB_LOCAL_INTEGRATION=1 node --test tests/control-plane/dynamodb-local.test.js",
+      "exit_code": 0,
+      "log": "dynamodb-local.log",
+      "source_scope": "final_source",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "initial reconciliation focused suite",
+      "exit_code": 1,
+      "log": "initial-receipt-resume-failure.log",
+      "source_scope": "earlier_source",
+      "counts": {
+        "tests": 8,
+        "pass": 7,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "expanded suite before realpath correction",
+      "exit_code": 1,
+      "log": "initial-child-fixture-failure.log",
+      "source_scope": "earlier_fixture",
+      "counts": {
+        "tests": 11,
+        "pass": 10,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "expanded suite before consistent injected-clock timestamps",
+      "exit_code": 1,
+      "log": "initial-expiry-clock-fixture-failure.log",
+      "source_scope": "earlier_source_and_fixture",
+      "counts": {
+        "tests": 16,
+        "pass": 14,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "current_validation": {
+    "component_passed": 228,
+    "component_failed": 0,
+    "component_skipped": 7,
+    "component_total": 235,
+    "python_slo_passed": 4,
+    "preflight": "passed_after_full_validation"
+  },
+  "contract_checks": 57,
+  "reconciliation_profile": "immutable-source-read-v1",
+  "authority_separation": {
+    "separate_ed25519_fingerprint_required": true,
+    "purpose": "reconciliation",
+    "principal": "control-plane-reconciler",
+    "unanchored_producer_policy": "allow_unanchored_observation_reconciliation: true; current active key required",
+    "human_independence_proven": false,
+    "production_keys_enrolled": false
+  },
+  "reconciliation_proofs": [
+    "Actual historical reducer admission and original producer signature",
+    "Independent pinned Git commit/path/blob/bytes comparison against private content-addressed output",
+    "Current short-lived certificate binds exact head/status/subject/witness/optional receipt/output/evidence/superseded candidates",
+    "Saved producer receipt identity and timing retained; model usage unknown",
+    "Exact pending live audit/receipt reuse, bounded historical audit supersession and durable raw-byte representation before retirement",
+    "Replay-local verified prefix context; no cross-replay trust cache"
+  ],
+  "actual_killed_producer_boundary": "Producer completed Git read and persisted output, then self-SIGKILL immediately after observation pending link publication, before observation provider contact. Parent cryptographically verifies fixture protected state and separate audit settles without another dispatch/consumption.",
+  "focused_reviews": {
+    "record": "focused-review.md",
+    "correctness": "Prior staged-audit retry finding fixed;20/20 final scoped tests; no remaining actionable finding.",
+    "security": "Historical admission and replay amplification findings fixed;20/20 final scoped tests; no remaining actionable finding.",
+    "limits": "Both reviewers intended to exclude the private child through a negative name filter, but actual20-test runs included it; disclosed in review record. No installed-host/system/profile/Docker/AWS probes by reviewers. Not T035."
+  },
+  "separate_opt_in_boundaries": {
+    "installed_host": {
+      "version": "1.18.34",
+      "sha256": "7b63b34fafabded7d9231f6a9032755d0cdeaf8b9d2b70df8e25535471469eea",
+      "scenario_count": 4,
+      "reported_tests_with_parent": 5,
+      "backend": "cryptographic test trust and protected-memory fixture",
+      "registered": false
+    },
+    "local_database": {
+      "version": "3.3.2",
+      "image": "amazon/dynamodb-local@sha256:446231fef0b932e294c58f308f83ba8a582eb87837c3d4a45b25a7994c623c93",
+      "reported_tests": 3,
+      "cloud_contacted": false,
+      "cleanup": "owned test containers removed; missing/empty CID acknowledgement scenarios passed"
+    }
+  },
+  "historical_failures": {
+    "initial_receipt_resume": "Real stranded pending header defect fixed by exact receipt reuse.",
+    "initial_child_fixture": "Publication fault filter compared /var path to canonical /private/var; corrected to real pending parent identity.",
+    "initial_expiry_clock": "Date.now-only injection disagreed with implicit new Date() event timestamp; trusted audit now uses its explicit clock consistently.",
+    "prior_timing": "Earlier long intervals retained in previous checkpoint; current broad gates pass with unchanged security windows; cause of all historical intervals unconfirmed."
+  },
+  "limits": [
+    "Only immutable-source reads have this reconciliation profile; unknown unsupported effects remain blocked.",
+    "Stale/conflicting pending receipt headers and invalid/over-limit audit histories fail closed for investigation.",
+    "No source content is returned by the audit; broker cached release still requires current authorization.",
+    "No route/adapter registered; v2 starts remain blocked.",
+    "Full host/model/resource matrix, Normal/Flow runtime, budgets/context/usage, catalog findings and legacy closure remain open.",
+    "Seven default opt-in skips and historical unmanaged host plugin-init write failure remain disclosed.",
+    "Separate host/local database fixtures are not a production deployment or complete end-to-end acceptance.",
+    "No production trust, provider credentials, existing user state migration, source push or merge."
+  ],
+  "log_provenance": [
+    {
+      "log": "focused-components.log",
+      "original_sha256": "bad23c73fd478862346189b2b41e1da14581c01173801608ca86194316290d9c",
+      "stored_sha256": "bad23c73fd478862346189b2b41e1da14581c01173801608ca86194316290d9c",
+      "normalization": "none"
+    },
+    {
+      "log": "make-validate.log",
+      "original_sha256": "eee1b7232d10438b8e32f759497f751d2f613256539b392cc39986f6de4ce73f",
+      "stored_sha256": "eee1b7232d10438b8e32f759497f751d2f613256539b392cc39986f6de4ce73f",
+      "normalization": "none"
+    },
+    {
+      "log": "preflight.log",
+      "original_sha256": "89438ac544e600bbd16aaed6f65ccb6d4f8ac5903ab79ad325b29bcaade9947e",
+      "stored_sha256": "89438ac544e600bbd16aaed6f65ccb6d4f8ac5903ab79ad325b29bcaade9947e",
+      "normalization": "none"
+    },
+    {
+      "log": "installed-host.log",
+      "original_sha256": "6dc581ed10ad2ba3a4226ce0b84e40ee81170fd4960c74a135cdd7085d4f6c5e",
+      "stored_sha256": "6dc581ed10ad2ba3a4226ce0b84e40ee81170fd4960c74a135cdd7085d4f6c5e",
+      "normalization": "none"
+    },
+    {
+      "log": "dynamodb-local.log",
+      "original_sha256": "df779ffbdf04aa4bb2ac0abc84b21171256e6e26b94c19fe9167f23f35732aeb",
+      "stored_sha256": "df779ffbdf04aa4bb2ac0abc84b21171256e6e26b94c19fe9167f23f35732aeb",
+      "normalization": "none"
+    },
+    {
+      "log": "initial-receipt-resume-failure.log",
+      "original_sha256": "8b0c01c3e94df2007777e6dfbf227138b4ad7915b74a9cbe65c37d7257b5d83d",
+      "stored_sha256": "8b0c01c3e94df2007777e6dfbf227138b4ad7915b74a9cbe65c37d7257b5d83d",
+      "normalization": "none"
+    },
+    {
+      "log": "initial-child-fixture-failure.log",
+      "original_sha256": "1cba28a182c950f5c44f5d374d25a917fb30069ac9e1b72aa05b26befa42185e",
+      "stored_sha256": "1cba28a182c950f5c44f5d374d25a917fb30069ac9e1b72aa05b26befa42185e",
+      "normalization": "none"
+    },
+    {
+      "log": "initial-expiry-clock-fixture-failure.log",
+      "original_sha256": "706ca6301904258da51aa06c001e86a8846e6acac92e7ae277bec1e4d4c11b7e",
+      "stored_sha256": "706ca6301904258da51aa06c001e86a8846e6acac92e7ae277bec1e4d4c11b7e",
+      "normalization": "none"
+    }
+  ]
+}

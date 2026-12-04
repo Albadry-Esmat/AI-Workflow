@@ -141,11 +141,11 @@ function createProtectedJournalOutbox({ journalPath, runId, provider, verifier }
       fs.unlinkSync(file); syncDirectory(directory);
     }
   }
-  function acknowledge(events) {
+  function acknowledge(events, representedBy = events) {
     if (!events.length) return;
     withLock(journal, () => {
       const current = reducer.replayEvents(journal);
-      for (const event of events) {
+      for (const event of representedBy) {
         if (!current.events.some((record) => record.event_hash === event.event_hash && canonical(record) === canonical(event))) fail('JOURNAL_OUTBOX_ACKNOWLEDGEMENT_INVALID', 'pending event is not represented by the current journal');
       }
       durableJournal();
@@ -215,7 +215,20 @@ function createProtectedJournalOutbox({ journalPath, runId, provider, verifier }
     acknowledge(represented.map((entry) => entry.event));
     return { state, repaired: Boolean(proposed), pending_count: pending.length - represented.length };
   }
-  return Object.freeze({ append, recover });
+  async function retireObservation(witness) {
+    witness = copyJson(witness);
+    if (!['INVOCATION_OBSERVED', 'RUNTIME_RECEIPT_RECORDED', 'INVOCATION_RECONCILED'].includes(witness.event_type)) fail('JOURNAL_OUTBOX_RETIREMENT_INVALID', 'only a fully embedded observed/receipt/audit witness can be retired');
+    const state = await reducer.replayEventsProtected(journal, context);
+    function represents(event) {
+      return [event.payload.witness, event.payload.receipt_witness, ...(event.payload.superseded_audits || [])]
+        .some((embedded) => embedded && (canonical(embedded) === canonical(witness)
+          || embedded.event_type === 'INVOCATION_RECONCILED' && represents(embedded)));
+    }
+    const replacement = state.events.find((event) => event.event_type === 'INVOCATION_RECONCILED' && represents(event));
+    if (!replacement) fail('JOURNAL_OUTBOX_RETIREMENT_INVALID', 'original witness is not embedded in an accepted independent reconciliation');
+    acknowledge([witness], [replacement]);
+  }
+  return Object.freeze({ append, recover, inspectPending: () => entries().map((entry) => copyJson(entry.event)), retireObservation });
 }
 
 module.exports = { createProtectedJournalOutbox };

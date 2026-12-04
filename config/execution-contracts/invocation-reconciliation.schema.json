@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Albadry-Esmat/AI-Workflow/schemas/execution/invocation-reconciliation.schema.json",
+  "title": "Independently certified immutable-source observation",
+  "description": "Audit proof only: never renews an execution lease or authorizes another effect.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_type",
+    "contract_version",
+    "profile",
+    "reconciliation_id",
+    "run_id",
+    "task_id",
+    "grant_id",
+    "invocation_id",
+    "subject_sha256",
+    "expected_head_hash",
+    "witness_sha256",
+    "output_sha256",
+    "evidence_sha256",
+    "expected_head_sequence",
+    "expected_status",
+    "issued_at",
+    "expires_at",
+    "issuer_id",
+    "issuer_key_id",
+    "signature",
+    "receipt_witness_sha256",
+    "superseded_audits_sha256"
+  ],
+  "properties": {
+    "contract_type": {
+      "const": "invocation-reconciliation"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "profile": {
+      "const": "immutable-source-read-v1"
+    },
+    "reconciliation_id": {
+      "type": "string",
+      "pattern": "^RECON-[a-f0-9]{16}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^RUN-[a-f0-9]{12}$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,99}$"
+    },
+    "grant_id": {
+      "type": "string",
+      "pattern": "^GRANT-[a-f0-9]{16}$"
+    },
+    "invocation_id": {
+      "type": "string",
+      "pattern": "^INV-[a-f0-9]{64}$"
+    },
+    "subject_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "expected_head_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "witness_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "output_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "evidence_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "expected_head_sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "expected_status": {
+      "enum": [
+        "dispatched",
+        "uncertain",
+        "observed"
+      ]
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "issuer_id": {
+      "const": "control-plane-reconciler"
+    },
+    "issuer_key_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+      "maxLength": 1024
+    },
+    "receipt_witness_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "superseded_audits_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

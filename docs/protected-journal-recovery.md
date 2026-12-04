@@ -1,6 +1,6 @@
 # Protected journal recovery after process death
 
-**Date:** 4 November 2026. **State:** implementation under verification, unregistered host prototype. **Tasks:** TASK-1033/TASK-1034. The existing reducer and protected-state provider remain the authority. Recovery never grants permission to repeat a tool operation.
+**Version:** 1.1.0. **Updated:** 4 November 2026. **State:** scoped implementation verified, unregistered host prototype. **Tasks:** TASK-1033/TASK-1034. The existing reducer and protected-state provider remain the authority. Recovery never grants permission to repeat a tool operation.
 
 ## Lock ownership
 
@@ -30,8 +30,41 @@ Publication uses a fully synchronized staging file and a no-replace hard link. I
 
 Actual test-owned writers are killed at explicit boundaries: after publishing the pending link with zero provider contact, after provider commit, and inside a torn journal append while holding the kernel mutex. The recovered reservation remains `prepared`, with `may_execute: false`; source output is absent and a broker call requires reconciliation. This is stronger than assuming a timer means an effect occurred.
 
-Dispatched/uncertain effects still need independent outcome reconciliation. Restoring exact journal bytes does not prove whether an external effect happened. Normal/Flow scheduling, complete host/model transport enforcement, usage/budgets and final acceptance remain open. Pending-event storage and journal recovery have explicit size/count bounds; unavailable bytes are never fabricated.
+Restoring exact journal bytes does not prove whether an external effect happened. The separately trusted immutable-source audit below can settle available signed read evidence. Other dispatched/uncertain effects still need their own independently verifiable outcome protocol. Normal/Flow scheduling, complete host/model transport enforcement, usage/budgets and final acceptance remain open. Pending-event storage and journal recovery have explicit size/count bounds; unavailable bytes are never fabricated.
 
 Old directory-lock writers and new kernel-lock writers must not run together. Before upgrading a state store, stop all writers from the old version. Existing `.lock` directories cause an explicit migration error and are never automatically removed. After quiescence, the owner can remove only the identified legacy lock directories while retaining journals/grants/output. Persistent new lock files are not stale leases and must not be deleted while writers run. No existing user state is migrated by this implementation checkpoint.
 
-The current [progress report](audits/PROJECT_COMPLETION_PROGRESS.md) records verification and unresolved timing evidence. These component and crash tests do not register a host or close independent final acceptance.
+## Independent immutable-source outcome audit
+
+The internal reconciler accepts an exact recorded invocation ID and returns settlement metadata with `may_execute: false`. It exposes no host/MCP method, signing key, source content or dispatch capability. Its only supported profile is `immutable-source-read-v1`. This is automated authority separation, not a human review or Feature 001 T035 acceptance.
+
+| Recorded state | Audit result |
+| --- | --- |
+| Prepared | Persist a terminal pre-dispatch abort; never dispatch |
+| Dispatched/uncertain with no valid signed observation | Remain uncertain; a matching unsigned output blob is insufficient |
+| Dispatched/uncertain with available signed observation | Verify its original historical admission and immutable output, then request a separate signed audit decision |
+| Observed | Preserve the exact accepted outcome/output; independently verify availability/content before receipt settlement |
+| Already reconciled | Resume the matching receipt; recheck output before settlement |
+| Settled/aborted | Return terminal metadata; append nothing and permit no execution |
+
+The producer observation must be a correctly signed event at its actual historical prefix of the independently verified journal. That prefix must have permitted the original transition through the same reducer. A timestamp/signature alone cannot turn an observation created after uncertainty into a valid original witness. An already accepted observation cannot be replaced by a different result. Replay retains exact verified prefix states only within that verification pass; it does not recursively revalidate every preceding audit or retain a trust cache across passes.
+
+The audit reads the exact approved commit/path through the hash-pinned Git object reader and compares blob identity, exact bytes, byte count and digest with the private content-addressed output. This extra read verifies evidence; it does not rerun the original host or release source to it. Working-tree replacements have no authority. A failed-result witness must have its exact typed failure artifact; a failed read cannot become successful through reconciliation. Corrupt or unavailable artifacts block settlement, including after an audit was accepted but before its receipt.
+
+The audit signer requires an explicit private Ed25519 key and a current trust record dedicated solely to purpose `reconciliation` and principal `control-plane-reconciler`. Its public-key fingerprint must differ from every event/grant producer key, even if a key is registered under another ID or PEM representation. No production trust registry or key is enrolled by this code. Independent human or organizational control of that key remains a deployment responsibility.
+
+Unanchored producer observations and saved producer receipts additionally require explicit current producer-key policy `allow_unanchored_observation_reconciliation: true`. Revoked, disabled or compromised evidence keys fail closed. A producer's self-reported historical timestamp cannot establish that an unanchored signature predates compromise. This is a narrowly scoped reconciliation permission, not permission to execute or disclose output.
+
+The registered reconciliation certificate binds run/task/grant/invocation, complete intent/grant/decision/dispatch subject, exact current head/status, raw producer witness and optional producer receipt, output/evidence digests and superseded audit candidates. New acceptance requires a current window of at most 60 seconds. Historical replay checks that window at the accepted signed event time. Concurrent head/state changes invalidate a fresh decision; they do not authorize execution or a lease renewal.
+
+## Interrupted audit publication and receipt settlement
+
+Run-event v1.2 adds `INVOCATION_RECONCILED`; explicit v1.0/v1.1 schemas remain historical readers and cannot carry this transition. The complete signed observation, optional producer receipt and independently signed certificate are embedded in the accepted event. Original output evidence stays unchanged; audit references are recorded separately. Unknown model usage remains absent, not zero. No task-success or run-reactivation event is manufactured; cancelled runs remain cancelled.
+
+A still-current unadmitted audit retries the exact staged header/certificate. If it expired or its original head changed, a fresh certificate can explicitly supersede an independently verifiable historical candidate. The new event embeds all raw prior candidate bytes and binds their canonical digest. Historical candidate signatures, original prefix/head/status, certificate window at the claimed event time, and identical producer/invocation evidence are verified without claiming those candidates were admitted. Invalid or conflicting candidates require investigation. Supersession is bounded to depth four, four direct predecessors, sixteen total predecessors and one MiB, subject to the stricter common JSON/outbox limits.
+
+Only after the replacement event is protected, fully represented in the local journal and synchronized under the existing mutex can exact old pending witness/audit files be retired. Nested prior candidates stay embedded and are retired once represented. A saved original producer receipt keeps its exact ID, timing, outcome and tool-only evidence. A new receipt generated after reconciliation reuses its exact pending signed header on restart. Conflicting or stale receipt headers fail closed instead of being silently discarded or rebased.
+
+Twenty-one focused reported tests cover successful/missing/forged evidence, key separation and current trust, historical admission, prepared abort, cancellation, corruption on resume, exact live/expired/repeated-expiry audit retries and protected commit lost acknowledgements. An actual test-owned producer kills itself immediately after publishing its observation link, before contacting the provider for that observation; a fresh service settles verified evidence with one consumption and no second dispatch. Fixture authority is not production or complete arbitrary-effect acceptance.
+
+The [invocation protocol](invocation-journal-protocol.md), [managed source broker](managed-source-broker.md) and [progress report](audits/PROJECT_COMPLETION_PROGRESS.md) record related boundaries, verification and unresolved timing evidence. These component and crash tests do not register a host or close independent final acceptance.

@@ -7,7 +7,7 @@ Finish the existing project through **eight evidence-based milestones**, then pu
 - The inventory tracks 443 source obligations and review records without treating old checkboxes as proof.[](source:ledger)
 - Remote main already contains newer work, so reconciliation precedes integration.[](source:plan)
 
-@answer scope="4 Nov 2026 · recovery verified · acceptance open"
+@answer scope="4 Nov 2026 · read audit verified · acceptance open"
 @meta locale=en style=editorial
 @source plan title="Full completion and main integration plan" path=specs/PROJECT-COMPLETION-PLAN.md
 @source ledger title="Requirements, tasks and obligation ledger" path=specs/PROJECT-COMPLETION-LEDGER.json
@@ -72,9 +72,10 @@ The user has authorized completing and publishing the source. This does not acti
 
 | Check | Current result | Limit |
 | --- | --- | --- |
-| Full local validation | 208 component and four Python passes | Seven opt-in cases skipped; final acceptance remains open. |
+| Full local validation | 228 component and four Python passes | Seven opt-in cases skipped; final acceptance remains open. |
 | Sequential preflight | Passed | No source publication or production activation. |
-| Pending-event recovery | 13 focused checks passed | Three actual killed-writer boundaries; unknown effects need reconciliation. |
+| Pending-event recovery | 13 focused checks passed | Three actual killed-writer boundaries; unavailable evidence stays blocked. |
+| Independent read audit | 20 focused reported tests passed | Separate key and approved Git bytes; other effects need their own proof. |
 | Actual confined host | Four scenarios and parent passed | Fixture trust and unregistered prototype. |
 | Local database API | Three reported tests passed | Separate actual local process, not production host/database acceptance. |
 | Historical timing | Failed logs retained; current gates pass | Earlier interval cause remains unconfirmed. |
@@ -89,5 +90,6 @@ The durable progress record keeps source manifests, logs and focused review limi
 - [x] Build an isolated current integration candidate.
 - [x] Repair the local catalog, fixture, version and verification baseline.
 - [x] Restore broad checks with unchanged security windows.
-- [ ] Complete independent effect reconciliation and the full host matrix.
+- [x] Verify independent immutable-source outcome reconciliation.
+- [ ] Complete the full host matrix and shared Normal/Flow runtime.
 - [ ] Track every discovered gap through final review and main readback.
