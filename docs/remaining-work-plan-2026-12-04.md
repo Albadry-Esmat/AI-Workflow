@@ -85,8 +85,13 @@ The website check-mode mutation was reproduced in an isolated copy.
 - Issue #50 was triaged and kept open: PRs #51/#52 merged, but the original A0/W0 one-shot authorities
   expired and no current witness completion was found. It must not be closed or acted on without fresh
   owner authorization and successful witness evidence.
-- M1 regression repairs are being applied as a distinct implementation package. They do not imply that
-  remaining M0 register/SC-006 reconciliation or M2–M7 work is complete.
+- M0 PR #61 is open at `4730ebc1d17085e4ead46b5fbf969bbe4d48df19`; M1 PR #62 remains stacked on it.
+  M1 local verification is recorded above, but neither PR merge nor final candidate acceptance is
+  inferred.
+- TASK-1005 remains pending owner response. The historical SC-006 ordering conflict is documented as
+  missed, not passed; the prospective exception/amendment proposal has no owner approval. Historical
+  routing-freeze claims remain unverified, and protected-branch policy has not been independently
+  confirmed.
 
 ## 3. Delivery phases
 
