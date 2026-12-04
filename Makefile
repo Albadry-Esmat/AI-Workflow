@@ -84,7 +84,9 @@ validate: ## Run the full skill, contract, Batch 6/7/8/9, evaluation, and operat
 
 .PHONY: test-components
 test-components: ## Run control-plane, planning, efficiency, operations and discovery contract regressions
-	@node --test tests/skill-inventory.test.js tests/control-plane/*.test.js tests/planning-intelligence/*.test.js tests/efficiency/*.test.js tests/operations/*.test.js
+	@node scripts/validate-catalog-counts.js
+	@node --test tests/skill-inventory.test.js tests/toolchain-check.test.js tests/git-prerequisite.test.js tests/catalog-counts.test.js tests/doc-links.test.js tests/ci-workflow.test.js tests/control-plane/*.test.js tests/planning-intelligence/*.test.js tests/efficiency/*.test.js tests/operations/*.test.js
+	@bash tests/test-website-sync-check.sh
 	@$(PYTHON) tests/test-slo-measurements.py
 
 preflight: ## Run the local, no-remote preflight checks

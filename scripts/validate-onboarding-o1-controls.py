@@ -66,7 +66,7 @@ def main() -> int:
     for error in errors[:5]:
         print(f"  detail: {error}")
 
-    check({t["id"] for t in manifest["core_tools"]} == {"git", "python", "node", "npm"}, "manifest defines all required core tools", failures)
+    check({t["id"] for t in manifest["core_tools"]} == {"git", "python", "node", "npm", "ripgrep"}, "manifest defines all required core tools", failures)
     check({a["adapter_id"] for a in manifest["adapters"]} == EXPECTED_ADAPTERS, "manifest covers all O0 adapters", failures)
     check(manifest["verification"]["check_only_network"] == "disabled", "check-only verification disables network resolution", failures)
     check(manifest["verification"]["check_only_mutates"] is False, "check-only verification is non-mutating", failures)

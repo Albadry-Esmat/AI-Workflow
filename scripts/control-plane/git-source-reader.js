@@ -7,6 +7,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { execFileSync } = require('node:child_process');
 const { isSafeRelativePath } = require('./task-data');
+const { validateGitVersion } = require('../check-git-version');
 
 function fail(code, message) { throw Object.assign(new Error(message), { code }); }
 function sha256(bytes) { return crypto.createHash('sha256').update(bytes).digest('hex'); }
@@ -29,8 +30,13 @@ function createGitSourceReader({ repositoryRoot, gitBinary, gitSha256 } = {}) {
   const prefix = ['--no-pager', '--no-replace-objects', '--no-lazy-fetch', '--no-optional-locks', '-c', 'core.hooksPath=/dev/null',
     '-c', 'core.fsmonitor=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-C', root];
   checkBinary();
+  let versionOutput;
+  try { versionOutput = execFileSync(binary, ['--version'], { env, timeout: 2000, maxBuffer: 4096, stdio: ['ignore', 'pipe', 'pipe'] }).toString('utf8'); }
+  catch { fail('SOURCE_BACKEND_UNAVAILABLE', 'pinned Git executable could not report its version'); }
+  const gitVersion = validateGitVersion(versionOutput);
+  if (!gitVersion.supported) fail('SOURCE_GIT_UNSUPPORTED', gitVersion.message);
   try { execFileSync(binary, [...prefix, '--version'], { env, timeout: 2000, maxBuffer: 4096, stdio: ['ignore', 'pipe', 'pipe'] }); }
-  catch { fail('SOURCE_BACKEND_UNAVAILABLE', 'pinned Git must support offline object reads'); }
+  catch { fail('SOURCE_BACKEND_UNAVAILABLE', 'pinned Git must support offline object reads (--no-lazy-fetch)'); }
 
   /** @req TASK-1031 TASK-1032 001:FR-009 */
   function read({ sourceSha, relativePath }) {

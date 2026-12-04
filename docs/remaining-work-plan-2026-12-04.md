@@ -85,7 +85,10 @@ The website check-mode mutation was reproduced in an isolated copy.
 - Issue #50 was triaged and kept open: PRs #51/#52 merged, but the original A0/W0 one-shot authorities
   expired and no current witness completion was found. It must not be closed or acted on without fresh
   owner authorization and successful witness evidence.
-- M1 regression repairs are being applied as a distinct implementation package. They do not imply that
+- M1 regression repairs are present as a distinct implementation package in the current working tree.
+  The preflight entry point now names the Git/ripgrep prerequisites and its validation checks; this does
+  not by itself establish a green M1 exit gate. M1 remains open until the authoritative checks and
+  read-only website regression pass on a supported fresh setup. These changes do not imply that
   remaining M0 register/SC-006 reconciliation or M2–M7 work is complete.
 
 ## 3. Delivery phases

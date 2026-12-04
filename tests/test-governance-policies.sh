@@ -59,11 +59,13 @@ if (r.mode !== 'deterministic-rules') process.exit(1);
 if (!r.path_rules.some(x => x.pattern === '.github/workflows/**' && x.level === 'GOVERNANCE')) process.exit(1);
 " && ok "risk policy deterministic" || bad "risk policy"
 
-# 6. Hosted workflows are removed; local validators remain the required gate.
-if [[ ! -d "$ROOT/.github/workflows" ]] && [[ -f "$ROOT/scripts/validate-skills.sh" ]]; then
-  ok "no hosted workflow dependency; local validator available"
+# 6. Hosted CI remains an optional read-only mirror; local validators are authoritative.
+if [[ -f "$ROOT/.github/workflows/preflight.yml" ]] && [[ -f "$ROOT/scripts/validate-skills.sh" ]] \
+  && grep -q 'run: make preflight' "$ROOT/.github/workflows/preflight.yml" \
+  && ! grep -Eq 'secrets\.|pull_request_target' "$ROOT/.github/workflows/preflight.yml"; then
+  ok "optional read-only preflight mirror; local validator remains available"
 else
-  bad "GitHub-independent validation"
+  bad "read-only CI mirror / GitHub-independent validation"
 fi
 
 # 7. No GitHub-bound skills or agents remain active in the local product catalog.

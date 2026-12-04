@@ -1,6 +1,6 @@
 # Agents — Agent Definitions
 
-**Version:** 1.5.0 | **Last updated:** 2026-07-03
+**Version:** 1.6.0 | **Last updated:** 2026-12-04
 
 ## What Is an Agent
 
@@ -66,6 +66,12 @@ The primary agent receives user requests, delegates skill execution to subagents
 | `investigation` | — (read-only diagnostics) | `subagent` | read-only |
 
 ### Subagent Capability Mapping
+
+Current OpenCode CLI discovery evidence is maintained in [runtime-discovery](runtime-discovery.md).
+The CLI can verify project agent configuration, but it does not expose a supported live skill-listing
+command; catalog counts and skill parity are therefore validated from canonical repository sources.
+Current catalog counts are 25 configured roles and 21 repository instruction files; the runtime
+provides four additional roles without repository instruction files.
 
 | Agent | Input Access | Output Produces | Dependencies |
 |-------|-------------|-----------------|--------------|
@@ -292,7 +298,7 @@ All agents are configured in `opencode.json` and have corresponding instruction 
 }
 ```
 
-Agent instruction files live at `.opencode/agent/<name>.md`. These define the agent's behavior rules and execution constraints beyond the JSON config. All 24 agents (1 primary + 23 subagents) have corresponding instruction files.
+Agent instruction files live at `.opencode/agent/<name>.md`. These define the agent's behavior rules and execution constraints beyond the JSON config. At the current catalog revision, 25 agent roles are configured by `opencode.json` and `.opencode/agent/` contains 21 repository agent instruction files. The four runtime-provided `build`, `plan`, `general`, and `explore` roles intentionally have no repository instruction files. `node scripts/validate-catalog-counts.js` verifies these counts and their README claims.
 
 ## Model Configuration
 

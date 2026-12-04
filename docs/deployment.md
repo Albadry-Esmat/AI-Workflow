@@ -82,7 +82,11 @@ dev ──(auto: tests pass)──► staging ──(manual gate)──► pre-p
 
 ## Continuous Integration
 
-AI Workflow does not include or require a hosted CI service. Run `make validate` for the local deterministic validation suite and `bash scripts/preflight-check.sh` for the local preflight gate. These commands operate on the current local checkout and do not contact a Git hosting service.
+AI Workflow's required validation is locally runnable and does not require a hosted CI service. This repository also runs an optional, read-only GitHub Actions mirror of `make preflight` for pull requests and pushes to `main`; it uses no repository secrets and does not publish artifacts or deploy. This narrow CI exception mirrors local checks only: product operation and the required validation path remain independently runnable without GitHub. Run `make validate` for the full local validation suite and `make preflight` for the local release-oriented gate.
+
+The website data syncer's `--check` mode is a read-only freshness check. It must not patch source or destination files, create directories, or clean empty directories. A stale/missing mirror or a patcher/check failure returns nonzero; check mode does not suppress errors. Use `make sync` for intentional writes. Both local validation commands operate on the current checkout; hosted results are supplementary, never the only way to validate the product.
+
+See [deterministic toolchain](deterministic-toolchain.md) for host prerequisites and [quality and release gates](quality-and-release-gates.md) for the validation-stage boundaries.
 
 ## Deployment Skill
 

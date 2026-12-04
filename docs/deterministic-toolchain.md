@@ -8,7 +8,7 @@ The design follows two established lockfile principles. npm documents `package-l
 
 ## Core policy
 
-The core requires Git, Python, Node, and npm within the supported ranges declared by the manifest. Python validation dependencies are pinned in `requirements-dev.txt` and installed into `.venv`. Node validation tools are declared in root `package.json` and installed from the committed `package-lock.json` using `npm ci`. Global `pip` and global npm package installation are forbidden by O1.
+The core requires Git, ripgrep, Python, Node, and npm within the supported ranges declared by the manifest. Git 2.45.0 is the minimum because the immutable-source reader invokes the global `--no-lazy-fetch` option (introduced in Git 2.45). Ripgrep 13 or later is required by repository evidence collection. Python validation dependencies are pinned in `requirements-dev.txt` and installed into `.venv`. Node validation tools are declared in root `package.json` and installed from the committed `package-lock.json` using `npm ci`. Global `pip` and global npm package installation are forbidden by O1.
 
 The agent runtime remains separate. AI-Workflow does not install OpenCode, Claude Code, Codex CLI, or a generic command. The adapter catalog owns runtime installation channels and future exact-version selection. O1 only verifies an existing runtime when a later adapter-aware check requests it; it does not add provider login or runtime launch behavior.
 
@@ -36,7 +36,7 @@ The checker probes host versions, validates supported ranges, confirms `.venv`, 
 
 ## Failure behavior
 
-Unknown or out-of-range core tool versions fail closed. A missing local `.venv`, missing local AJV binary, lockfile drift, or missing pinned requirement blocks the O1 gate. A missing named runtime does not block core validation because runtime installation and authentication are intentionally deferred and user-controlled.
+Unknown or out-of-range core tool versions fail closed. `aiw health` and `make preflight` reject Git older than 2.45.0 before deeper checks, with a direct explanation that `--no-lazy-fetch` is required. Missing ripgrep is also an explicit prerequisite failure. A missing local `.venv`, missing local AJV binary, lockfile drift, or missing pinned requirement blocks the O1 gate. A missing named runtime does not block core validation because runtime installation and authentication are intentionally deferred and user-controlled.
 
 The `setup` script creates `.venv`, installs `requirements-dev.txt`, runs root `npm ci --ignore-scripts --no-audit --no-fund`, and installs `.opencode` packages locally. It does not run `sudo pip3 install`, `npm install -g`, or an agent-runtime installer. The `.env` file remains a local configuration boundary; credentials are optional for the no-secret validation path.
 

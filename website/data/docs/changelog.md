@@ -1,5 +1,21 @@
 # Changelog
 
+## [Unreleased] - 2026-12-04
+
+### Documentation
+- Aligned agent discovery/count claims with the supported OpenCode CLI probe, documented the optional read-only CI mirror exception and website `--check` guarantees, and clarified that M1 remains open pending its exit-gate validation.
+
+### Changed
+- Set Git 2.45.0 as the minimum for immutable source reads and declare ripgrep as an explicit planning prerequisite.
+- Make preflight validate skill/runtime parity, catalog counts, Markdown links, canonical JSON, and website check-mode behavior.
+- Permit a narrow, read-only GitHub Actions mirror of local preflight while keeping product operation and required validation locally independent.
+
+### Fixed
+- Corrected stale catalog count claims and added canonical-source count verification.
+- Replaced machine-specific audit links and references to gitignored work-item records with portable links to the tracked inventory.
+- Made website mirror check mode non-mutating and failure-propagating; removed the unsupported OpenCode `debug skill` probe.
+- Recorded current OpenCode 2.3.0 CLI discovery evidence and clarified that static catalog parity does not prove runtime skill invocation.
+
 All notable changes to this project will be documented in this file.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
@@ -118,8 +134,9 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 ### P0 runtime-neutral foundation (.agents/skills canonical, Claude adapter, Python lazy)
 
 - Moved all 121 skill directories `.opencode/skills/*` → `.agents/skills/*`
-  (git history preserved via `git mv`). OpenCode discovers `.agents/skills/`
-  natively (verified: `opencode debug skill` lists 121/121, 0 duplicate IDs).
+  (git history preserved via `git mv`). Historical note: the original audit
+  reported `opencode debug skill` as a live listing command; current OpenCode
+  2.3.0 exposes no such public subcommand. See [runtime discovery evidence](runtime-discovery.md).
 - Retargeted every authoritative reference: `skills/index.yaml`,
   `skills/registry.json`, `skills/capability-index.json`,
   `skills/schema/*`, `opencode.json` (62 agent paths),

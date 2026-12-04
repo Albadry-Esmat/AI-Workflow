@@ -71,6 +71,29 @@ for tool in git node npm; do
   fi
 done
 
+# The immutable-source reader relies on Git's global --no-lazy-fetch option.
+# Check its actual minimum version before running deeper health probes.
+header "Git compatibility"
+if command -v node &>/dev/null; then
+  if node "$ROOT/scripts/check-git-version.js"; then
+    _ok "Git supports managed immutable source reads"
+  else
+    _fail "Git version is too old for managed immutable source reads; upgrade Git to >= 2.45.0"
+    exit 1
+  fi
+else
+  _fail "Node.js is required to validate the Git minimum version"
+  exit 1
+fi
+
+header "Planning evidence search prerequisite"
+if node "$ROOT/scripts/check-ripgrep-version.js"; then
+  _ok "ripgrep supports repository evidence collection"
+else
+  _fail "ripgrep >= 13 is required for repository evidence collection"
+  exit 1
+fi
+
 if command -v python3 &>/dev/null; then
   _ok "python3  →  $(command -v python3) (validation utilities)"
 else
@@ -167,6 +190,12 @@ fi
 
 # ── 8. Skill count sanity ─────────────────────────────────────────────────────
 header "Skill count consistency"
+
+if node "$ROOT/scripts/validate-catalog-counts.js"; then
+  _ok "README and agent docs match the canonical inventory"
+else
+  _fail "Catalog counts or documented claims are stale"
+fi
 
 if command -v grep &>/dev/null; then
   INDEX_COUNT=$(grep -c "^- id:" "$ROOT/skills/index.yaml" 2>/dev/null || echo 0)

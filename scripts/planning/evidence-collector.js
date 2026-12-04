@@ -14,7 +14,7 @@ function repositoryRevision(root) {
   } catch { return null; }
 }
 
-function collectEvidence({ query, repoRoot = process.cwd(), maxResults = 20, ttlMs = 300000, observedAt = new Date() } = {}) {
+function collectEvidence({ query, repoRoot = process.cwd(), maxResults = 20, ttlMs = 300000, observedAt = new Date(), searchRunner = spawnSync } = {}) {
   if (typeof query !== 'string' || !query.trim() || query.length > 2000) throw Object.assign(new Error('a non-empty bounded repository query is required'), { code: 'EVIDENCE_QUERY_INVALID' });
   if (!Number.isInteger(maxResults) || maxResults < 1 || maxResults > 100) throw Object.assign(new Error('maxResults must be between 1 and 100'), { code: 'EVIDENCE_RESULT_LIMIT_INVALID' });
   if (!Number.isInteger(ttlMs) || ttlMs < 1000 || ttlMs > 86400000) throw Object.assign(new Error('evidence freshness TTL must be between one second and one day'), { code: 'EVIDENCE_TTL_INVALID' });
@@ -23,12 +23,17 @@ function collectEvidence({ query, repoRoot = process.cwd(), maxResults = 20, ttl
   if (!Number.isFinite(observed.getTime())) throw Object.assign(new Error('evidence observation time is invalid'), { code: 'EVIDENCE_TIME_INVALID' });
   const queryHash = sha256(query.trim());
   const sourceRevision = repositoryRevision(root);
-  const result = spawnSync('rg', [
+  const result = searchRunner('rg', [
     '--json', '--line-number', '--fixed-strings', '--max-count', '1', '--hidden',
     '--glob', '!.git/**', '--glob', '!node_modules/**', '--glob', '!graphify-out/**',
     '--glob', '!**/.DS_Store', '--', query.trim(), '.',
   ], { cwd: root, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 });
-  if (result.error) throw Object.assign(new Error(`repository search failed: ${result.error.message}`), { code: 'EVIDENCE_SEARCH_FAILED' });
+  if (result.error) {
+    const detail = result.error.code === 'ENOENT'
+      ? 'missing prerequisite: ripgrep (rg) is not installed or not on PATH; run the toolchain check and install the declared prerequisite'
+      : result.error.message;
+    throw Object.assign(new Error(`repository search failed: ${detail}`), { code: 'EVIDENCE_SEARCH_FAILED' });
+  }
   if (result.status !== 0 && result.status !== 1) throw Object.assign(new Error('repository search failed closed'), { code: 'EVIDENCE_SEARCH_FAILED' });
 
   const rows = [];

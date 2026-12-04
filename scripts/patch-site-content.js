@@ -11,8 +11,11 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
-const SITE_CONTENT_PATH = path.join(ROOT, "website", "data", "site-content.json");
 const checkMode = process.argv.includes("--check");
+const siteContentArg = process.argv.indexOf("--site-content");
+const SITE_CONTENT_PATH = siteContentArg >= 0
+  ? path.resolve(process.argv[siteContentArg + 1] || "")
+  : path.join(ROOT, "website", "data", "site-content.json");
 
 function countSkills() {
   const raw = fs.readFileSync(path.join(ROOT, "skills", "index.yaml"), "utf8");

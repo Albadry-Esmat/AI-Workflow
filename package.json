@@ -4,7 +4,7 @@
   "scripts": {
     "setup": "bash scripts/setup.sh",
     "health": "bash scripts/health-check.sh",
-    "validate": "bash scripts/validate-skills.sh",
+    "validate": "make validate",
     "clean": "bash scripts/clean.sh",
     "reset": "bash scripts/reset.sh",
     "sync": "bash scripts/sync-website-data.sh",
